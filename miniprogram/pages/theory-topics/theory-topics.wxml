@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="header">
+    <view class="title">考点练习</view>
+    <view class="subtitle">选择考点进行专项训练</view>
+  </view>
+
+  <!-- 随机练习入口 -->
+  <navigator url="/pages/theory-practice/theory-practice" class="card random-card">
+    <view class="random-icon">🎲</view>
+    <view class="random-info">
+      <view class="random-title">随机练习</view>
+      <view class="random-desc">从全部考点随机出题</view>
+    </view>
+    <view class="arrow">›</view>
+  </navigator>
+
+  <!-- 考点列表 -->
+  <view class="topic-list">
+    <navigator
+      wx:for="{{topics}}"
+      wx:key="id"
+      url="/pages/theory-practice/theory-practice?topicId={{item.id}}"
+      class="card topic-item"
+      style="border-left: 6rpx solid {{item.meta.color}}"
+    >
+      <view class="topic-icon" style="background: {{item.meta.color}}">{{item.meta.icon}}</view>
+      <view class="topic-info">
+        <view class="topic-name">{{item.name}}</view>
+        <view class="topic-desc">{{item.meta.desc}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </navigator>
+  </view>
+</view>

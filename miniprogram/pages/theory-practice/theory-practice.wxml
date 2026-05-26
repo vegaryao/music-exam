@@ -1,0 +1,47 @@
+<view class="container" wx:if="{{!loading && questions.length}}">
+  <!-- 进度 -->
+  <view class="progress">
+    <text>第 {{currentIndex + 1}} / {{questions.length}} 题</text>
+    <text class="answered">已答 {{answeredCount}} 题</text>
+  </view>
+
+  <!-- 题目卡片 -->
+  <question-card
+    question="{{questions[currentIndex]}}"
+    selected="{{selected}}"
+    mode="{{mode}}"
+    bind:select="onSelect"
+  />
+
+  <!-- 作答结果 -->
+  <view class="result" wx:if="{{answerMap[questions[currentIndex].id]}}">
+    <view class="result-badge {{answerMap[questions[currentIndex].id].correct ? 'ok' : 'fail'}}">
+      {{answerMap[questions[currentIndex].id].correct ? '✓ 回答正确' : '✗ 回答错误'}}
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="actions">
+    <button class="btn-nav" bindtap="goPrev" disabled="{{currentIndex === 0}}">上一题</button>
+
+    <button
+      wx:if="{{!answerMap[questions[currentIndex].id]}}"
+      class="btn-submit"
+      bindtap="onSubmit"
+      loading="{{submitting}}"
+    >提交</button>
+
+    <button class="btn-nav" bindtap="goNext" disabled="{{currentIndex >= questions.length - 1}}">下一题</button>
+  </view>
+</view>
+
+<!-- 空态 -->
+<view class="empty" wx:elif="{{!loading}}">
+  <view class="empty-text">该考点暂无题目</view>
+  <navigator url="/pages/theory-topics/theory-topics" class="btn-back">返回考点列表</navigator>
+</view>
+
+<!-- 加载态 -->
+<view class="loading" wx:else>
+  <text>加载中…</text>
+</view>

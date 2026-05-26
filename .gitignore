@@ -1,0 +1,8 @@
+node_modules/
+miniprogram_npm/
+project.private.config.json
+data/questions.full.json
+data/questions.json
+data/*.xlsx
+*.log
+.DS_Store

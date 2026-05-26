@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "乐理练习",
+  "usingComponents": {
+    "question-card": "/components/question-card/question-card"
+  }
+}

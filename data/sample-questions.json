@@ -1,0 +1,60 @@
+[
+  {
+    "id": "TY-2025-00001",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "difficulty": 2,
+    "stem": "下列音程中，属于纯五度的是（  ）。",
+    "options": [
+      { "key": "A", "text": "C—G" },
+      { "key": "B", "text": "C—F" },
+      { "key": "C", "text": "E—G" },
+      { "key": "D", "text": "D—F" }
+    ],
+    "answer": ["A"],
+    "analysis": "纯五度为七个半音。C—G 是纯五度。",
+    "score": 2,
+    "tags": ["gd_2025"],
+    "status": "published",
+    "orgId": ""
+  },
+  {
+    "id": "TY-2025-00002",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "triad",
+    "difficulty": 3,
+    "stem": "下列哪些属于大三和弦？（多选）",
+    "options": [
+      { "key": "A", "text": "C E G" },
+      { "key": "B", "text": "A C E" },
+      { "key": "C", "text": "D F A" },
+      { "key": "D", "text": "G B D" }
+    ],
+    "answer": ["A", "C"],
+    "analysis": "大三和弦为大三度+小三度叠置。A、C 为大三和弦结构。",
+    "score": 3,
+    "tags": ["gd_2025"],
+    "status": "published",
+    "orgId": ""
+  },
+  {
+    "id": "TY-2025-00003",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "difficulty": 1,
+    "stem": "4/4 拍号表示每小节有四拍，以四分音符为一拍。",
+    "options": [
+      { "key": "T", "text": "正确" },
+      { "key": "F", "text": "错误" }
+    ],
+    "answer": ["T"],
+    "analysis": "4/4 拍含义即每小节四拍，单位拍为四分音符。",
+    "score": 2,
+    "tags": ["gd_2025"],
+    "status": "published",
+    "orgId": ""
+  }
+]

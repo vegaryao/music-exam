@@ -1,0 +1,96 @@
+/* 头部品牌区域 */
+.hero-card {
+  background: linear-gradient(135deg, #1a5f4a, #2e8b6e);
+  border-radius: 20rpx;
+  padding: 48rpx 36rpx;
+  margin-bottom: 32rpx;
+  color: #fff;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.hero-subtitle {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+
+/* 作业区 */
+.section {
+  margin-bottom: 32rpx;
+}
+
+.section-header {
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.assignment-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.assignment-item:last-child {
+  border-bottom: none;
+}
+
+.assignment-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.assignment-due {
+  font-size: 24rpx;
+  color: #e74c3c;
+}
+
+/* 快捷入口 */
+.quick-actions {
+  margin-bottom: 32rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.action-info {
+  flex: 1;
+}
+
+.action-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.action-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}

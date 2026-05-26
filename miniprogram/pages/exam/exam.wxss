@@ -1,0 +1,123 @@
+.loading {
+  text-align: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.paper-title {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timer {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+  margin-right: 16rpx;
+  font-variant: tabular-nums;
+}
+
+.time-warn { color: #e74c3c; }
+
+.btn-submit-top {
+  background: #1a5f4a;
+  color: #fff;
+  border: none;
+}
+
+.answer-sheet {
+  white-space: nowrap;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.sheet-item {
+  display: inline-flex;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #999;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  font-size: 24rpx;
+}
+
+.sheet-item.done { background: #d4edda; color: #1a5f4a; }
+.sheet-item.current { border: 3rpx solid #1a5f4a; background: #eef7f3; }
+
+.question-area {
+  padding: 24rpx;
+  flex: 1;
+}
+
+.q-number {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  gap: 16rpx;
+}
+
+.btn-nav {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #eee;
+  color: #333;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  border: none;
+}
+
+.btn-nav[disabled] { opacity: 0.4; }
+
+.nav-info {
+  font-size: 26rpx;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.btn-final-submit {
+  width: calc(100% - 48rpx);
+  margin: 0 24rpx 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #1a5f4a;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.exam {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

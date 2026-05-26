@@ -1,0 +1,92 @@
+.progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+  color: #888;
+}
+
+.answered {
+  color: #1a5f4a;
+}
+
+.result {
+  margin-top: 20rpx;
+}
+
+.result-badge {
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.ok {
+  background: #eafaf1;
+  color: #27ae60;
+}
+
+.fail {
+  background: #fdedec;
+  color: #c0392b;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40rpx;
+  gap: 16rpx;
+}
+
+.btn-nav {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #eee;
+  color: #333;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-nav[disabled] {
+  opacity: 0.4;
+}
+
+.btn-submit {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #1a5f4a;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  color: #999;
+  margin-bottom: 32rpx;
+}
+
+.btn-back {
+  display: inline-block;
+  padding: 16rpx 40rpx;
+  color: #1a5f4a;
+  border: 2rpx solid #1a5f4a;
+  border-radius: 12rpx;
+}
+
+.loading {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+}

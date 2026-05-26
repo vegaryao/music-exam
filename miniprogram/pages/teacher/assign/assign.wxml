@@ -1,0 +1,37 @@
+<view class="container" wx:if="{{!loading}}">
+  <view class="title">布置新作业</view>
+
+  <!-- 选择班级 -->
+  <view class="form-group">
+    <view class="label">班级</view>
+    <picker mode="selector" range="{{classes}}" range-key="name" value="{{classIndex}}" bindchange="onClassChange">
+      <view class="picker">{{classIndex >= 0 ? classes[classIndex].name : '请选择班级'}}</view>
+    </picker>
+  </view>
+
+  <!-- 选择试卷 -->
+  <view class="form-group">
+    <view class="label">试卷</view>
+    <picker mode="selector" range="{{papers}}" range-key="title" value="{{paperIndex}}" bindchange="onPaperChange">
+      <view class="picker">{{papers[paperIndex].title}}</view>
+    </picker>
+  </view>
+
+  <!-- 截止日期 -->
+  <view class="form-group">
+    <view class="label">截止日期</view>
+    <picker mode="date" value="{{dueDate}}" bindchange="onDateChange">
+      <view class="picker">{{dueDate || '请选择日期'}}</view>
+    </picker>
+  </view>
+
+  <!-- 截止时间 -->
+  <view class="form-group">
+    <view class="label">截止时间</view>
+    <input class="input" type="text" value="{{dueTime}}" bindinput="onTimeInput" placeholder="23:59" />
+  </view>
+
+  <button class="btn-primary" bindtap="onSubmit" loading="{{submitting}}" disabled="{{classIndex < 0}}">创建作业</button>
+</view>
+
+<view class="loading" wx:else>加载中…</view>

@@ -1,0 +1,144 @@
+const { callCloudWithToast } = require('../../utils/request');
+
+Page({
+  data: {
+    paperId: '',
+    paper: null,
+    questions: [],
+    answers: {},
+    currentIndex: 0,
+    remainingSeconds: 0,
+    timerText: '',
+    loading: true,
+    submitted: false,
+    result: null,
+  },
+
+  _timer: null,
+
+  onLoad(options) {
+    const paperId = options.paperId || 'PAPER-DEMO';
+    this.setData({ paperId });
+    this.loadPaper();
+  },
+
+  onUnload() {
+    if (this._timer) clearInterval(this._timer);
+  },
+
+  async loadPaper() {
+    try {
+      const res = await callCloudWithToast('paper-get', {
+        paperId: this.data.paperId,
+        mode: 'exam',
+      });
+      const paper = res.paper;
+      const questions = res.questions || [];
+
+      const answers = {};
+      questions.forEach((q) => { answers[q.id] = []; });
+
+      this.setData({
+        paper,
+        questions,
+        answers,
+        remainingSeconds: (paper.durationMinutes || 30) * 60,
+        loading: false,
+      });
+      this.startTimer();
+    } catch (err) {
+      this.setData({ loading: false });
+    }
+  },
+
+  startTimer() {
+    this.updateTimerText();
+    this._timer = setInterval(() => {
+      let sec = this.data.remainingSeconds - 1;
+      this.setData({ remainingSeconds: sec });
+      this.updateTimerText();
+      if (sec <= 0) {
+        clearInterval(this._timer);
+        this.submitExam();
+      }
+    }, 1000);
+  },
+
+  updateTimerText() {
+    const sec = this.data.remainingSeconds;
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    this.setData({ timerText: `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` });
+  },
+
+  onSelect(e) {
+    const q = this.data.questions[this.data.currentIndex];
+    if (!q) return;
+    const update = {};
+    update[`answers.${q.id}`] = e.detail.selected;
+    this.setData(update);
+  },
+
+  goPrev() {
+    if (this.data.currentIndex > 0) {
+      this.setData({ currentIndex: this.data.currentIndex - 1 });
+    }
+  },
+
+  goNext() {
+    if (this.data.currentIndex < this.data.questions.length - 1) {
+      this.setData({ currentIndex: this.data.currentIndex + 1 });
+    }
+  },
+
+  jumpTo(e) {
+    const idx = e.currentTarget.dataset.index;
+    this.setData({ currentIndex: idx });
+  },
+
+  async submitExam() {
+    if (this.data.submitted) return;
+    if (this._timer) clearInterval(this._timer);
+
+    const unanswered = this.data.questions.filter(
+      (q) => !this.data.answers[q.id] || !this.data.answers[q.id].length
+    ).length;
+
+    if (unanswered > 0) {
+      const res = await new Promise((r) =>
+        wx.showModal({
+          title: '确认交卷',
+          content: `还有 ${unanswered} 题未作答，确定交卷吗？`,
+          success: (s) => r(s.confirm),
+        })
+      );
+      if (!res) { this.startTimer(); return; }
+    }
+
+    this.setData({ submitted: true, loading: true });
+    wx.showLoading({ title: '提交中…', mask: true });
+
+    try {
+      const totalSec = (this.data.paper.durationMinutes || 30) * 60;
+      const used = totalSec - this.data.remainingSeconds;
+      const answers = this.data.questions.map((q) => ({
+        questionId: q.id,
+        userAnswer: this.data.answers[q.id] || [],
+      }));
+
+      const result = await callCloudWithToast('attempt-submit', {
+        paperId: this.data.paperId,
+        answers,
+        durationSeconds: Math.max(used, 0),
+      });
+
+      wx.hideLoading();
+      wx.redirectTo({
+        url: `/pages/exam-result/exam-result?paperId=${this.data.paperId}&score=${result.score}&totalScore=${result.totalScore}`,
+      });
+    } catch (err) {
+      this.setData({ submitted: false, loading: false });
+      wx.hideLoading();
+    }
+  },
+});

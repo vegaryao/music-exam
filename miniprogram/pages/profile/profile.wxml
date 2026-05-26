@@ -1,0 +1,32 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-card card">
+    <view class="avatar">🙋</view>
+    <view class="user-info">
+      <view class="user-name">{{user.realName || '未设置姓名'}}</view>
+      <view class="user-role">{{roleText}}</view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu-list">
+    <navigator url="/pages/wrong-book/wrong-book" class="card menu-item">
+      <text>错题本</text>
+      <text class="arrow">›</text>
+    </navigator>
+
+    <navigator
+      wx:if="{{isTeacher}}"
+      url="/pages/teacher/home/home"
+      class="card menu-item"
+    >
+      <text>教师工作台</text>
+      <text class="arrow">›</text>
+    </navigator>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text>广东音乐高考 · 乐理训练 v0.1</text>
+  </view>
+</view>

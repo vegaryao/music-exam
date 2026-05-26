@@ -1,0 +1,75 @@
+# 广东音乐高考 · 视唱练耳乐理答题小程序
+
+机构版微信小程序。首期只做**乐理**模块；听写、视唱在后续 phase 扩展。
+
+## 技术栈
+
+| 层 | 选型 | 说明 |
+|----|------|------|
+| 客户端 | 微信小程序原生 | 目录 `miniprogram/`，不用 uni-app（首期） |
+| 后端 | 微信云开发（推荐）或自建 Node | 首期可用云函数 + 云数据库 |
+| 题库 | JSON + Excel 导入 | 见 `docs/question-bank-schema.md` |
+| 工具 | Node + xlsx | `tools/import-questions.js` |
+
+## 目录约定
+
+```
+miniprogram/          # 小程序前端
+  app.js|json|wxss
+  pages/              # 页面
+  components/         # 可复用组件
+  utils/              # 请求、鉴权、常量
+  services/           # 业务 API 封装
+cloudfunctions/       # 云函数（若用云开发）
+tools/                # 题库导入等脚本
+data/                 # 本地样例题库（开发用，勿提交大文件）
+docs/                 # 产品与接口文档
+tasks/                # 分阶段任务清单（Claude Code 按此执行）
+```
+
+## 角色与权限
+
+- **学生**：绑定机构 + 班级；刷题、模考、错题本、看自己的统计
+- **教师**：管理所辖班级；布置作业/模考；查看班级考点薄弱度
+- **机构管理员**：创建班级、分配教师、导入题库（或仅后台）
+
+权限以 `role: student | teacher | admin` 区分，所有写操作经云函数校验 `orgId` / `classId`。
+
+## 编码规范
+
+- 使用 ES6+，小程序 API 用 `async/await` + 统一 `utils/request.js`
+- 页面路径 kebab-case：`pages/theory-practice/`
+- 组件名 PascalCase 目录：`components/question-card/`
+- 考点 ID 与 `docs/question-bank-schema.md` 中 `topicId` 一致，便于对接半月考 Excel
+- 不引入重型 UI 库；样式用 rpx，主色建议 `#1a5f4a`（可改）
+- 中文注释仅写非显而易见逻辑
+
+## 乐理题型（首期）
+
+- `single_choice` 单选
+- `multiple_choice` 多选（部分得分可二期）
+- `true_false` 判断
+
+听辨、记谱、视唱题型**本期不实现**，但题目 JSON 预留 `audioUrl` 字段。
+
+## 环境与配置
+
+- `miniprogram/config/env.js`：`cloudEnvId`、`apiBase`（自建时）
+- 敏感配置不进仓库；用 `project.private.config.json`（已 gitignore）
+
+## 协作方式
+
+1. 按 `tasks/phase-1-mvp.md` 顺序执行，完成一项将 `[ ]` 改为 `[x]`
+2. 大改前先读 `docs/PLAN.md` 与 `docs/api-contract.md`
+3. 题库变更：Excel 第 1 行标题「广东音乐联考视唱练耳乐理训练社」、第 2 行列名 → `node tools/import-questions.js` → 云库 `questions`
+4. Cursor 负责架构与任务文档；Claude Code 负责实现；冲突时以 `docs/` 为准
+
+## 禁止
+
+- 不要宣称「官方真题」除非有授权
+- 不要把完整题库 commit 到公开仓库（大文件走云存储）
+- 首期不要做视唱自动评分
+
+## 参考考纲
+
+广东省音乐类专业省统考：**乐理与听写**（首期仅练乐理笔试/机考选择题部分）。考点树见 `docs/topic-tree.json`。

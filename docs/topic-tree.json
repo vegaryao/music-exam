@@ -1,0 +1,19 @@
+[
+  { "id": "pitch", "name": "音高与记谱", "children": [
+    { "id": "clef", "name": "谱号与音名" },
+    { "id": "accidental", "name": "升降号与临时记号" }
+  ]},
+  { "id": "interval", "name": "音程" },
+  { "id": "chord", "name": "和弦", "children": [
+    { "id": "triad", "name": "三和弦" },
+    { "id": "seventh", "name": "七和弦" }
+  ]},
+  { "id": "scale", "name": "调式与调性", "children": [
+    { "id": "major_minor", "name": "大小调" },
+    { "id": "mode", "name": "民族调式" }
+  ]},
+  { "id": "harmony", "name": "和声基础" },
+  { "id": "rhythm", "name": "节奏与拍号" },
+  { "id": "form", "name": "曲式与音乐体裁" },
+  { "id": "history", "name": "音乐史常识" }
+]

@@ -1,0 +1,46 @@
+<view class="container" wx:if="{{!loading}}">
+  <!-- 分数概览 -->
+  <view class="score-card">
+    <view class="score-main">{{score}}</view>
+    <view class="score-divider">/</view>
+    <view class="score-total">{{totalScore}}</view>
+  </view>
+  <view class="score-label">
+    {{score >= totalScore * 0.6 ? '继续加油！' : '要多练习哦～'}}
+  </view>
+
+  <!-- 逐题回顾 -->
+  <view class="review-title">答题回顾</view>
+  <view
+    wx:for="{{details}}"
+    wx:key="questionId"
+    class="card review-item"
+    data-index="{{index}}"
+    bindtap="toggleExpand"
+  >
+    <view class="review-header">
+      <text class="review-num">{{index + 1}}.</text>
+      <text class="review-stem">{{item.stem}}</text>
+      <text class="expand-icon">{{expandedIndex === index ? '▲' : '▼'}}</text>
+    </view>
+
+    <view class="review-detail" wx:if="{{expandedIndex === index}}">
+      <view class="answer-row">
+        <text class="label">正确答案：</text>
+        <text class="value">{{item.answer.join('、')}}</text>
+      </view>
+      <view class="analysis-row" wx:if="{{item.analysis}}">
+        <text class="label">解析：</text>
+        <text class="analysis-text">{{item.analysis}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <button class="btn-outline" bindtap="goWrongBook">去错题本</button>
+    <button class="btn-primary" bindtap="goHome">返回首页</button>
+  </view>
+</view>
+
+<view class="loading" wx:else>加载中…</view>

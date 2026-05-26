@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bind/bind",
+    "pages/theory-topics/theory-topics",
+    "pages/theory-practice/theory-practice",
+    "pages/exam/exam",
+    "pages/exam-result/exam-result",
+    "pages/wrong-book/wrong-book",
+    "pages/profile/profile",
+    "pages/teacher/home/home",
+    "pages/teacher/classes/classes",
+    "pages/teacher/assign/assign"
+  ],
+  "window": {
+    "navigationBarTitleText": "乐理练习",
+    "navigationBarBackgroundColor": "#1a5f4a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1a5f4a",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/theory-topics/theory-topics",
+        "text": "练习",
+        "iconPath": "images/practice.png",
+        "selectedIconPath": "images/practice-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

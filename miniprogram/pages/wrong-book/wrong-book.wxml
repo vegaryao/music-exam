@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="header" wx:if="{{!loading && total > 0}}">
+    <text>共 {{total}} 道错题</text>
+  </view>
+
+  <!-- 列表 -->
+  <view
+    wx:for="{{list}}"
+    wx:key="_id"
+    class="card wb-item"
+    data-id="{{item.id}}"
+    bindtap="toggleExpand"
+  >
+    <view class="wb-header">
+      <text class="wb-tag">{{item.type === 'single_choice' ? '单选' : item.type === 'multiple_choice' ? '多选' : '判断'}}</text>
+      <text class="wb-stem">{{item.stem}}</text>
+      <text class="expand-icon">{{expandedId === item.id ? '▲' : '▼'}}</text>
+    </view>
+
+    <!-- 展开：答案 + 解析 + 操作 -->
+    <view class="wb-detail" wx:if="{{expandedId === item.id}}">
+      <view class="answer-row">
+        <text class="label">正确答案：</text>
+        <text class="value">{{item.answer.join('、')}}</text>
+      </view>
+      <view class="analysis-row" wx:if="{{item.analysis}}">
+        <text class="label">解析：</text>
+        <text class="analysis-text">{{item.analysis}}</text>
+      </view>
+      <view class="wb-actions">
+        <button class="btn-sm btn-outline-sm" data-topic-id="{{item.topicId}}" bindtap="goPractice" size="mini">加强训练</button>
+        <button class="btn-sm btn-danger" data-id="{{item.id}}" data-_id="{{item._id}}" bindtap="onRemove" size="mini">移除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{!loading && !list.length}}">
+    <view class="empty-icon">📖</view>
+    <view class="empty-text">错题本为空</view>
+    <view class="empty-desc">继续练习，答错的题目会自动加入</view>
+    <navigator url="/pages/theory-topics/theory-topics" class="btn-primary">去练习</navigator>
+  </view>
+
+  <!-- 加载态 -->
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+</view>

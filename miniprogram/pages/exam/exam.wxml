@@ -1,0 +1,41 @@
+<view wx:if="{{loading}}" class="loading">加载试卷中…</view>
+
+<view class="exam" wx:elif="{{!submitted}}">
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <text class="paper-title">{{paper.title}}</text>
+    <view class="timer {{remainingSeconds < 300 ? 'time-warn' : ''}}">{{timerText}}</view>
+    <button class="btn-submit-top" bindtap="submitExam" size="mini">交卷</button>
+  </view>
+
+  <!-- 答题卡 -->
+  <scroll-view class="answer-sheet" scroll-x>
+    <view
+      wx:for="{{questions}}"
+      wx:key="id"
+      class="sheet-item {{answers[item.id] && answers[item.id].length ? 'done' : ''}} {{currentIndex === index ? 'current' : ''}}"
+      data-index="{{index}}"
+      bindtap="jumpTo"
+    >{{index + 1}}</view>
+  </scroll-view>
+
+  <!-- 题目 -->
+  <view class="question-area">
+    <view class="q-number">第 {{currentIndex + 1}} 题</view>
+    <question-card
+      wx:if="{{questions[currentIndex]}}"
+      question="{{questions[currentIndex]}}"
+      selected="{{answers[questions[currentIndex].id]}}"
+      bind:select="onSelect"
+    />
+  </view>
+
+  <!-- 导航 -->
+  <view class="nav-bar">
+    <button class="btn-nav" bindtap="goPrev" disabled="{{currentIndex === 0}}">上一题</button>
+    <text class="nav-info">{{currentIndex + 1}} / {{questions.length}}</text>
+    <button class="btn-nav" bindtap="goNext" disabled="{{currentIndex >= questions.length - 1}}">下一题</button>
+  </view>
+
+  <button class="btn-final-submit" bindtap="submitExam">交 卷</button>
+</view>

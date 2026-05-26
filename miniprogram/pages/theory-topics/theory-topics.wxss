@@ -1,0 +1,94 @@
+.header {
+  text-align: center;
+  padding: 40rpx 0 32rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a5f4a;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 随机练习 */
+.random-card {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background: linear-gradient(135deg, #1a5f4a, #2e8b6e);
+  color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.random-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.random-info {
+  flex: 1;
+}
+
+.random-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.random-desc {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 4rpx;
+}
+
+.random-card .arrow {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 考点列表 */
+.topic-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+}
+
+.topic-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.topic-info {
+  flex: 1;
+}
+
+.topic-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.topic-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  flex-shrink: 0;
+}
