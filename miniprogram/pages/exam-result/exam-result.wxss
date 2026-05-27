@@ -78,6 +78,20 @@
   -webkit-box-orient: vertical;
 }
 
+.review-badge {
+  font-size: 24rpx;
+  font-weight: 700;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge-ok { background: #eafaf1; color: #27ae60; }
+.badge-fail { background: #fdedec; color: #c0392b; }
+
 .expand-icon {
   font-size: 20rpx;
   color: #ccc;
@@ -92,27 +106,74 @@
   border-top: 1rpx solid #f0f0f0;
 }
 
-.answer-row {
-  margin-bottom: 12rpx;
-  font-size: 28rpx;
+/* 选项回顾 */
+.review-option {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 16rpx;
+  margin-bottom: 8rpx;
+  border-radius: 8rpx;
+  background: #f8f8f8;
+  font-size: 26rpx;
 }
 
-.label {
-  color: #888;
+.opt-correct {
+  background: #eafaf1;
+  border: 2rpx solid #27ae60;
 }
 
-.value {
+.opt-wrong {
+  background: #fdedec;
+  border: 2rpx solid #e74c3c;
+}
+
+.opt-key {
+  font-weight: 700;
+  width: 40rpx;
+  flex-shrink: 0;
+}
+
+.opt-text {
+  flex: 1;
+}
+
+.opt-mark {
+  font-size: 22rpx;
+  color: #27ae60;
   font-weight: 600;
-  color: #1a5f4a;
+  flex-shrink: 0;
 }
 
-.analysis-row {
-  font-size: 28rpx;
+.opt-mark-wrong {
+  color: #e74c3c;
 }
 
-.analysis-text {
+/* 解析 */
+.analysis-box {
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background: #fdf8e8;
+  border-radius: 10rpx;
+  border-left: 5rpx solid #f0c040;
+}
+
+.analysis-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #b8860b;
+  margin-bottom: 8rpx;
+}
+
+.analysis-body {
+  font-size: 26rpx;
   color: #555;
   line-height: 1.6;
+}
+
+.empty {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
 }
 
 /* 底部按钮 */

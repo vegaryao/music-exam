@@ -30,9 +30,9 @@
       </view>
     </view>
 
-    <view class="analysis" wx:if="{{mode === 'review' && questions[currentIndex].analysis}}">
+    <view class="analysis" wx:if="{{mode === 'review' && answerMap[questions[currentIndex].id].analysis}}">
       <view class="analysis-title">解析</view>
-      <view class="analysis-text">{{questions[currentIndex].analysis}}</view>
+      <view class="analysis-text">{{answerMap[questions[currentIndex].id].analysis}}</view>
     </view>
   </view>
 

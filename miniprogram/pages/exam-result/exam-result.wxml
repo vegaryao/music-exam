@@ -1,3 +1,4 @@
+<wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container" wx:if="{{!loading}}">
   <!-- 分数概览 -->
   <view class="score-card">
@@ -15,25 +16,42 @@
     wx:for="{{details}}"
     wx:key="questionId"
     class="card review-item"
-    data-index="{{index}}"
-    bindtap="toggleExpand"
   >
-    <view class="review-header">
+    <!-- 题目标题 -->
+    <view class="review-header" data-index="{{index}}" bindtap="toggleExpand">
       <text class="review-num">{{index + 1}}.</text>
       <text class="review-stem">{{item.stem}}</text>
+      <text class="review-badge {{item.correct ? 'badge-ok' : 'badge-fail'}}">{{item.correct ? '✓' : '✗'}}</text>
       <text class="expand-icon">{{expandedIndex === index ? '▲' : '▼'}}</text>
     </view>
 
+    <!-- 展开详析 -->
     <view class="review-detail" wx:if="{{expandedIndex === index}}">
-      <view class="answer-row">
-        <text class="label">正确答案：</text>
-        <text class="value">{{item.answer.join('、')}}</text>
+      <!-- 选项列表 -->
+      <view
+        wx:for="{{item.options}}"
+        wx:key="key"
+        class="review-option {{W.includes(item.correctAnswer, opt.key) ? 'opt-correct' : ''}} {{W.includes(item.userAnswer, opt.key) && !W.includes(item.correctAnswer, opt.key) ? 'opt-wrong' : ''}}"
+        wx:for-item="opt"
+      >
+        <text class="opt-key">{{opt.key}}.</text>
+        <text class="opt-text">{{opt.text}}</text>
+        <text class="opt-mark" wx:if="{{W.includes(item.correctAnswer, opt.key) && W.includes(item.userAnswer, opt.key)}}">✓ 你的选择（正确）</text>
+        <text class="opt-mark" wx:elif="{{W.includes(item.correctAnswer, opt.key)}}">✓ 正确答案</text>
+        <text class="opt-mark opt-mark-wrong" wx:elif="{{W.includes(item.userAnswer, opt.key)}}">✗ 你的选择</text>
       </view>
-      <view class="analysis-row" wx:if="{{item.analysis}}">
-        <text class="label">解析：</text>
-        <text class="analysis-text">{{item.analysis}}</text>
+
+      <!-- 解析 -->
+      <view class="analysis-box" wx:if="{{item.analysis}}">
+        <view class="analysis-label">解析</view>
+        <view class="analysis-body">{{item.analysis}}</view>
       </view>
     </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{!details.length}}">
+    <text>暂无答题详情，请从模考入口进入</text>
   </view>
 
   <!-- 底部操作 -->

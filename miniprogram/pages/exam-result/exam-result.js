@@ -1,5 +1,3 @@
-const { callCloudWithToast } = require('../../utils/request');
-
 Page({
   data: {
     paperId: '',
@@ -14,31 +12,22 @@ Page({
     const paperId = options.paperId || '';
     const score = Number(options.score) || 0;
     const totalScore = Number(options.totalScore) || 0;
-    this.setData({ paperId, score, totalScore });
-    this.loadReview();
-  },
 
-  async loadReview() {
-    try {
-      const review = await callCloudWithToast('paper-get', {
-        paperId: this.data.paperId,
-        mode: 'review',
+    // 优先从 globalData 读取完整详情
+    const app = getApp();
+    const review = app.globalData.examReview;
+    if (review && review.paperId === paperId) {
+      this.setData({
+        paperId,
+        score: review.score,
+        totalScore: review.totalScore,
+        details: review.details || [],
+        loading: false,
       });
-
-      const questions = review.questions || [];
-      const details = questions.map((q) => ({
-        questionId: q.id,
-        stem: q.stem,
-        options: q.options,
-        type: q.type,
-        answer: q.answer || [],
-        analysis: q.analysis || '',
-        score: q.score || 2,
-      }));
-
-      this.setData({ details, loading: false });
-    } catch (err) {
-      this.setData({ loading: false });
+      app.globalData.examReview = null;
+    } else {
+      // 兜底：仅显示分数
+      this.setData({ paperId, score, totalScore, loading: false });
     }
   },
 

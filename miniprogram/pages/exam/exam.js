@@ -153,6 +153,14 @@ Page({
       });
 
       wx.hideLoading();
+      // 将答题详情通过 globalData 传递给结果页
+      getApp().globalData.examReview = {
+        paperId: this.data.paperId,
+        paperTitle: this.data.paper.title,
+        score: result.score,
+        totalScore: result.totalScore,
+        details: result.details || [],
+      };
       wx.redirectTo({
         url: `/pages/exam-result/exam-result?paperId=${this.data.paperId}&score=${result.score}&totalScore=${result.totalScore}`,
       });
