@@ -1,3 +1,4 @@
+<wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container" wx:if="{{!loading && questions.length}}">
   <!-- 进度 -->
   <view class="progress">
@@ -5,13 +6,35 @@
     <text class="answered">已答 {{answeredCount}} 题</text>
   </view>
 
-  <!-- 题目卡片 -->
-  <question-card
-    question="{{questions[currentIndex]}}"
-    selected="{{selected}}"
-    mode="{{mode}}"
-    bind:select="onSelect"
-  />
+  <!-- 题目卡片（内联，避免组件编译缓存问题） -->
+  <view class="card question-card">
+    <view class="meta">
+      <text class="type-tag">{{questions[currentIndex].type === 'single_choice' ? '单选' : questions[currentIndex].type === 'multiple_choice' ? '多选' : '判断'}}</text>
+      <text class="score">分值 {{questions[currentIndex].score || 2}} 分</text>
+    </view>
+
+    <view class="stem">{{questions[currentIndex].stem}}</view>
+
+    <view
+      wx:for="{{questions[currentIndex].options}}"
+      wx:key="key"
+      class="option {{W.includes(selected, item.key) ? 'selected' : ''}} {{mode === 'review' ? (W.includes(questions[currentIndex].answer, item.key) ? 'option-correct' : W.includes(selected, item.key) ? 'option-wrong' : '') : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTapOption"
+    >
+      <view class="option-key">{{W.includes(selected, item.key) ? '●' : '○'}} {{item.key}}</view>
+      <view class="option-text">{{item.text}}</view>
+      <view class="option-icon" wx:if="{{mode === 'review'}}">
+        <text wx:if="{{W.includes(questions[currentIndex].answer, item.key)}}">✓</text>
+        <text wx:elif="{{W.includes(selected, item.key)}}">✗</text>
+      </view>
+    </view>
+
+    <view class="analysis" wx:if="{{mode === 'review' && questions[currentIndex].analysis}}">
+      <view class="analysis-title">解析</view>
+      <view class="analysis-text">{{questions[currentIndex].analysis}}</view>
+    </view>
+  </view>
 
   <!-- 作答结果 -->
   <view class="result" wx:if="{{answerMap[questions[currentIndex].id]}}">

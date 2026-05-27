@@ -71,7 +71,12 @@
 
 .option.selected .option-key {
   color: #fff;
-  background: #1a5f4a;
+  background: #e74c3c;
+}
+
+/* TODO: 临时验证标记，确认后删 */
+.test-flag {
+  color: #e74c3c !important;
 }
 
 /* review 模式状态色 */

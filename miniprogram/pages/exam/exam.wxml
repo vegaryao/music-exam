@@ -1,3 +1,4 @@
+<wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view wx:if="{{loading}}" class="loading">加载试卷中…</view>
 
 <view class="exam" wx:elif="{{!submitted}}">
@@ -22,12 +23,25 @@
   <!-- 题目 -->
   <view class="question-area">
     <view class="q-number">第 {{currentIndex + 1}} 题</view>
-    <question-card
-      wx:if="{{questions[currentIndex]}}"
-      question="{{questions[currentIndex]}}"
-      selected="{{answers[questions[currentIndex].id]}}"
-      bind:select="onSelect"
-    />
+    <view class="card question-card" wx:if="{{questions[currentIndex]}}">
+      <view class="meta">
+        <text class="type-tag">{{questions[currentIndex].type === 'single_choice' ? '单选' : questions[currentIndex].type === 'multiple_choice' ? '多选' : '判断'}}</text>
+        <text class="score">分值 {{questions[currentIndex].score || 2}} 分</text>
+      </view>
+
+      <view class="stem">{{questions[currentIndex].stem}}</view>
+
+      <view
+        wx:for="{{questions[currentIndex].options}}"
+        wx:key="key"
+        class="option {{W.includes(answers[questions[currentIndex].id], item.key) ? 'selected' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTapOption"
+      >
+        <view class="option-key">{{W.includes(answers[questions[currentIndex].id], item.key) ? '●' : '○'}} {{item.key}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+    </view>
   </view>
 
   <!-- 导航 -->

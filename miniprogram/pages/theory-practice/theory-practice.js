@@ -56,6 +56,25 @@ Page({
     this.setData({ selected: e.detail.selected });
   },
 
+  onTapOption(e) {
+    if (this.data.mode === 'review') return;
+    const key = e.currentTarget.dataset.key;
+    const q = this.data.questions[this.data.currentIndex];
+    const selected = this.data.selected;
+    if (!q) return;
+
+    let next = [];
+    if (q.type === 'multiple_choice') {
+      const set = new Set(selected);
+      if (set.has(key)) set.delete(key);
+      else set.add(key);
+      next = [...set];
+    } else {
+      next = [key];
+    }
+    this.setData({ selected: next });
+  },
+
   goPrev() {
     if (this.data.currentIndex <= 0) return;
     const idx = this.data.currentIndex - 1;

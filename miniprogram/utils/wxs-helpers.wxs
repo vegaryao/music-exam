@@ -1,0 +1,14 @@
+// WXS 工具函数（WXML 模板中使用）
+// 用法：<wxs module="W" src="/utils/wxs-helpers.wxs" />
+
+function includes(arr, val) {
+  if (!arr || !arr.constructor === 'Array') return false;
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] === val) return true;
+  }
+  return false;
+}
+
+module.exports = {
+  includes: includes
+};

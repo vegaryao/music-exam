@@ -79,6 +79,26 @@ Page({
     this.setData(update);
   },
 
+  onTapOption(e) {
+    const key = e.currentTarget.dataset.key;
+    const q = this.data.questions[this.data.currentIndex];
+    if (!q) return;
+    const cur = this.data.answers[q.id] || [];
+
+    let next = [];
+    if (q.type === 'multiple_choice') {
+      const set = new Set(cur);
+      if (set.has(key)) set.delete(key);
+      else set.add(key);
+      next = [...set];
+    } else {
+      next = [key];
+    }
+    const update = {};
+    update[`answers.${q.id}`] = next;
+    this.setData(update);
+  },
+
   goPrev() {
     if (this.data.currentIndex > 0) {
       this.setData({ currentIndex: this.data.currentIndex - 1 });

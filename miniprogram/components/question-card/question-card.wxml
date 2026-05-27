@@ -16,7 +16,7 @@
     data-key="{{item.key}}"
     bindtap="onTapOption"
   >
-    <view class="option-key">{{item.key}}</view>
+    <view class="option-key">{{selected.indexOf(item.key) >= 0 ? '●' : '○'}} {{item.key}}</view>
     <view class="option-text">{{item.text}}</view>
     <view class="option-icon" wx:if="{{mode === 'review'}}">
       <text wx:if="{{question.answer.indexOf(item.key) >= 0}}">✓</text>

@@ -121,3 +121,78 @@
   flex-direction: column;
   min-height: 100vh;
 }
+
+/* 题目卡片内联样式 */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.type-tag {
+  font-size: 22rpx;
+  color: #1a5f4a;
+  background: #e8f4ef;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.score {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stem {
+  font-size: 30rpx;
+  line-height: 1.7;
+  margin-bottom: 28rpx;
+  color: #222;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+  margin-bottom: 16rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  border: 3rpx solid #e8e8e8;
+}
+
+.option.selected {
+  border-color: #1a5f4a;
+  background: #eef7f3;
+  box-shadow: 0 2rpx 12rpx rgba(26, 95, 74, 0.12);
+}
+
+.option-key {
+  font-weight: 700;
+  font-size: 30rpx;
+  color: #999;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #e8e8e8;
+  flex-shrink: 0;
+}
+
+.option.selected .option-key {
+  color: #fff;
+  background: #1a5f4a;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  margin-left: 16rpx;
+}
+
+.option-icon {
+  width: 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
