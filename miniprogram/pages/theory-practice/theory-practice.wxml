@@ -60,8 +60,8 @@
 
 <!-- 空态 -->
 <view class="empty" wx:elif="{{!loading}}">
-  <view class="empty-text">该考点暂无题目</view>
-  <navigator url="/pages/theory-topics/theory-topics" class="btn-back">返回考点列表</navigator>
+  <view class="empty-text">{{source === 'wrongbook' ? '暂无错题' : '该考点暂无题目'}}</view>
+  <navigator url="{{source === 'wrongbook' ? '/pages/wrong-book/wrong-book' : '/pages/theory-topics/theory-topics'}}" class="btn-back">{{source === 'wrongbook' ? '返回错题本' : '返回考点列表'}}</navigator>
 </view>
 
 <!-- 加载态 -->

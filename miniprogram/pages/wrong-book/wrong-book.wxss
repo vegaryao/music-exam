@@ -1,7 +1,21 @@
 .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 24rpx 0;
   font-size: 26rpx;
   color: #999;
+}
+
+.btn-practice-all {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 24rpx;
+  background: #1a5f4a;
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 10rpx;
+  border: none;
 }
 
 .wb-item {
@@ -45,6 +59,62 @@
   margin-top: 20rpx;
   padding-top: 20rpx;
   border-top: 1rpx solid #f0f0f0;
+}
+
+/* 选项 */
+.wb-option {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 16rpx;
+  margin-bottom: 8rpx;
+  border-radius: 8rpx;
+  background: #f8f8f8;
+  font-size: 26rpx;
+}
+
+.opt-correct {
+  background: #eafaf1;
+  border: 2rpx solid #27ae60;
+}
+
+.opt-key {
+  font-weight: 700;
+  width: 40rpx;
+  flex-shrink: 0;
+}
+
+.opt-text {
+  flex: 1;
+}
+
+.opt-tag {
+  font-size: 22rpx;
+  color: #27ae60;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* 解析 */
+.analysis-box {
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background: #fdf8e8;
+  border-radius: 10rpx;
+  border-left: 5rpx solid #f0c040;
+}
+
+.analysis-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #b8860b;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.analysis-body {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.6;
 }
 
 .answer-row {

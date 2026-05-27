@@ -14,8 +14,14 @@ Page({
   },
 
   onLoad(options) {
-    this.setData({ topicId: options.topicId || '' });
-    this.loadQuestions();
+    const source = options.source || '';
+    const topicId = options.topicId || '';
+    this.setData({ topicId, source });
+    if (source === 'wrongbook') {
+      this.loadWrongQuestions();
+    } else {
+      this.loadQuestions();
+    }
   },
 
   /** 同步计算属性到 data */
@@ -26,6 +32,47 @@ Page({
       mode: state ? 'review' : 'answer',
       answeredCount: Object.keys(this.data.answerMap).length,
     });
+  },
+
+  async loadWrongQuestions() {
+    this.setData({ loading: true });
+    try {
+      const app = getApp();
+      const ids = (app && app.globalData && app.globalData.wrongPracticeIds) || [];
+      app.globalData.wrongPracticeIds = null;
+
+      if (!ids.length) {
+        this.setData({ loading: false });
+        wx.showToast({ title: '暂无错题', icon: 'none' });
+        return;
+      }
+
+      // 逐个获取题目，单个失败不影响整体
+      const questions = [];
+      for (const id of ids) {
+        try {
+          const q = await callCloudWithToast('question-get', { id });
+          if (q && q.id) questions.push(q);
+        } catch (_) { /* 单题失败跳过 */ }
+      }
+
+      if (!questions.length) {
+        this.setData({ loading: false });
+        wx.showToast({ title: '题目已失效', icon: 'none' });
+        return;
+      }
+
+      this.setData({
+        questions,
+        currentIndex: 0,
+        selected: [],
+        loading: false,
+      });
+      this.syncComputed();
+      wx.showToast({ title: `共 ${questions.length} 道错题`, icon: 'none' });
+    } catch (err) {
+      this.setData({ loading: false });
+    }
   },
 
   async loadQuestions() {

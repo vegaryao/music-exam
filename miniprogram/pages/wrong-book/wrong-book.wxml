@@ -1,6 +1,8 @@
+<wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container">
   <view class="header" wx:if="{{!loading && total > 0}}">
     <text>共 {{total}} 道错题</text>
+    <button class="btn-practice-all" bindtap="practiceAll">练习全部错题</button>
   </view>
 
   <!-- 列表 -->
@@ -17,19 +19,27 @@
       <text class="expand-icon">{{expandedId === item.id ? '▲' : '▼'}}</text>
     </view>
 
-    <!-- 展开：答案 + 解析 + 操作 -->
+    <!-- 展开：选项 + 正确答案 + 解析 + 操作 -->
     <view class="wb-detail" wx:if="{{expandedId === item.id}}">
-      <view class="answer-row">
-        <text class="label">正确答案：</text>
-        <text class="value">{{item.answer.join('、')}}</text>
+      <!-- 选项 -->
+      <view
+        wx:for="{{item.options}}"
+        wx:key="key"
+        class="wb-option {{W.includes(item.answer, opt.key) ? 'opt-correct' : ''}}"
+        wx:for-item="opt"
+      >
+        <text class="opt-key">{{opt.key}}.</text>
+        <text class="opt-text">{{opt.text}}</text>
+        <text class="opt-tag" wx:if="{{W.includes(item.answer, opt.key)}}">✓ 正确答案</text>
       </view>
-      <view class="analysis-row" wx:if="{{item.analysis}}">
-        <text class="label">解析：</text>
-        <text class="analysis-text">{{item.analysis}}</text>
+
+      <view class="analysis-box" wx:if="{{item.analysis}}">
+        <text class="analysis-label">解析</text>
+        <text class="analysis-body">{{item.analysis}}</text>
       </view>
+
       <view class="wb-actions">
-        <button class="btn-sm btn-outline-sm" data-topic-id="{{item.topicId}}" bindtap="goPractice" size="mini">加强训练</button>
-        <button class="btn-sm btn-danger" data-id="{{item.id}}" data-_id="{{item._id}}" bindtap="onRemove" size="mini">移除</button>
+        <button class="btn-sm btn-danger" data-id="{{item.id}}" data-_id="{{item._id}}" catchtap="onRemove" size="mini">移除</button>
       </view>
     </view>
   </view>
@@ -42,6 +52,5 @@
     <navigator url="/pages/theory-topics/theory-topics" class="btn-primary">去练习</navigator>
   </view>
 
-  <!-- 加载态 -->
   <view class="loading" wx:if="{{loading}}">加载中…</view>
 </view>

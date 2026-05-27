@@ -56,4 +56,15 @@ Page({
     const topicId = e.currentTarget.dataset.topicId;
     wx.navigateTo({ url: `/pages/theory-practice/theory-practice?topicId=${topicId || ''}` });
   },
+
+  practiceAll() {
+    const ids = this.data.list.map((item) => item.id);
+    if (!ids.length) {
+      wx.showToast({ title: '错题本为空', icon: 'none' });
+      return;
+    }
+    // 将题目 ID 列表传给练习页
+    getApp().globalData.wrongPracticeIds = ids;
+    wx.navigateTo({ url: '/pages/theory-practice/theory-practice?source=wrongbook' });
+  },
 });
