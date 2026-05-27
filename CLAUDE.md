@@ -123,7 +123,18 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **现象**：导入 `questions.json`（数组格式 `[...]`）报错"导入数据格式不正确"，`.jsonl` 后缀报错"only support .json or .csv"。
 **解决**：格式必须是 **JSON Lines（每行一个 JSON 对象，无外层数组）**，文件扩展名必须是 `.json`。
 
-### 9. 云部署前置条件
+### 9. tabBar 页面必须用 switchTab 跳转
+
+**现象**：首页 `<navigator>` 或 `wx.navigateTo` 跳 tabBar 页面（如练习页）无反应。
+**根因**：微信小程序中 tabBar 页面不能用 `navigateTo`，必须用 `wx.switchTab` 或 `<navigator open-type="switchTab">`。
+**教训**：跳转前确认目标页面是否在 tabBar 中注册。
+
+### 10. lazyCodeLoading 导致 WXML 找不到
+
+**现象**：`app.json` 中 `lazyCodeLoading: "requiredComponents"` 导致 WXML 文件找不到、页面白屏。
+**解决**：移除 `lazyCodeLoading` 配置项，该特性在部分基础库版本有 bug。
+
+### 11. 云部署前置条件
 
 - 部署云函数前，必须右键 `cloudfunctions/` 根目录选择云环境
 - 数据库集合需要先在控制台手动创建，云函数无法凭空建集合
