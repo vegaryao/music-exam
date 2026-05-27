@@ -21,4 +21,13 @@ Page({
     }));
     this.setData({ topics });
   },
+
+  goRandomPractice() {
+    wx.navigateTo({ url: '/pages/theory-practice/theory-practice' });
+  },
+
+  goTopicPractice(e) {
+    const topicId = e.currentTarget.dataset.topicId;
+    wx.navigateTo({ url: `/pages/theory-practice/theory-practice?topicId=${topicId}` });
+  },
 });

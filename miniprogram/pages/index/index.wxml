@@ -25,7 +25,7 @@
       <text class="section-title">开始练习</text>
     </view>
 
-    <navigator url="/pages/theory-topics/theory-topics" class="card action-item">
+    <navigator url="/pages/theory-topics/theory-topics" open-type="switchTab" class="card action-item">
       <view class="action-icon">📝</view>
       <view class="action-info">
         <view class="action-title">按考点练习</view>

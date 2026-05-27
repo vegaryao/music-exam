@@ -23,11 +23,11 @@ exports.main = async () => {
           _id: user._id,
           openid: user.openid,
           role: user.role || 'student',
-          orgId: user.orgId || '',
-          classId: user.classId || '',
+          orgCode: user.orgCode || '',
+          classCode: user.classCode || '',
           realName: user.realName || '',
         },
-        needBind: !user.classId,
+        needBind: !user.classCode,
       },
     };
   } catch (err) {
