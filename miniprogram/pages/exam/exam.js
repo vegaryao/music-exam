@@ -27,6 +27,15 @@ Page({
     }
   },
 
+  shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  },
+
   loadWrongBookExam() {
     const app = getApp();
     const data = (app && app.globalData && app.globalData.wrongPracticeData) || null;
@@ -44,7 +53,7 @@ Page({
 
     this.setData({
       paper: { title: '错题练习', durationMinutes: 999 },
-      questions,
+      questions: this.shuffle(questions),
       answers,
       remainingSeconds: 999 * 60,
       loading: false,
@@ -63,6 +72,7 @@ Page({
       const res = await callCloudWithToast('paper-get', {
         paperId: this.data.paperId,
         mode: 'exam',
+        randomCount: 16,
       });
       const paper = res.paper;
       const questions = res.questions || [];
@@ -72,7 +82,7 @@ Page({
 
       this.setData({
         paper,
-        questions,
+        questions: this.shuffle(questions),
         answers,
         remainingSeconds: (paper.durationMinutes || 30) * 60,
         loading: false,

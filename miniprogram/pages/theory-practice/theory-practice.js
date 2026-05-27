@@ -83,7 +83,7 @@ Page({
         page: 1,
         pageSize: 20,
       });
-      const questions = (list && list.list) || [];
+      const questions = this.shuffle(list && list.list || []);
       this.setData({
         questions,
         currentIndex: 0,
@@ -97,6 +97,15 @@ Page({
     } catch (err) {
       this.setData({ loading: false });
     }
+  },
+
+  shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
   },
 
   onSelect(e) {
