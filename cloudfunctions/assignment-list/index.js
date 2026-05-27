@@ -5,14 +5,14 @@ const db = cloud.database();
 exports.main = async () => {
   const { OPENID } = cloud.getWXContext();
   const userRes = await db.collection('users').where({ openid: OPENID }).limit(1).get();
-  if (!userRes.data.length || !userRes.data[0].classId) {
+  if (!userRes.data.length || !userRes.data[0].classCode) {
     return { code: 0, data: [] };
   }
-  const classId = userRes.data[0].classId;
+  const classCode = userRes.data[0].classCode;
   const now = new Date();
   const { data } = await db
     .collection('assignments')
-    .where({ classId })
+    .where({ classCode })
     .orderBy('dueAt', 'asc')
     .limit(20)
     .get();

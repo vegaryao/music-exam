@@ -5,7 +5,7 @@
     wx:for="{{classes}}"
     wx:key="_id"
     class="card class-item"
-    data-id="{{item._id}}"
+    data-code="{{item.code}}"
     data-name="{{item.name}}"
     bindtap="onTapClass"
   >

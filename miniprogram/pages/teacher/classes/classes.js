@@ -22,11 +22,11 @@ Page({
   },
 
   async onTapClass(e) {
-    const classId = e.currentTarget.dataset.id;
+    const classCode = e.currentTarget.dataset.code;
     const name = e.currentTarget.dataset.name;
 
     try {
-      const res = await callCloudWithToast('stats-class-overview', { classId });
+      const res = await callCloudWithToast('stats-class-overview', { classCode });
       wx.showModal({
         title: `${name} 概况`,
         content: `学生数: ${res.studentCount || 0}\n已提交: ${res.submittedCount || 0}`,

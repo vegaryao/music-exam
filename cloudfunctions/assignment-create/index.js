@@ -2,20 +2,15 @@ const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
-/**
- * 教师布置作业
- * 入参: { classId, paperId, title, dueAt }
- */
 exports.main = async (event) => {
   try {
-    const { classId, paperId, title, dueAt } = event;
+    const { classCode, paperId, title, dueAt } = event;
     const { OPENID } = cloud.getWXContext();
 
-    if (!classId || !paperId) {
-      return { code: 400, message: '缺少 classId 或 paperId' };
+    if (!classCode || !paperId) {
+      return { code: 400, message: '缺少 classCode 或 paperId' };
     }
 
-    // 鉴权
     const { data: users } = await db.collection('users').where({ openid: OPENID }).limit(1).get();
     if (!users.length) return { code: 403, message: '未授权' };
 
@@ -24,7 +19,6 @@ exports.main = async (event) => {
       return { code: 403, message: '仅限教师' };
     }
 
-    // 查试卷标题
     let paperTitle = title || '作业';
     try {
       const paperRes = await db.collection('papers').where({ id: paperId }).limit(1).get();
@@ -33,7 +27,7 @@ exports.main = async (event) => {
 
     const { _id } = await db.collection('assignments').add({
       data: {
-        classId,
+        classCode,
         paperId,
         title: paperTitle,
         dueAt: dueAt ? new Date(dueAt) : null,

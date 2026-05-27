@@ -68,7 +68,7 @@ Page({
     this.setData({ submitting: true });
     try {
       await callCloudWithToast('assignment-create', {
-        classId: cls._id,
+        classCode: cls.code,
         paperId: paper.id,
         title: paper.title,
         dueAt: dueAt || undefined,
