@@ -49,13 +49,14 @@ exports.main = async (event) => {
       });
     }
 
-    // exam 模式隐藏答案
+    // exam 模式同样包含答案和解析（WXML 不渲染，仅用于本地判分）
     const ordered = questions.map((q) => {
       if (mode === 'exam') {
         return {
           id: q.id, subject: q.subject, type: q.type, topicId: q.topicId,
           difficulty: q.difficulty, stem: q.stem, options: q.options,
-          score: q.score, audioUrl: q.audioUrl || '', imageUrl: q.imageUrl || '',
+          score: q.score, answer: q.answer, analysis: q.analysis || '',
+          audioUrl: q.audioUrl || '', imageUrl: q.imageUrl || '',
         };
       }
       return q;

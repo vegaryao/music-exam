@@ -2,11 +2,14 @@ const { callCloud } = require('../../utils/request');
 
 // 考点名称映射
 const TOPIC_NAMES = {
-  pitch: '音高与音准',
   interval: '音程',
+  chord: '和弦',
+  scale: '调式调性',
+  rhythm: '节拍节奏',
+  clef: '记谱法',
+  form: '综合题',
+  pitch: '音高与音准',
   triad: '三和弦',
-  rhythm: '节奏与节拍',
-  scale: '调式与音阶',
   key_signature: '调号',
   notation: '记谱法',
   musical_term: '音乐术语',
@@ -39,6 +42,12 @@ Page({
   async loadStats() {
     try {
       const stats = await callCloud('stats-user-profile', {});
+      if (stats && stats.weakTopics) {
+        stats.weakTopics = stats.weakTopics.map((t) => ({
+          ...t,
+          name: TOPIC_NAMES[t.topicId] || t.topicId,
+        }));
+      }
       this.setData({ stats });
     } catch (_) {
       // 云函数未部署时静默

@@ -18,6 +18,7 @@ Page({
 
   onLoad(options) {
     const source = options.source || '';
+    this.setData({ source });
     if (source === 'wrongbook') {
       this.loadWrongBookExam();
     } else {
@@ -80,14 +81,17 @@ Page({
       const answers = {};
       questions.forEach((q) => { answers[q.id] = []; });
 
+      const isPractice = this.data.source === 'random';
+      if (isPractice) paper.title = '随机练习';
+
       this.setData({
         paper,
         questions: this.shuffle(questions),
         answers,
-        remainingSeconds: (paper.durationMinutes || 30) * 60,
+        remainingSeconds: isPractice ? 999 * 60 : (paper.durationMinutes || 30) * 60,
         loading: false,
       });
-      this.startTimer();
+      if (!isPractice) this.startTimer();
     } catch (err) {
       this.setData({ loading: false });
     }
@@ -179,8 +183,8 @@ Page({
 
     this.setData({ submitted: true, loading: true });
 
-    if (this.data.source === 'wrongbook') {
-      this.submitWrongBook();
+    if (this.data.source === 'wrongbook' || this.data.source === 'random') {
+      this.submitPracticeMode();
       return;
     }
 
@@ -217,8 +221,9 @@ Page({
     }
   },
 
-  submitWrongBook() {
+  submitPracticeMode() {
     wx.hideLoading();
+    const isWrongBook = this.data.source === 'wrongbook';
     const questions = this.data.questions;
     let score = 0;
     let totalScore = 0;
@@ -244,24 +249,29 @@ Page({
         analysis: q.analysis || '',
       });
 
-      // 答对则从错题本移除
-      if (correct) {
+      // 错题管理：错题模式答对移除；随机模式答错加入错题本
+      if (isWrongBook && correct) {
         wx.cloud.callFunction({
           name: 'wrongbook-remove',
           data: { questionId: q.id },
+        }).catch(() => {});
+      } else if (!isWrongBook && !correct) {
+        wx.cloud.callFunction({
+          name: 'practice-submit',
+          data: { questionId: q.id, userAnswer },
         }).catch(() => {});
       }
     });
 
     getApp().globalData.examReview = {
-      paperId: 'wrongbook',
-      paperTitle: '错题练习',
+      paperId: isWrongBook ? 'wrongbook' : 'random',
+      paperTitle: isWrongBook ? '错题练习' : '随机练习',
       score,
       totalScore,
       details,
     };
     wx.redirectTo({
-      url: `/pages/exam-result/exam-result?paperId=wrongbook&score=${score}&totalScore=${totalScore}`,
+      url: `/pages/exam-result/exam-result?paperId=${isWrongBook ? 'wrongbook' : 'random'}&score=${score}&totalScore=${totalScore}`,
     });
   },
 });

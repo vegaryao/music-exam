@@ -40,7 +40,7 @@
     <view class="card-title">薄弱考点</view>
     <view class="topic-list">
       <view wx:for="{{stats.weakTopics}}" wx:key="topicId" class="topic-item">
-        <text class="topic-name">{{item.topicId}}</text>
+        <text class="topic-name">{{item.name}}</text>
         <view class="topic-bar-wrap">
           <view class="topic-bar" style="width: {{item.count * 20}}%"></view>
         </view>

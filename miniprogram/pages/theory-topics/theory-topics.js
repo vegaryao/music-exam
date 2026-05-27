@@ -23,7 +23,7 @@ Page({
   },
 
   goRandomPractice() {
-    wx.navigateTo({ url: '/pages/theory-practice/theory-practice' });
+    wx.navigateTo({ url: '/pages/exam/exam?source=random&paperId=PAPER-DEMO' });
   },
 
   goTopicPractice(e) {
