@@ -58,13 +58,31 @@ Page({
   },
 
   practiceAll() {
-    const ids = this.data.list.map((item) => item.id);
-    if (!ids.length) {
+    if (!this.data.list.length) {
       wx.showToast({ title: '错题本为空', icon: 'none' });
       return;
     }
-    // 将题目 ID 列表传给练习页
-    getApp().globalData.wrongPracticeIds = ids;
-    wx.navigateTo({ url: '/pages/theory-practice/theory-practice?source=wrongbook' });
+    // 按 question ID 去重
+    const seen = {};
+    const unique = [];
+    this.data.list.forEach((item) => {
+      if (!seen[item.id]) {
+        seen[item.id] = true;
+        unique.push(item);
+      }
+    });
+
+    getApp().globalData.wrongPracticeData = {
+      questions: unique.map((item) => ({
+        id: item.id,
+        type: item.type,
+        stem: item.stem,
+        options: item.options,
+        answer: item.answer,
+        analysis: item.analysis,
+        score: item.score || 2,
+      })),
+    };
+    wx.navigateTo({ url: '/pages/exam/exam?source=wrongbook' });
   },
 });

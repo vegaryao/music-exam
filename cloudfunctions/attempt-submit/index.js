@@ -56,11 +56,20 @@ exports.main = async (event) => {
         analysis: q.analysis || '',
       });
 
-      // 错题写入
+      // 错题写入（先查重避免重复）
       if (!correct) {
-        db.collection('wrong_book').add({
-          data: { openid: OPENID, questionId: qid, createdAt: db.serverDate() },
-        }).catch(() => {});
+        db.collection('wrong_book')
+          .where({ openid: OPENID, questionId: qid })
+          .limit(1)
+          .get()
+          .then((res) => {
+            if (!res.data.length) {
+              return db.collection('wrong_book').add({
+                data: { openid: OPENID, questionId: qid, createdAt: db.serverDate() },
+              });
+            }
+          })
+          .catch(() => {});
       }
     });
 

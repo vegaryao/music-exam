@@ -33,14 +33,26 @@ exports.main = async (event) => {
     const qMap = {};
     questions.forEach((q) => { qMap[q.id] = q; });
 
-    const list = entries
-      .filter((e) => qMap[e.questionId])
-      .map((e) => ({
-        _id: e._id,
-        ...qMap[e.questionId],
-        wrongAt: e.createdAt,
-      }));
+    // 按 questionId 去重，保留最新记录，删除旧重复
+    const seen = {};
+    const deduped = [];
+    const toDelete = [];
+    entries.forEach((e) => {
+      if (!qMap[e.questionId]) return;
+      if (seen[e.questionId]) {
+        toDelete.push(e._id);
+      } else {
+        seen[e.questionId] = true;
+        deduped.push({ _id: e._id, ...qMap[e.questionId], wrongAt: e.createdAt });
+      }
+    });
 
+    // 后台清理重复记录
+    toDelete.forEach((_id) => {
+      coll.doc(_id).remove().catch(() => {});
+    });
+
+    const list = deduped;
     const { total } = await coll.where({ openid: OPENID }).count();
 
     return { code: 0, data: { list, total } };

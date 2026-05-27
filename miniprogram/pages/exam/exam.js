@@ -17,9 +17,41 @@ Page({
   _timer: null,
 
   onLoad(options) {
-    const paperId = options.paperId || 'PAPER-DEMO';
-    this.setData({ paperId });
-    this.loadPaper();
+    const source = options.source || '';
+    if (source === 'wrongbook') {
+      this.loadWrongBookExam();
+    } else {
+      const paperId = options.paperId || 'PAPER-DEMO';
+      this.setData({ paperId });
+      this.loadPaper();
+    }
+  },
+
+  loadWrongBookExam() {
+    const app = getApp();
+    const data = (app && app.globalData && app.globalData.wrongPracticeData) || null;
+    if (!data || !data.questions || !data.questions.length) {
+      wx.showToast({ title: '暂无错题', icon: 'none' });
+      setTimeout(() => wx.navigateBack(), 1500);
+      return;
+    }
+    app.globalData.wrongPracticeData = null;
+
+    const questions = data.questions;
+    const totalScore = questions.reduce((s, q) => s + (q.score || 2), 0);
+    const answers = {};
+    questions.forEach((q) => { answers[q.id] = []; });
+
+    this.setData({
+      paper: { title: '错题练习', durationMinutes: 999 },
+      questions,
+      answers,
+      remainingSeconds: 999 * 60,
+      loading: false,
+      source: 'wrongbook',
+    });
+    this.updateTimerText();
+    // 错题模式不启动倒计时
   },
 
   onUnload() {
@@ -136,6 +168,12 @@ Page({
     }
 
     this.setData({ submitted: true, loading: true });
+
+    if (this.data.source === 'wrongbook') {
+      this.submitWrongBook();
+      return;
+    }
+
     wx.showLoading({ title: '提交中…', mask: true });
 
     try {
@@ -153,7 +191,6 @@ Page({
       });
 
       wx.hideLoading();
-      // 将答题详情通过 globalData 传递给结果页
       getApp().globalData.examReview = {
         paperId: this.data.paperId,
         paperTitle: this.data.paper.title,
@@ -168,5 +205,53 @@ Page({
       this.setData({ submitted: false, loading: false });
       wx.hideLoading();
     }
+  },
+
+  submitWrongBook() {
+    wx.hideLoading();
+    const questions = this.data.questions;
+    let score = 0;
+    let totalScore = 0;
+    const details = [];
+
+    questions.forEach((q) => {
+      const userAnswer = this.data.answers[q.id] || [];
+      const correct = [...(q.answer || [])].sort().join(',') === [...userAnswer].sort().join(',');
+      const qScore = q.score || 2;
+      totalScore += qScore;
+      if (correct) score += qScore;
+
+      details.push({
+        questionId: q.id,
+        userAnswer,
+        correct,
+        correctAnswer: q.answer,
+        score: correct ? qScore : 0,
+        maxScore: qScore,
+        stem: q.stem,
+        options: q.options,
+        type: q.type,
+        analysis: q.analysis || '',
+      });
+
+      // 答对则从错题本移除
+      if (correct) {
+        wx.cloud.callFunction({
+          name: 'wrongbook-remove',
+          data: { questionId: q.id },
+        }).catch(() => {});
+      }
+    });
+
+    getApp().globalData.examReview = {
+      paperId: 'wrongbook',
+      paperTitle: '错题练习',
+      score,
+      totalScore,
+      details,
+    };
+    wx.redirectTo({
+      url: `/pages/exam-result/exam-result?paperId=wrongbook&score=${score}&totalScore=${totalScore}`,
+    });
   },
 });
