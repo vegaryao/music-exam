@@ -118,7 +118,12 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **根因**：`Promise.all` 中任何一个 `question-get` 调用 reject，整个 Promise 失败。
 **解决**：改用 `for...of` 循环 + 单题 `try/catch`，单个失败不影响其他。
 
-### 8. 云部署前置条件
+### 8. 云数据库导入必须 JSON Lines + .json 后缀
+
+**现象**：导入 `questions.json`（数组格式 `[...]`）报错"导入数据格式不正确"，`.jsonl` 后缀报错"only support .json or .csv"。
+**解决**：格式必须是 **JSON Lines（每行一个 JSON 对象，无外层数组）**，文件扩展名必须是 `.json`。
+
+### 9. 云部署前置条件
 
 - 部署云函数前，必须右键 `cloudfunctions/` 根目录选择云环境
 - 数据库集合需要先在控制台手动创建，云函数无法凭空建集合
