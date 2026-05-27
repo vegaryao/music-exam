@@ -3,6 +3,10 @@ miniprogram_npm/
 project.private.config.json
 data/questions.full.json
 data/questions.json
+data/questions-new.json
+data/*.jsonl
+data/questions-batch-*.json
+data/questions-import.json
 data/*.xlsx
 *.log
 .DS_Store
