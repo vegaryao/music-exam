@@ -73,3 +73,53 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 ## 参考考纲
 
 广东省音乐类专业省统考：**乐理与听写**（首期仅练乐理笔试/机考选择题部分）。考点树见 `docs/topic-tree.json`。
+
+## 踩坑记录（Phase 1 实战经验）
+
+### 1. 组件 WXML 编译缓存 bug
+
+**现象**：修改组件 `.wxml` / `.wxss` 文件后，微信开发者工具编译不生效，页面级 WXML 修改正常。
+**根因**：开发者工具对组件的编译缓存机制有缺陷，组件文件变更不触发重新编译。
+**解决**：把组件模板内联到页面 WXML 中，不再依赖 `<question-card>` 组件。**教训：MVP 阶段优先用页面内联模板，避免组件缓存问题。**
+
+### 2. WXML 不支持 Array.indexOf()
+
+**现象**：`{{selected.indexOf(item.key) >= 0}}` 表达式在 WXML 中始终返回 false，即使数组确实包含该元素。
+**根因**：微信小程序的 WXML 数据绑定表达式受限，`Array.prototype.indexOf` 不可用。
+**解决**：创建 `utils/wxs-helpers.wxs`，用 WXS 模块提供 `W.includes(arr, val)` 函数。在 WXML 顶部引入 `<wxs module="W" src="/utils/wxs-helpers.wxs" />`。
+**教训：WXML 中数组/对象操作一律走 WXS，不要依赖 JS 原型方法。**
+
+### 3. wx-server-sdk 不支持 createIndex
+
+**现象**：`db.collection('xxx').createIndex(...)` 报错 `is not a function`。
+**根因**：微信云开发的 Node SDK 没有暴露 createIndex 方法。
+**解决**：索引在「云开发控制台 → 数据库 → 索引管理」手动创建，`admin-init-db` 云函数仅负责创建集合。
+
+### 4. 字段名不一致导致静默失败
+
+**现象**：`org-bind` 写入 `orgCode`/`classCode`，但教师端云函数查询 `orgId`/`classId`，查不到数据。
+**教训**：**数据库字段名一次定好，全局搜索替换确保所有云函数和页面一致。** 当前统一为 `orgCode` / `classCode`。
+
+### 5. question-list 排除 analysis 字段
+
+**现象**：练习页提交后不显示解析。
+**根因**：`question-list` 云函数用 `.field()` 只返回 `id/type/topicId/stem/options/score`，排除了 `analysis`。但 `practice-submit` 返回解析存在 `answerMap` 中。
+**解决**：练习页 WXML 从 `answerMap[qid].analysis` 读取解析，而不是 `question.analysis`。
+
+### 6. attempt-submit 不查重写入错题本
+
+**现象**：同一题答错多次，错题本出现重复条目。
+**根因**：`practice-submit` 写入前会查重，但 `attempt-submit`（模考交卷）直接 `add`。
+**解决**：`attempt-submit` 写入前先 `where({ openid, questionId }).get()` 检查是否存在。`wrongbook-list` 也加入按 questionId 去重 + 清理旧重复记录。
+
+### 7. Promise.all 单题失败导致整批中断
+
+**现象**：错题合集练习加载失败，显示"暂无错题"。
+**根因**：`Promise.all` 中任何一个 `question-get` 调用 reject，整个 Promise 失败。
+**解决**：改用 `for...of` 循环 + 单题 `try/catch`，单个失败不影响其他。
+
+### 8. 云部署前置条件
+
+- 部署云函数前，必须右键 `cloudfunctions/` 根目录选择云环境
+- 数据库集合需要先在控制台手动创建，云函数无法凭空建集合
+- `.gitignore` 必须排除 `project.private.config.json` 和完整题库文件

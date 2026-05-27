@@ -30,9 +30,20 @@ module.exports = {
 |-----------|------|-------|
 | `auth-login` | 微信登录，返回用户/绑定状态 | W1 |
 | `org-bind` | 机构码+班级码绑定 | W1 |
-| `question-list` | 题目列表查询（不含答案） | W2 |
-| `practice-submit` | 提交单题判分+解析 | W2 |
-| `assignment-list` | 学生端获取本班作业 | W4 |
+| `admin-init-db` | 初始化测试机构/班级/试卷 | W1 |
+| `admin-import-questions` | 批量导入题库 | W1 |
+| `question-list` | 题目列表（不含答案） | W2 |
+| `question-get` | 单题详情 | W2 |
+| `practice-submit` | 单题判分+解析+错题 | W2 |
+| `paper-get` | 获取试卷 | W3 |
+| `attempt-submit` | 模考交卷 | W3 |
+| `wrongbook-list` | 错题列表 | W3 |
+| `wrongbook-remove` | 移除错题 | W3 |
+| `org-list-classes` | 教师班级列表 | W4 |
+| `stats-class-overview` | 班级统计 | W4 |
+| `stats-user-profile` | 学生个人统计 | W4 |
+| `assignment-create` | 布置作业 | W4 |
+| `assignment-list` | 学生待完成作业 | W4 |
 
 ## 4. 数据库集合
 
@@ -51,13 +62,14 @@ module.exports = {
 
 **安全规则**：`users` 集合读权限设为「仅创建者可读」，其余集合根据 phase 逐步收紧。
 
-## 5. 导入样例题库
+## 5. 导入题库
 
-```bash
-node tools/import-questions.js data/sample-questions.json
+```powershell
+cd E:\porject\ppt2
+node tools/import-questions.js (Get-ChildItem data\*.xlsx).FullName -o data/questions.json
 ```
 
-或通过云开发控制台导入 JSON → 云数据库 `questions` 集合。
+云开发控制台 → `questions` 集合 → 导入 `data/questions.json`（300 题），或调用云函数 `admin-import-questions`。
 
 ## 6. 手动录入测试数据
 
