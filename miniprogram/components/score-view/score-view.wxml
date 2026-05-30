@@ -1,0 +1,25 @@
+<view class="score-view">
+  <view class="score-meta" wx:if="{{question.scoreSpec}}">
+    <text class="meta-item">{{question.scoreSpec.keySignature}}大调</text>
+    <text class="meta-item">{{question.scoreSpec.timeSignature}}</text>
+    <text class="meta-item">♩ = {{question.scoreSpec.tempo}}</text>
+  </view>
+  <view class="score-image-wrap" wx:if="{{hasImage}}">
+    <image
+      class="score-image"
+      src="{{question.scoreImageUrl}}"
+      mode="widthFix"
+      binderror="onImageError"
+    />
+  </view>
+  <view class="score-placeholder" wx:else>
+    <view class="staff-placeholder">
+      <text class="staff-icon">𝄞</text>
+      <text class="staff-hint">五线谱（{{question.scoreSpec.keySignature || 'C'}}大调 {{question.scoreSpec.timeSignature || '4/4'}}）</text>
+      <text class="staff-hint">共 {{question.scoreSpec.notes ? question.scoreSpec.notes.length : 0}} 个音 · {{question.scoreSpec.tempo || 80}} BPM</text>
+    </view>
+  </view>
+  <view class="score-stem" wx:if="{{question.stem}}">
+    <text>{{question.stem}}</text>
+  </view>
+</view>

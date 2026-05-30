@@ -1,0 +1,74 @@
+<view class="vocal-recorder">
+  <!-- 录制前 -->
+  <view class="recorder-idle" wx:if="{{state === 'idle'}}">
+    <view class="rec-hint">点击下方按钮开始视唱</view>
+    <view class="rec-tips">录音时长上限 {{maxSeconds}} 秒</view>
+  </view>
+
+  <!-- 录制中 -->
+  <view class="recorder-active" wx:if="{{state === 'recording'}}">
+    <view class="rec-indicator">
+      <view class="rec-dot"></view>
+      <text class="rec-text">录音中</text>
+    </view>
+    <view class="rec-timer">{{recordTimeText}}</view>
+    <view class="rec-bar">
+      <view class="rec-bar-fill" style="width: {{recordTime / maxSeconds * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- 录制完成 -->
+  <view class="recorder-done" wx:if="{{state === 'recorded' || state === 'playing'}}">
+    <view class="done-icon">{{state === 'playing' ? '🔊' : '✅'}}</view>
+    <view class="done-text">{{state === 'playing' ? '播放中…' : '录制完成'}}</view>
+    <view class="done-time">时长 {{recordTimeText}}</view>
+  </view>
+
+  <!-- 按钮区 -->
+  <view class="recorder-actions">
+    <!-- 开始录音 -->
+    <button
+      wx:if="{{state === 'idle'}}"
+      class="btn-record btn-record-start"
+      disabled="{{disabled}}"
+      bindtap="startRecord"
+    >
+      <text class="btn-icon">🎤</text>
+      <text>开始视唱</text>
+    </button>
+
+    <!-- 停止录音 -->
+    <button
+      wx:if="{{state === 'recording'}}"
+      class="btn-record btn-record-stop"
+      bindtap="stopRecord"
+    >
+      <text class="btn-icon">⏹</text>
+      <text>完成录制</text>
+    </button>
+
+    <!-- 录制完成后的操作 -->
+    <view class="done-actions" wx:if="{{state === 'recorded' || state === 'playing'}}">
+      <button
+        wx:if="{{state === 'recorded'}}"
+        class="btn-record btn-record-play"
+        bindtap="playRecord"
+      >
+        <text class="btn-icon">▶</text>
+        <text>试听</text>
+      </button>
+      <button
+        wx:if="{{state === 'playing'}}"
+        class="btn-record btn-record-stop-play"
+        bindtap="stopPlay"
+      >
+        <text class="btn-icon">⏸</text>
+        <text>停止</text>
+      </button>
+      <button class="btn-record btn-record-retry" bindtap="resetRecord">
+        <text class="btn-icon">🔄</text>
+        <text>重录</text>
+      </button>
+    </view>
+  </view>
+</view>

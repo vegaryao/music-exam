@@ -1,0 +1,182 @@
+const { callCloud, callCloudWithToast } = require('../../utils/request');
+
+Page({
+  data: {
+    loading: true,
+    question: null,
+    questions: [],
+    currentIndex: 0,
+    topicId: '',
+    maxRecordSeconds: 90,
+    practiceRetries: 3,
+    retriesLeft: 3,
+    tempFilePath: '',
+    durationMs: 0,
+    scoring: false,
+    autoScore: null,
+    uploadProgress: 0,
+  },
+
+  onLoad(options) {
+    const topicId = options.topicId || '';
+    this.setData({ topicId });
+    this.loadQuestions();
+  },
+
+  async loadQuestions() {
+    this.setData({ loading: true });
+    try {
+      const result = await callCloud('question-list', {
+        subject: 'sight_singing',
+        topicId: this.data.topicId || undefined,
+        page: 1,
+        pageSize: 10,
+      });
+      const list = result && result.list ? result.list : [];
+      if (!list.length) {
+        this.setData({ loading: false });
+        wx.showToast({ title: '该考点暂无视唱题', icon: 'none' });
+        return;
+      }
+
+      // 随机打乱，取第一题
+      const shuffled = list.sort(() => Math.random() - 0.5);
+      this.setData({ questions: shuffled, currentIndex: 0, loading: false });
+      this.loadQuestionDetail(shuffled[0].id);
+    } catch (err) {
+      this.setData({ loading: false });
+      wx.showToast({ title: '加载题目失败', icon: 'none' });
+    }
+  },
+
+  async loadQuestionDetail(id) {
+    try {
+      const q = await callCloud('question-get', { id });
+      this.setData({
+        question: q,
+        maxRecordSeconds: q.maxRecordSeconds || 90,
+        practiceRetries: q.practiceRetries || 3,
+        retriesLeft: q.practiceRetries || 3,
+        autoScore: null,
+        tempFilePath: '',
+        durationMs: 0,
+      });
+    } catch (err) {
+      wx.showToast({ title: '题目详情加载失败', icon: 'none' });
+    }
+  },
+
+  /** 播放标准音 a¹=440Hz（优先 WebAudio 合成，降级本地 WAV） */
+  playReference() {
+    // 优先使用题目自带的 referenceAudioUrl
+    const refUrl = this.data.question && this.data.question.referenceAudioUrl;
+
+    // 方案1：WebAudio API 动态合成 440Hz（无需文件）
+    try {
+      const audioCtx = wx.createWebAudioContext();
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = 440;
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.3;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      setTimeout(() => {
+        try { osc.stop(); audioCtx.close(); } catch (_) {}
+      }, 2000);
+      return;
+    } catch (_) {
+      // WebAudio 不可用，降级 InnerAudioContext
+    }
+
+    // 方案2：InnerAudioContext（本地文件或云地址）
+    const audio = wx.createInnerAudioContext();
+    audio.src = refUrl || '/assets/a1-440.wav';
+    audio.onError((err) => {
+      console.error('[playReference]', err);
+      wx.showToast({ title: '标准音播放失败', icon: 'none' });
+    });
+    audio.play();
+  },
+
+  /** 录音完成回调 */
+  onRecordComplete(e) {
+    this.setData({
+      tempFilePath: e.detail.tempFilePath,
+      durationMs: e.detail.durationMs,
+    });
+  },
+
+  /** 重录回调 */
+  onRecordReset() {
+    this.setData({ tempFilePath: '', durationMs: 0 });
+  },
+
+  /** 提交评分 */
+  async submitScore() {
+    if (!this.data.tempFilePath) {
+      wx.showToast({ title: '请先录制视唱', icon: 'none' });
+      return;
+    }
+
+    this.setData({ scoring: true, uploadProgress: 0 });
+
+    try {
+      // 1. 上传录音到云存储
+      const uploadRes = await this._uploadRecording();
+      const fileId = uploadRes.fileID;
+
+      // 2. 调用 vocal-score 云函数评分
+      const autoScore = await callCloudWithToast('vocal-score', {
+        questionId: this.data.question.id,
+        fileId,
+        durationMs: this.data.durationMs,
+      });
+
+      this.setData({
+        autoScore,
+        scoring: false,
+        retriesLeft: this.data.retriesLeft - 1,
+      });
+    } catch (err) {
+      this.setData({ scoring: false });
+      wx.showToast({ title: '评分失败，请重试', icon: 'none' });
+    }
+  },
+
+  /** 上传录音文件 */
+  _uploadRecording() {
+    return new Promise((resolve, reject) => {
+      const uploadTask = wx.cloud.uploadFile({
+        cloudPath: `vocal-recordings/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.wav`,
+        filePath: this.data.tempFilePath,
+        success: resolve,
+        fail: reject,
+      });
+      uploadTask.onProgressUpdate((res) => {
+        this.setData({ uploadProgress: res.progress });
+      });
+    });
+  },
+
+  /** 再练一次（同一题重录） */
+  retryPractice() {
+    this.setData({
+      autoScore: null,
+      tempFilePath: '',
+      durationMs: 0,
+    });
+  },
+
+  /** 下一题 */
+  async nextQuestion() {
+    const nextIdx = this.data.currentIndex + 1;
+    if (nextIdx >= this.data.questions.length) {
+      wx.showToast({ title: '已是最后一题', icon: 'none' });
+      return;
+    }
+    this.setData({ currentIndex: nextIdx });
+    await this.loadQuestionDetail(this.data.questions[nextIdx].id);
+  },
+});

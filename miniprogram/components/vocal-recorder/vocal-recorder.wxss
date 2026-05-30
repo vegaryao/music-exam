@@ -1,0 +1,168 @@
+.vocal-recorder {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+}
+
+/* 待录制 */
+.recorder-idle {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.rec-hint {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.rec-tips {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 录制中 */
+.recorder-active {
+  text-align: center;
+  padding: 40rpx 0 32rpx;
+}
+
+.rec-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.rec-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #e74c3c;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.rec-text {
+  font-size: 28rpx;
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.rec-timer {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #333;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 24rpx;
+}
+
+.rec-bar {
+  width: 80%;
+  height: 8rpx;
+  background: #eee;
+  border-radius: 4rpx;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.rec-bar-fill {
+  height: 100%;
+  background: #e74c3c;
+  border-radius: 4rpx;
+  transition: width 1s linear;
+}
+
+/* 录制完成 */
+.recorder-done {
+  text-align: center;
+  padding: 40rpx 0 32rpx;
+}
+
+.done-icon {
+  font-size: 56rpx;
+  margin-bottom: 12rpx;
+}
+
+.done-text {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.done-time {
+  font-size: 26rpx;
+  color: #888;
+}
+
+/* 按钮区 */
+.recorder-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 24rpx;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.btn-record {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 24rpx 48rpx;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  border: none;
+  font-weight: 500;
+}
+
+.btn-record-start {
+  background: #1a5f4a;
+  color: #fff;
+  width: 80%;
+}
+
+.btn-record-stop {
+  background: #e74c3c;
+  color: #fff;
+  width: 80%;
+}
+
+.btn-record-play {
+  background: #3498db;
+  color: #fff;
+  padding: 20rpx 40rpx;
+}
+
+.btn-record-stop-play {
+  background: #e67e22;
+  color: #fff;
+  padding: 20rpx 40rpx;
+}
+
+.btn-record-retry {
+  background: #eee;
+  color: #666;
+  padding: 20rpx 40rpx;
+}
+
+.btn-record[disabled] {
+  opacity: 0.5;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+}
+
+.done-actions {
+  display: flex;
+  gap: 20rpx;
+  flex-wrap: wrap;
+  justify-content: center;
+}

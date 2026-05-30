@@ -2,7 +2,7 @@
   <!-- 头部 -->
   <view class="hero-card">
     <view class="hero-title">广东音乐高考</view>
-    <view class="hero-subtitle">乐理 · 机构版</view>
+    <view class="hero-subtitle">乐理 · 视唱 · 机构版</view>
   </view>
 
   <!-- 待完成作业 -->
@@ -30,6 +30,15 @@
       <view class="action-info">
         <view class="action-title">按考点练习</view>
         <view class="action-desc">选择考点，专项突破</view>
+      </view>
+      <view class="arrow">›</view>
+    </navigator>
+
+    <navigator url="/pages/vocal-topics/vocal-topics" class="card action-item">
+      <view class="action-icon">🎤</view>
+      <view class="action-info">
+        <view class="action-title">视唱练习</view>
+        <view class="action-desc">看谱录音，智能评分</view>
       </view>
       <view class="arrow">›</view>
     </navigator>

@@ -31,7 +31,8 @@
 |------|------|------|
 | `id` | 是 | 全局唯一，建议 `TY-年份-序号` |
 | `subject` | 是 | 首期固定 `theory` |
-| `type` | 是 | `single_choice` \| `multiple_choice` \| `true_false` |
+| `type` | 是 | `single_choice` \| `multiple_choice` \| `true_false` \| `sight_singing` |
+| `subject` | 是 | `theory` \| `sight_singing` |
 | `topicId` | 是 | 考点，见 `docs/topic-tree.json` |
 | `difficulty` | 否 | 1–5 |
 | `stem` | 是 | 题干，支持 `\n` |
@@ -103,3 +104,66 @@
 
 - `data/sample-questions.json` — 开发联调
 - 机构完整题库放 `data/` 外或 `.gitignore` 的 `data/questions.full.json`
+
+## 6. 视唱题型（`sight_singing`）
+
+视唱题结构与选择题不同，核心是 **scoreSpec**（评分模板）和谱面展示：
+
+```json
+{
+  "id": "VOC-GD-0001",
+  "subject": "sight_singing",
+  "type": "sight_singing",
+  "topicId": "vocal_key_1sharp",
+  "difficulty": 2,
+  "stem": "G 大调视唱练习",
+  "scoreImageUrl": "cloud://xxx/score.png",
+  "referenceAudioUrl": "cloud://xxx/a1-440.wav",
+  "maxRecordSeconds": 90,
+  "practiceRetries": 3,
+  "examMode": false,
+  "scoreSpec": {
+    "tempo": 88,
+    "timeSignature": "4/4",
+    "keySignature": "G",
+    "pickupBeats": 0,
+    "scoring": {
+      "pitchToleranceCents": 50,
+      "rhythmToleranceMs": 120
+    },
+    "notes": [
+      { "pitch": "D4", "startBeat": 0, "durationBeats": 1 },
+      { "pitch": "E4", "startBeat": 1, "durationBeats": 1 },
+      { "pitch": "G4", "startBeat": 2, "durationBeats": 2 }
+    ]
+  },
+  "score": 100,
+  "analysis": "本条视唱为 G 大调基础练习，注意第3小节大跳音准。",
+  "status": "published",
+  "orgId": ""
+}
+```
+
+| 视唱字段 | 必填 | 说明 |
+|----------|------|------|
+| `scoreSpec` | 是 | 评分模板，含 tempo/timeSignature/keySignature/notes |
+| `scoreSpec.notes` | 是 | 标准音符序列，每音含 pitch(如"D4")/startBeat/durationBeats |
+| `scoreSpec.scoring` | 否 | 评分容差，默认 pitchToleranceCents=50, rhythmToleranceMs=120 |
+| `scoreImageUrl` | 建议 | 五线谱图片（PNG/云存储），由 generate-vocal-scores.js 生成 |
+| `referenceAudioUrl` | 否 | 标准音 a¹=440Hz 参考音频（WAV） |
+| `maxRecordSeconds` | 否 | 最大录音时长（秒），默认 90 |
+| `practiceRetries` | 否 | 练习模式可重录次数，默认 3 |
+| `examMode` | 否 | 题目级：true 则隐藏实时音高线、关闭对照旋律 |
+
+### scoreSpec.notes 音高命名
+
+采用 **科学音高记谱法**：
+- C4 = 中央 C（MIDI 60）
+- 音域 b–e² → B3(59) 至 E5(76)
+- 支持升降号：C#4、Eb4 等
+
+### 导入注意事项
+
+- 视唱题不建议从 Excel 批量导入（结构复杂），用 JSON 直接录入
+- scoreSpec.notes 最少 8 个音，确保评分有意义
+- 建议每题含 8–16 小节，与省统考要求一致

@@ -4,6 +4,8 @@
     "pages/bind/bind",
     "pages/theory-topics/theory-topics",
     "pages/theory-practice/theory-practice",
+    "pages/vocal-topics/vocal-topics",
+    "pages/vocal-practice/vocal-practice",
     "pages/exam/exam",
     "pages/exam-result/exam-result",
     "pages/wrong-book/wrong-book",
@@ -43,5 +45,10 @@
       }
     ]
   },
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.record": {
+      "desc": "用于视唱练习时录制您的演唱音频以进行智能评分"
+    }
+  }
 }

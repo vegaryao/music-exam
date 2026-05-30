@@ -1,0 +1,31 @@
+{
+  "subject": "sight_singing",
+  "label": "视唱",
+  "sections": [
+    {
+      "id": "vocal_key",
+      "label": "调号",
+      "topics": [
+        { "id": "vocal_key_1sharp", "label": "一升调", "desc": "G 大调、e 小调等" },
+        { "id": "vocal_key_1flat", "label": "一降调", "desc": "F 大调、d 小调等" }
+      ]
+    },
+    {
+      "id": "vocal_meter",
+      "label": "拍号",
+      "topics": [
+        { "id": "vocal_meter_2_4", "label": "2/4 拍" },
+        { "id": "vocal_meter_3_4", "label": "3/4 拍" },
+        { "id": "vocal_meter_4_4", "label": "4/4 拍" },
+        { "id": "vocal_meter_6_8", "label": "6/8 拍" }
+      ]
+    },
+    {
+      "id": "vocal_exam",
+      "label": "模拟",
+      "topics": [
+        { "id": "vocal_exam_sim", "label": "视唱模拟", "desc": "8–16 小节，接近省统考" }
+      ]
+    }
+  ]
+}

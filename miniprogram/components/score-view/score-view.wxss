@@ -1,0 +1,61 @@
+.score-view {
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.score-meta {
+  display: flex;
+  gap: 24rpx;
+  padding: 16rpx 24rpx;
+  background: #1a5f4a;
+}
+
+.meta-item {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.score-image-wrap {
+  width: 100%;
+}
+
+.score-image {
+  width: 100%;
+  display: block;
+}
+
+.score-placeholder {
+  padding: 80rpx 40rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fafaf5;
+  min-height: 300rpx;
+}
+
+.staff-placeholder {
+  text-align: center;
+}
+
+.staff-icon {
+  font-size: 120rpx;
+  display: block;
+  color: #1a5f4a;
+  margin-bottom: 16rpx;
+}
+
+.staff-hint {
+  display: block;
+  font-size: 28rpx;
+  color: #888;
+  line-height: 1.8;
+}
+
+.score-stem {
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333;
+  border-top: 1rpx solid #eee;
+}

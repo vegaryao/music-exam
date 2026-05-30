@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "视唱练习",
+  "usingComponents": {
+    "score-view": "/components/score-view/score-view",
+    "vocal-recorder": "/components/vocal-recorder/vocal-recorder"
+  }
+}

@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-text">加载视唱题目…</view>
+  </view>
+
+  <block wx:else>
+    <!-- 答题进度 -->
+    <view class="progress-bar">
+      <text>第 {{currentIndex + 1}} / {{questions.length}} 题</text>
+      <text wx:if="{{practiceRetries > 0}}">剩余重录次数: {{retriesLeft}}</text>
+    </view>
+
+    <!-- 五线谱 -->
+    <score-view question="{{question}}" />
+
+    <!-- 操作区 -->
+    <view class="action-section">
+      <!-- 标准音 -->
+      <view class="ref-tone" bindtap="playReference">
+        <text class="ref-icon">🎵</text>
+        <text>播放标准音 a¹</text>
+      </view>
+
+      <!-- 录音组件 -->
+      <vocal-recorder
+        maxSeconds="{{maxRecordSeconds}}"
+        disabled="{{retriesLeft <= 0}}"
+        bind:recordcomplete="onRecordComplete"
+        bind:reset="onRecordReset"
+      />
+
+      <!-- 提交评分按钮 -->
+      <view class="submit-area" wx:if="{{tempFilePath && !autoScore}}">
+        <button
+          class="btn-submit"
+          bindtap="submitScore"
+          loading="{{scoring}}"
+          disabled="{{scoring}}"
+        >
+          {{scoring ? '评分中 ' + uploadProgress + '%' : '提交评分'}}
+        </button>
+      </view>
+    </view>
+
+    <!-- 评分结果 -->
+    <view class="score-result" wx:if="{{autoScore}}">
+      <view class="result-header">
+        <view class="big-score">{{autoScore.overallScore}}</view>
+        <view class="grade-badge grade-{{autoScore.grade}}">{{autoScore.grade}}</view>
+      </view>
+
+      <view class="dimension-scores">
+        <view class="dim-item">
+          <text class="dim-label">音准</text>
+          <view class="dim-bar-wrap">
+            <view class="dim-bar" style="width:{{autoScore.pitchScore}}%;background:#3498db"></view>
+          </view>
+          <text class="dim-value">{{autoScore.pitchScore}}</text>
+        </view>
+        <view class="dim-item">
+          <text class="dim-label">节奏</text>
+          <view class="dim-bar-wrap">
+            <view class="dim-bar" style="width:{{autoScore.rhythmScore}}%;background:#e67e22"></view>
+          </view>
+          <text class="dim-value">{{autoScore.rhythmScore}}</text>
+        </view>
+      </view>
+
+      <view class="result-summary" wx:if="{{autoScore.summary}}">
+        {{autoScore.summary}}
+      </view>
+
+      <!-- 逐音偏差列表 -->
+      <view class="note-details" wx:if="{{autoScore.noteDetails && autoScore.noteDetails.length}}">
+        <view class="detail-title">逐音详情</view>
+        <view class="detail-item" wx:for="{{autoScore.noteDetails}}" wx:key="index">
+          <text class="detail-idx">#{{item.index + 1}}</text>
+          <text class="detail-pitch">{{item.refPitch}}</text>
+          <text class="detail-deviation {{item.pitchCents > 10 ? 'sharp' : item.pitchCents < -10 ? 'flat' : 'ok'}}">
+            {{item.pitchCents > 0 ? '+' : ''}}{{item.pitchCents}}音分
+          </text>
+          <text class="detail-rhythm {{item.rhythmMs > 120 ? 'late' : 'ok'}}">
+            {{item.rhythmMs}}ms
+          </text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="result-actions">
+        <button class="btn-action btn-retry" wx:if="{{retriesLeft > 0}}" bindtap="retryPractice">
+          再练一次 ({{retriesLeft}})
+        </button>
+        <button class="btn-action btn-next" bindtap="nextQuestion">
+          下一题
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

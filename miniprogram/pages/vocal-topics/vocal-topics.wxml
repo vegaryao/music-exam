@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="header">
+    <view class="title">视唱练习</view>
+    <view class="subtitle">看谱录音 · 智能评分</view>
+  </view>
+
+  <block wx:for="{{sections}}" wx:key="id">
+    <view class="section-title">{{item.name}}</view>
+    <view class="topic-grid">
+      <view
+        wx:for="{{item.children}}"
+        wx:for-item="topic"
+        wx:key="id"
+        class="card topic-card"
+        style="border-left: 6rpx solid {{topic.color}}"
+        data-topic-id="{{topic.id}}"
+        bindtap="goTopicPractice"
+      >
+        <view class="topic-name">{{topic.name}}</view>
+        <view class="topic-arrow">›</view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,229 @@
+.container {
+  padding-bottom: 60rpx;
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 8rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.action-section {
+  margin-top: 24rpx;
+}
+
+/* 标准音按钮 */
+.ref-tone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background: #f0f7f3;
+  border: 2rpx solid #1a5f4a;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1a5f4a;
+  font-weight: 500;
+}
+
+.ref-icon {
+  font-size: 32rpx;
+}
+
+/* 提交按钮 */
+.submit-area {
+  margin-top: 24rpx;
+}
+
+.btn-submit {
+  width: 100%;
+  background: #1a5f4a;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  padding: 24rpx 0;
+  border: none;
+}
+
+.btn-submit[disabled] {
+  opacity: 0.7;
+}
+
+/* 评分结果 */
+.score-result {
+  margin-top: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 20rpx 0 32rpx;
+}
+
+.big-score {
+  font-size: 80rpx;
+  font-weight: 800;
+  color: #1a5f4a;
+  line-height: 1;
+}
+
+.grade-badge {
+  font-size: 48rpx;
+  font-weight: 700;
+  padding: 8rpx 24rpx;
+  border-radius: 16rpx;
+}
+
+.grade-S { background: #ffd700; color: #5a4a00; }
+.grade-A { background: #3498db; color: #fff; }
+.grade-B { background: #2ecc71; color: #fff; }
+.grade-C { background: #f39c12; color: #fff; }
+.grade-D { background: #e74c3c; color: #fff; }
+
+/* 维度分数 */
+.dimension-scores {
+  padding: 16rpx 0;
+}
+
+.dim-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.dim-label {
+  width: 60rpx;
+  font-size: 26rpx;
+  color: #666;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dim-bar-wrap {
+  flex: 1;
+  height: 16rpx;
+  background: #eee;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.dim-bar {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.6s ease;
+}
+
+.dim-value {
+  width: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  flex-shrink: 0;
+}
+
+/* 评审总结 */
+.result-summary {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* 逐音详情 */
+.note-details {
+  margin-top: 24rpx;
+}
+
+.detail-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 8rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 24rpx;
+}
+
+.detail-idx {
+  width: 48rpx;
+  color: #999;
+  text-align: center;
+}
+
+.detail-pitch {
+  width: 64rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.detail-deviation {
+  flex: 1;
+  font-size: 22rpx;
+}
+
+.detail-rhythm {
+  width: 72rpx;
+  text-align: right;
+  font-size: 22rpx;
+}
+
+.sharp { color: #e74c3c; }
+.flat { color: #3498db; }
+.ok { color: #27ae60; }
+.late { color: #f39c12; }
+
+/* 结果操作按钮 */
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-retry {
+  background: #eee;
+  color: #666;
+}
+
+.btn-next {
+  background: #1a5f4a;
+  color: #fff;
+}

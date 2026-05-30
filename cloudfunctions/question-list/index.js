@@ -3,22 +3,30 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
 exports.main = async (event) => {
-  const { topicId, page = 1, pageSize = 20 } = event;
+  const { topicId, subject, page = 1, pageSize = 20 } = event;
   const skip = (page - 1) * pageSize;
   const where = { status: 'published' };
   if (topicId) where.topicId = topicId;
+  if (subject) where.subject = subject;
+
+  // 视唱题需要额外字段（scoreSpec、谱面图等），但列表不返回完整 notes
+  const isVocal = subject === 'sight_singing';
+  const field = isVocal
+    ? {
+        id: true, type: true, topicId: true, subject: true,
+        stem: true, difficulty: true, score: true,
+        scoreImageUrl: true, maxRecordSeconds: true, practiceRetries: true,
+        examMode: true
+      }
+    : {
+        id: true, type: true, topicId: true,
+        stem: true, options: true, score: true
+      };
 
   const coll = db.collection('questions');
   const { data } = await coll
     .where(where)
-    .field({
-      id: true,
-      type: true,
-      topicId: true,
-      stem: true,
-      options: true,
-      score: true
-    })
+    .field(field)
     .skip(skip)
     .limit(pageSize)
     .get();
