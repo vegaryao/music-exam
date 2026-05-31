@@ -1,27 +1,258 @@
+/** 音名 → 自然音级 C=0 D=1 E=2 F=3 G=4 A=5 B=6 */
+function diatonicIndex(pitch) {
+  const map = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+  const m = pitch.match(/^([A-G])/);
+  return m ? map[m[1]] : 0;
+}
+
+function octave(pitch) {
+  const m = pitch.match(/(\d)$/);
+  return m ? parseInt(m[1]) : 4;
+}
+
+/** 音高 → 高音谱表 staff 位置（0=下加一线 E4, 4=B4, 8=上线 F5） */
+function staffY(pitch) {
+  return diatonicIndex(pitch) + octave(pitch) * 7 - 30;
+}
+
+/** 调号 → 升降号位置列表 */
+function keyAccidentals(keySig) {
+  if (!keySig) return [];
+  const sharps = { G: [8, 1], D: [8, 1, 5], A: [8, 1, 5, 2], E: [8, 1, 5, 2, 6], B: [8, 1, 5, 2, 6, 3] };
+  const flats = { F: [4], Bb: [4, 7], Eb: [4, 7, 3], Ab: [4, 7, 3, 6], Db: [4, 7, 3, 6, 2] };
+  if (sharps[keySig]) return sharps[keySig].map(p => ({ pos: p, type: 'sharp' }));
+  if (flats[keySig]) return flats[keySig].map(p => ({ pos: p, type: 'flat' }));
+  const m = keySig.match(/^([A-G][#b]?)/);
+  if (m) return keyAccidentals(m[1]);
+  return [];
+}
+
+/** 将音符按小节分组 */
+function groupMeasures(notes, beatsPerMeasure) {
+  const measures = [];
+  let cur = [];
+  let beat = 0;
+  for (const n of notes) {
+    const dur = n.durationBeats || 1;
+    if (beat + dur > beatsPerMeasure + 0.001 && cur.length > 0) {
+      measures.push(cur);
+      cur = [];
+      beat = 0;
+    }
+    cur.push({ ...n, measureOffset: beat });
+    beat += dur;
+  }
+  if (cur.length > 0) measures.push(cur);
+  return measures;
+}
+
 Component({
   properties: {
     question: { type: Object, value: null },
   },
 
-  computed: {},
+  data: {
+    hasImage: false,
+    hasScoreSpec: false,
+  },
 
   lifetimes: {
     attached() {
-      this.setData({
-        hasImage: !!(this.data.question && this.data.question.scoreImageUrl),
-      });
+      this._checkAndRender();
     },
   },
 
   observers: {
     'question'(q) {
-      this.setData({ hasImage: !!(q && q.scoreImageUrl) });
+      this._checkAndRender();
     },
   },
 
   methods: {
+    _checkAndRender() {
+      const q = this.data.question;
+      const hasImage = !!(q && q.scoreImageUrl);
+      const hasScoreSpec = !!(q && q.scoreSpec && q.scoreSpec.notes && q.scoreSpec.notes.length);
+      this.setData({ hasImage, hasScoreSpec });
+      if (hasScoreSpec && !hasImage) {
+        setTimeout(() => this._renderScore(), 150);
+      }
+    },
+
+    _renderScore() {
+      const query = this.createSelectorQuery().in(this);
+      query.select('#scoreCanvas').fields({ node: true, size: true }).exec((res) => {
+        if (!res || !res[0] || !res[0].node) return;
+        const canvas = res[0].node;
+        const ctx = canvas.getContext('2d');
+        const dpr = wx.getSystemInfoSync().pixelRatio;
+        const width = res[0].width;
+        const spec = this.data.question.scoreSpec;
+        const measures = groupMeasures(spec.notes, parseInt(spec.timeSignature.split('/')[0]));
+
+        // 布局参数（px）
+        const lineSp = 10;
+        const staffTop = 50;
+        const beatWidth = 48;
+        const barWidth = parseInt(spec.timeSignature.split('/')[0]) * beatWidth;
+        const leftMargin = 16;
+        const rightMargin = 12;
+
+        const availW = width - leftMargin - rightMargin;
+        const barsPerLine = Math.max(1, Math.floor(availW / barWidth));
+        const scale = measures.length * barWidth > availW * 4
+          ? Math.min(1, (availW * 4) / (measures.length * barWidth))
+          : Math.min(1, availW / (Math.max(barsPerLine, 1) * barWidth));
+        const sLineSp = lineSp * scale;
+        const sBarW = barWidth * scale;
+        const sBeatW = beatWidth * scale;
+        const sBarsPerLine = Math.max(1, Math.floor(availW / sBarW));
+        const lineCount = Math.ceil(measures.length / sBarsPerLine);
+        const lineH = sLineSp * 4 + 46;
+        const height = staffTop * 2 + lineCount * lineH;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        // 逐行绘制
+        for (let li = 0; li < lineCount; li++) {
+          const lineBaseY = staffTop + li * lineH;
+          const lineBLY = lineBaseY + sLineSp * 4; // 本行下加一线 Y
+
+          // 画 5 条线
+          ctx.strokeStyle = '#444';
+          ctx.lineWidth = Math.max(0.6, 1 * scale);
+          for (let i = 0; i < 5; i++) {
+            const y = lineBaseY + i * sLineSp;
+            ctx.beginPath();
+            ctx.moveTo(leftMargin, y);
+            ctx.lineTo(leftMargin + sBarsPerLine * sBarW, y);
+            ctx.stroke();
+          }
+
+          // 左端线
+          ctx.lineWidth = Math.max(1.5, 2 * scale);
+          ctx.beginPath();
+          ctx.moveTo(leftMargin, lineBaseY);
+          ctx.lineTo(leftMargin, lineBaseY + sLineSp * 4);
+          ctx.stroke();
+
+          // 谱号 + 调号 + 拍号（仅第一行）
+          let headX = leftMargin + 6;
+          if (li === 0) {
+            ctx.fillStyle = '#1a5f4a';
+            ctx.font = `${Math.round(28 * scale + 8)}px serif`;
+            ctx.fillText('𝄞', headX, lineBaseY + sLineSp * 2.3);
+            headX += 26;
+            headX += 4;
+
+            const accs = keyAccidentals(spec.keySignature);
+            for (const acc of accs) {
+              const accY = lineBLY - acc.pos * (sLineSp / 2);
+              ctx.fillStyle = '#333';
+              ctx.font = `${Math.round(16 * scale + 6)}px serif`;
+              ctx.fillText(acc.type === 'sharp' ? '♯' : '♭', headX, accY + sLineSp * 0.35);
+              headX += 13 * scale;
+            }
+
+            headX += 6;
+            const [num, den] = spec.timeSignature.split('/');
+            ctx.fillStyle = '#333';
+            ctx.font = `bold ${Math.round(15 * scale + 6)}px serif`;
+            ctx.fillText(num, headX, lineBaseY + sLineSp * 1.5);
+            ctx.fillText(den, headX, lineBaseY + sLineSp * 3.2);
+            headX += 16;
+          }
+
+          // 绘制音符
+          const startM = li * sBarsPerLine;
+          const endM = Math.min(startM + sBarsPerLine, measures.length);
+          const musicStart = leftMargin + (li === 0 ? headX - leftMargin : 2);
+
+          for (let mi = startM; mi < endM; mi++) {
+            const measure = measures[mi];
+            const barX = musicStart + (mi - startM) * sBarW;
+
+            for (const n of measure) {
+              const noteX = barX + n.measureOffset * sBeatW + sBeatW * 0.5;
+              const nStaffY = staffY(n.pitch);
+              const noteY = lineBLY - nStaffY * (sLineSp / 2);
+
+              // 加线
+              if (nStaffY < 0) {
+                for (let l = -2; l >= nStaffY; l -= 2) {
+                  const ly = lineBLY - l * (sLineSp / 2);
+                  ctx.strokeStyle = '#444';
+                  ctx.lineWidth = Math.max(0.8, 1.2 * scale);
+                  ctx.beginPath();
+                  ctx.moveTo(noteX - 7 * scale, ly);
+                  ctx.lineTo(noteX + 7 * scale, ly);
+                  ctx.stroke();
+                }
+              } else if (nStaffY > 8) {
+                for (let l = 10; l <= nStaffY; l += 2) {
+                  const ly = lineBLY - l * (sLineSp / 2);
+                  ctx.strokeStyle = '#444';
+                  ctx.lineWidth = Math.max(0.8, 1.2 * scale);
+                  ctx.beginPath();
+                  ctx.moveTo(noteX - 7 * scale, ly);
+                  ctx.lineTo(noteX + 7 * scale, ly);
+                  ctx.stroke();
+                }
+              }
+
+              // 符头（实心圆）
+              const headR = 3.8 * scale;
+              ctx.fillStyle = '#1a5f4a';
+              ctx.beginPath();
+              ctx.arc(noteX, noteY, headR, 0, Math.PI * 2);
+              ctx.fill();
+
+              // 符干
+              const stemUp = nStaffY < 4;
+              const stemLen = sLineSp * 3.2;
+              const stemX = stemUp ? noteX + headR - 0.8 : noteX - headR + 0.8;
+              ctx.strokeStyle = '#1a5f4a';
+              ctx.lineWidth = Math.max(1, 1.3 * scale);
+              ctx.beginPath();
+              ctx.moveTo(stemX, stemUp ? noteY - stemLen : noteY);
+              ctx.lineTo(stemX, stemUp ? noteY : noteY + stemLen);
+              ctx.stroke();
+            }
+
+            // 小节线（非第一小节左侧 + 最后一小节双线）
+            if (mi > startM) {
+              ctx.strokeStyle = '#444';
+              ctx.lineWidth = Math.max(1, 1.5 * scale);
+              ctx.beginPath();
+              ctx.moveTo(barX, lineBaseY);
+              ctx.lineTo(barX, lineBaseY + sLineSp * 4);
+              ctx.stroke();
+            }
+            if (mi === measures.length - 1 && mi === endM - 1) {
+              ctx.lineWidth = Math.max(1, 1.5 * scale);
+              ctx.beginPath();
+              ctx.moveTo(barX + sBarW, lineBaseY);
+              ctx.lineTo(barX + sBarW, lineBaseY + sLineSp * 4);
+              ctx.stroke();
+              ctx.lineWidth = Math.max(0.6, 1 * scale);
+              ctx.beginPath();
+              ctx.moveTo(barX + sBarW + 3 * scale, lineBaseY);
+              ctx.lineTo(barX + sBarW + 3 * scale, lineBaseY + sLineSp * 4);
+              ctx.stroke();
+            }
+          }
+        }
+      });
+    },
+
     onImageError() {
       this.setData({ hasImage: false });
+      if (this.data.hasScoreSpec) {
+        setTimeout(() => this._renderScore(), 150);
+      }
     },
   },
 });

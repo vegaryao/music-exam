@@ -4,6 +4,7 @@
     <text class="meta-item">{{question.scoreSpec.timeSignature}}</text>
     <text class="meta-item">♩ = {{question.scoreSpec.tempo}}</text>
   </view>
+  <!-- 优先显示图片 -->
   <view class="score-image-wrap" wx:if="{{hasImage}}">
     <image
       class="score-image"
@@ -12,11 +13,15 @@
       binderror="onImageError"
     />
   </view>
+  <!-- 无图片但有 scoreSpec：Canvas 动态渲染 -->
+  <view class="score-canvas-wrap" wx:elif="{{hasScoreSpec}}">
+    <canvas type="2d" id="scoreCanvas" class="score-canvas"></canvas>
+  </view>
+  <!-- 无图片无 scoreSpec：占位 -->
   <view class="score-placeholder" wx:else>
     <view class="staff-placeholder">
       <text class="staff-icon">𝄞</text>
-      <text class="staff-hint">五线谱（{{question.scoreSpec.keySignature || 'C'}}大调 {{question.scoreSpec.timeSignature || '4/4'}}）</text>
-      <text class="staff-hint">共 {{question.scoreSpec.notes ? question.scoreSpec.notes.length : 0}} 个音 · {{question.scoreSpec.tempo || 80}} BPM</text>
+      <text class="staff-hint">暂无五线谱</text>
     </view>
   </view>
   <view class="score-stem" wx:if="{{question.stem}}">

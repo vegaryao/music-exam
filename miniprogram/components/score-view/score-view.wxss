@@ -26,6 +26,16 @@
   display: block;
 }
 
+.score-canvas-wrap {
+  width: 100%;
+  background: #fefef8;
+}
+
+.score-canvas {
+  width: 100%;
+  height: 420rpx;
+}
+
 .score-placeholder {
   padding: 80rpx 40rpx;
   display: flex;
