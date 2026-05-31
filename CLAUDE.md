@@ -1,6 +1,6 @@
 # 广东音乐高考 · 视唱练耳乐理答题小程序
 
-机构版微信小程序。Phase 1 **乐理**已内测；Phase 2 练耳**暂停**；当前开发 **Phase 3 视唱**（谱面 + 录音，无自动评分）。
+机构版微信小程序。Phase 1 **乐理**已内测；Phase 2 练耳**暂停**；当前开发 **Phase 3 视唱**（谱面 + 录音 + 自动评分已调通）。
 
 ## 技术栈
 
@@ -72,6 +72,36 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - 不要把完整题库 commit 到公开仓库（大文件走云存储）
 - 视唱 **必须** 做音准+节奏自动评分（见 `docs/phase-3-scoring.md`）；**禁止**宣称等同省统考官方评分
 
+## Phase 3 视唱评分管道
+
+```
+客户端录音 → PCM帧收集 → 拼装WAV → 上传云存储
+  → vocal-score云函数: downloadFile → decodeAudio → downsample(11025Hz)
+  → YIN基频估计 → Note切分 → 八度纠偏 → DTW对齐 → 评分(pitch:60% + rhythm:40%)
+  → 写入attempts集合 → 返回autoScore
+  → 客户端展示总分/等级/逐音对比竖条图
+```
+
+### 评分云函数 (`cloudfunctions/vocal-score/`)
+
+| 模块 | 文件 | 职责 |
+|------|------|------|
+| 入口 | `index.js` | 步骤编排 + 八度纠偏 `correctOctave()` |
+| 音频解码 | `lib/audio-decoder.js` | 自动检测 WAV/MP3，WASM + JS降级 |
+| WAV解析 | `lib/wav.js` | parseWav + downsample，含边界保护 |
+| 基频估计 | `lib/yin.js` | YIN算法，MIN_F0=80Hz, hop=32ms |
+| 音符切分 | `lib/note-segment.js` | 浊音帧聚合，80ms最短音 |
+| DTW对齐 | `lib/dtw.js` | 音高+时间联合距离 |
+| 评分 | `lib/scorer.js` | 音准容差50音分，节奏比较时值比率 |
+
+### 关键参数
+
+- 录音采样率 11025Hz（兼顾质量与文件大小，适配免费版3秒超时）
+- YIN frameSize ~46ms, hopSize 32ms
+- 下采样目标 11025Hz
+- 音准权重 60%，节奏权重 40%
+- DTW 距离 = pitchCents/100 + timeDiff/200，八度错误 +10 惩罚
+
 ## 参考考纲
 
 广东省音乐类专业省统考：Phase 1 乐理见 `docs/topic-tree.json`；Phase 3 视唱见 `docs/topic-tree-vocal.json`。
@@ -141,3 +171,53 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - 部署云函数前，必须右键 `cloudfunctions/` 根目录选择云环境
 - 数据库集合需要先在控制台手动创建，云函数无法凭空建集合
 - `.gitignore` 必须排除 `project.private.config.json` 和完整题库文件
+
+## 踩坑记录（Phase 3 视唱实战经验）
+
+### 12. Windows 微信 RecorderManager 输出 WebM 而非 WAV
+
+**现象**：`format: 'wav'` 设置后，Windows 客户端实际输出 WebM+Opus 格式，文件头为 `1a45dfa3`（EBML）。
+**根因**：Windows 版微信的录音实现不受 `format` 参数控制，始终输出 WebM。
+**解决**：录音时通过 `onFrameRecorded` 收集原始 PCM 帧，录音结束后客户端自主拼装 WAV 头（44字节）+ PCM 数据写入本地文件。**教训：不要信任跨平台 RecorderManager 的 format 参数，PCM 帧拼装是最可靠的方式。**
+
+### 13. parseWav data chunk 边界越界
+
+**现象**：`RangeError: offset is out of range. Received 2975926, max 2975924`。
+**根因**：客户端拼装 WAV 时 dataSize 计算多出 44 字节（等于整个文件大小），导致解析时 `readInt16LE` 读到 buffer 外。
+**解决**：`parseWav` 中加 `maxDataSize = bufLen - dataOffset` 截断；chunk 循环中防 chunkSize 越界提前 break；data chunk 特殊处理（先记录 dataOffset 再跳出，不做越界检查）。**教训：所有二进制解析必须加边界保护，不能信任文件头中的 size 字段。**
+
+### 14. 免费版云函数 3 秒硬超时
+
+**现象**：所有步骤日志都打印了（包括 `db:ok`），但仍报 `Invoking task timed out after 3 seconds`。
+**根因**：微信云开发免费版云函数硬限制 3 秒，`config.json` 中 `timeout` 不生效。下载 3MB WAV 文件就耗时 ~2.5 秒。
+**解决**：逐步降录音采样率 44100→22050→11025（文件从 3MB→0.75MB），YIN 跳步 12ms→32ms（帧数减半），parseWav 用 Int16Array 视图替代逐次 readInt16LE。最终总耗时 ~2 秒。**教训：免费版云函数不适合大文件 I/O + 重计算，需要激进优化。考虑后续迁移到付费版或自建服务器。**
+
+### 15. 男声八度偏低（YIN 倍周期错误）
+
+**现象**：男声演唱音准评分为 0，实际演唱正确但 YIN 检测到的 F0 低一个八度。
+**根因**：`MIN_F0=60Hz` 太低，YIN 算法可能在真声的倍周期（2×真实周期 = 半频）处找到更深的谷值，从而锁在低八度上。
+**解决**：1) `MIN_F0` 提升到 80Hz；2) 在评分管道中新增 `correctOctave()` 函数，计算用户音符与标准音符的中位差，若偏差在 -900~-1500 音分则整体上移 12 半音。**教训：基频检测的 MIN_F0 要匹配目标人声范围（男声 80-400Hz，女声 160-900Hz），并加入语义级纠偏作为兜底。**
+
+### 16. 节奏评分不能用绝对时间差
+
+**现象**：用户演唱速度和标准节拍器不完全一致，导致所有音符的节奏分都被扣。
+**根因**：`scorer.js` 原用 `userNote.startMs - refNote.startMs` 的绝对起始时间差判节奏，DTW 对齐的是序列而非绝对时间轴。
+**解决**：改为比较音符时值比率 `(userDur / refDur)`，转为等效时长偏差后沿用原评分公式。偏差方向从"偏早/偏晚"改为"偏长/偏短"。**教训：节奏评估应基于相对时值而非绝对时间，除非用户被要求跟随节拍器。**
+
+### 17. requestAnimationFrame 在小程序中不可用
+
+**现象**：`ReferenceError: requestAnimationFrame is not a function`。
+**根因**：`requestAnimationFrame` 是浏览器 API，微信小程序不支持。
+**解决**：用 `setTimeout(() => this._draw(), 16)` 替代 `requestAnimationFrame`，`clearTimeout` 替代 `cancelAnimationFrame`。
+
+### 18. 云存储图片客户端无权限直接访问
+
+**现象**：`STORAGE_EXCEED_AUTHORITY`，客户端用 `wx.cloud.getTempFileURL` 访问云存储图片失败。
+**根因**：通过云开发控制台上传的文件没有客户端访问权限。
+**解决**：创建 `storage-get-url` 云函数，服务端调用 `cloud.getTempFileURL` 获取临时链接返回客户端。**教训：云存储文件访问权限分客户端/服务端，控制台上传的文件需走服务端代理。**
+
+### 19. RecorderManager encodeBitRate 范围随采样率变化
+
+**现象**：`invalid encodeBitRate "192000"` → 改为 96000 又报 `should be greater than 16000 and less than 48000`。
+**根因**：WeChat RecorderManager 的 `encodeBitRate` 有效范围随 `sampleRate` 而变：44100Hz 时是 32000~128000，11025Hz 时是 16000~48000。
+**解决**：11025Hz 采样率对应 `encodeBitRate: 32000`。**教训：encodeBitRate 不是固定范围，降低采样率时需同步调整。**
