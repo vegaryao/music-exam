@@ -1,0 +1,9 @@
+{
+  "name": "admin-clear-questions",
+  "version": "1.0.0",
+  "description": "批量删除 questions 集合题目",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
