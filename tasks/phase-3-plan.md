@@ -30,9 +30,9 @@
 
 ## 3C · 教师与统计
 
-- [ ] **P3C.1** `pages/teacher/vocal-review/`：班级录音 + autoScore
-- [ ] **P3C.2** `stats-user-profile` 视唱练习次数、均分
-- [ ] **P3C.3** `PAPER-VOCAL-DEMO` + 作业布置
+- [x] **P3C.1** `pages/teacher/vocal-review/`：班级录音 + autoScore（含 vocal-review-list 云函数）
+- [x] **P3C.2** `stats-user-profile` 视唱练习次数、均分、最佳等级
+- [x] **P3C.3** `PAPER-VOCAL-DEMO` + 作业布置（assign 页含视唱卷、首页按 subject 跳转）
 
 ## 3D · 增强（可选）
 

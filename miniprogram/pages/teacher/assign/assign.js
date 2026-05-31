@@ -4,7 +4,10 @@ Page({
   data: {
     classes: [],
     classIndex: -1,
-    papers: [{ id: 'PAPER-DEMO', title: '乐理基础模考（Demo）' }],
+    papers: [
+      { id: 'PAPER-DEMO', title: '乐理基础模考（Demo）' },
+      { id: 'PAPER-VOCAL-DEMO', title: '视唱基础模考（Demo）' },
+    ],
     paperIndex: 0,
     dueDate: '',
     dueTime: '23:59',

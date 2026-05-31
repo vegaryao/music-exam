@@ -35,6 +35,28 @@
     <text class="time-value">{{Math.floor(stats.totalDuration / 3600)}} 小时 {{Math.floor((stats.totalDuration % 3600) / 60)}} 分钟</text>
   </view>
 
+  <!-- 视唱统计 -->
+  <view class="card vocal-card" wx:if="{{stats && stats.vocal && stats.vocal.totalAttempts > 0}}">
+    <view class="card-title">视唱练习</view>
+    <view class="vocal-stats">
+      <view class="vs-item">
+        <view class="vs-value">{{stats.vocal.totalAttempts}}</view>
+        <view class="vs-label">练习次数</view>
+      </view>
+      <view class="vs-item">
+        <view class="vs-value">{{stats.vocal.avgOverallScore}}</view>
+        <view class="vs-label">均分</view>
+      </view>
+      <view class="vs-item">
+        <view class="vs-value grade-{{stats.vocal.bestGrade}}">{{stats.vocal.bestGrade}}</view>
+        <view class="vs-label">最佳等级</view>
+      </view>
+    </view>
+    <view class="vocal-detail">
+      <text>音准均分 {{stats.vocal.avgPitchScore}} · 节奏均分 {{stats.vocal.avgRhythmScore}}</text>
+    </view>
+  </view>
+
   <!-- 薄弱考点 -->
   <view class="card weak-card" wx:if="{{stats && stats.weakTopics.length}}">
     <view class="card-title">薄弱考点</view>

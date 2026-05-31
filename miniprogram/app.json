@@ -12,7 +12,8 @@
     "pages/profile/profile",
     "pages/teacher/home/home",
     "pages/teacher/classes/classes",
-    "pages/teacher/assign/assign"
+    "pages/teacher/assign/assign",
+    "pages/teacher/vocal-review/vocal-review"
   ],
   "window": {
     "navigationBarTitleText": "乐理练习",

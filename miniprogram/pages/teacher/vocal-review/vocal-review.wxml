@@ -1,0 +1,90 @@
+<view class="container">
+  <view class="header">
+    <view class="title">视唱回放</view>
+    <view class="subtitle">查看班级学生视唱录音与评分</view>
+  </view>
+
+  <!-- 班级选择器 -->
+  <view class="class-picker" wx:if="{{classes.length > 0}}">
+    <text class="picker-label">班级：</text>
+    <picker mode="selector" range="{{classes}}" range-key="name" value="{{classIndex}}" bindchange="onClassChange">
+      <view class="picker-value">{{classes[classIndex].name}} ›</view>
+    </picker>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text>加载中…</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:elif="{{!attempts.length}}">
+    <text>该班级暂无视唱记录</text>
+  </view>
+
+  <!-- 录音列表 -->
+  <view class="attempt-list" wx:else>
+    <view class="list-summary">共 {{attempts.length}} 条视唱记录</view>
+
+    <view
+      wx:for="{{attempts}}"
+      wx:key="_id"
+      class="card attempt-item"
+      data-id="{{item._id}}"
+      bindtap="toggleExpand"
+    >
+      <!-- 摘要行 -->
+      <view class="attempt-row">
+        <view class="student-name">{{item.studentName}}</view>
+        <view class="attempt-score" wx:if="{{item.autoScore}}">
+          <text class="score-num">{{item.autoScore.overallScore}}</text>
+          <text class="score-grade {{item.autoScore.grade}}">{{item.autoScore.grade}}</text>
+        </view>
+        <view class="attempt-no-score" wx:else>—</view>
+        <view class="attempt-time">{{item.createdAt}}</view>
+      </view>
+
+      <!-- 展开详情 -->
+      <view class="attempt-detail" wx:if="{{expandedId === item._id && item.autoScore}}">
+        <view class="detail-stem">{{item.questionStem || '视唱题'}}</view>
+
+        <view class="detail-scores">
+          <view class="ds-item">
+            <text class="ds-label">音准</text>
+            <view class="ds-bar-wrap">
+              <view class="ds-bar" style="width:{{item.autoScore.pitchScore}}%;background:#3498db"></view>
+            </view>
+            <text class="ds-val">{{item.autoScore.pitchScore}}</text>
+          </view>
+          <view class="ds-item">
+            <text class="ds-label">节奏</text>
+            <view class="ds-bar-wrap">
+              <view class="ds-bar" style="width:{{item.autoScore.rhythmScore}}%;background:#e67e22"></view>
+            </view>
+            <text class="ds-val">{{item.autoScore.rhythmScore}}</text>
+          </view>
+        </view>
+
+        <view class="detail-summary" wx:if="{{item.autoScore.summary}}">{{item.autoScore.summary}}</view>
+
+        <view class="detail-actions">
+          <button class="btn-play" data-fileid="{{item.recordFileId}}" catchtap="playRecording">
+            <text>▶ 播放录音</text>
+          </button>
+          <text class="detail-duration">时长 {{item.durationMs}}ms</text>
+        </view>
+
+        <!-- 逐音偏差 -->
+        <view class="note-list" wx:if="{{item.autoScore.noteDetails && item.autoScore.noteDetails.length}}">
+          <view class="note-list-title">逐音详情</view>
+          <view class="note-item" wx:for="{{item.autoScore.noteDetails}}" wx:for-item="n" wx:key="index">
+            <text class="ni-idx">#{{n.index + 1}}</text>
+            <text class="ni-pitch">{{n.refPitch}}→{{n.detectedPitch}}</text>
+            <text class="ni-cents {{n.pitchCents > 10 ? 'sharp' : n.pitchCents < -10 ? 'flat' : 'ok'}}">{{n.pitchCents > 0 ? '+' : ''}}{{n.pitchCents}}¢</text>
+            <text class="ni-rhythm {{n.rhythmMs > 120 ? 'late' : 'ok'}}">{{n.rhythmMs}}ms</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

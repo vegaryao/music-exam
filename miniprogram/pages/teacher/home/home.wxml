@@ -16,5 +16,11 @@
       <view class="menu-title">布置作业</view>
       <view class="menu-desc">选试卷、设截止时间</view>
     </view>
+
+    <view class="menu-card" bindtap="goVocalReview">
+      <view class="menu-icon">🎤</view>
+      <view class="menu-title">视唱回放</view>
+      <view class="menu-desc">听录音 · 看评分</view>
+    </view>
   </view>
 </view>

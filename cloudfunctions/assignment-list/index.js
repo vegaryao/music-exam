@@ -17,11 +17,25 @@ exports.main = async () => {
     .limit(20)
     .get();
 
+  // 关联试卷信息获取 subject
+  const paperIds = [...new Set(data.map((a) => a.paperId))];
+  const paperMap = {};
+  if (paperIds.length) {
+    try {
+      const { data: papers } = await db.collection('papers')
+        .where({ id: db.command.in(paperIds) })
+        .field({ id: true, subject: true })
+        .get();
+      papers.forEach((p) => { paperMap[p.id] = p; });
+    } catch (_) {}
+  }
+
   const list = data
     .filter((a) => !a.dueAt || new Date(a.dueAt) > now)
     .map((a) => ({
       ...a,
-      dueAtText: a.dueAt ? new Date(a.dueAt).toLocaleDateString() : ''
+      subject: (paperMap[a.paperId] && paperMap[a.paperId].subject) || 'theory',
+      dueAtText: a.dueAt ? new Date(a.dueAt).toLocaleDateString() : '',
     }));
 
   return { code: 0, data: list };

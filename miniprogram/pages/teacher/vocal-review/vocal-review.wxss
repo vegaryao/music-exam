@@ -1,0 +1,217 @@
+.header {
+  text-align: center;
+  padding: 40rpx 0 24rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a5f4a;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.class-picker {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.picker-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #1a5f4a;
+  font-weight: 500;
+}
+
+.loading-wrap, .empty {
+  text-align: center;
+  padding: 80rpx 0;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.list-summary {
+  font-size: 24rpx;
+  color: #888;
+  padding: 0 8rpx 16rpx;
+}
+
+.attempt-item {
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.attempt-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.student-name {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.attempt-score {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.score-num {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a5f4a;
+}
+
+.score-grade {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.score-grade.S { background: #ffd700; color: #5a4a00; }
+.score-grade.A { background: #3498db; color: #fff; }
+.score-grade.B { background: #2ecc71; color: #fff; }
+.score-grade.C { background: #f39c12; color: #fff; }
+.score-grade.D { background: #e74c3c; color: #fff; }
+
+.attempt-no-score {
+  font-size: 28rpx;
+  color: #ccc;
+}
+
+.attempt-time {
+  font-size: 22rpx;
+  color: #aaa;
+  min-width: 100rpx;
+  text-align: right;
+}
+
+/* 展开详情 */
+.attempt-detail {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.detail-stem {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.detail-scores {
+  margin-bottom: 12rpx;
+}
+
+.ds-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.ds-label {
+  width: 60rpx;
+  font-size: 24rpx;
+  color: #888;
+  text-align: right;
+}
+
+.ds-bar-wrap {
+  flex: 1;
+  height: 12rpx;
+  background: #eee;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.ds-bar {
+  height: 100%;
+  border-radius: 6rpx;
+}
+
+.ds-val {
+  width: 48rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.detail-summary {
+  font-size: 24rpx;
+  color: #888;
+  background: #f8f8f8;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+  line-height: 1.6;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn-play {
+  padding: 12rpx 32rpx;
+  background: #1a5f4a;
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+  border: none;
+  line-height: 1.4;
+}
+
+.detail-duration {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+/* 逐音列表 */
+.note-list {
+  margin-top: 12rpx;
+}
+
+.note-list-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 6rpx 0;
+  font-size: 22rpx;
+}
+
+.ni-idx { width: 40rpx; color: #999; }
+.ni-pitch { width: 100rpx; color: #333; }
+.ni-cents { width: 80rpx; }
+.ni-rhythm { width: 64rpx; text-align: right; }
+
+.sharp { color: #e74c3c; }
+.flat { color: #3498db; }
+.ok { color: #27ae60; }
+.late { color: #f39c12; }

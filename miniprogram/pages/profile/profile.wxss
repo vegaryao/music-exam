@@ -80,6 +80,48 @@
   color: #1a5f4a;
 }
 
+/* 视唱统计 */
+.vocal-card {
+  margin-bottom: 24rpx;
+}
+
+.vocal-stats {
+  display: flex;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.vs-item {
+  flex: 1;
+}
+
+.vs-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a5f4a;
+  line-height: 1.2;
+}
+
+.vs-value.grade-S { color: #d4a017; }
+.vs-value.grade-A { color: #3498db; }
+.vs-value.grade-B { color: #2ecc71; }
+.vs-value.grade-C { color: #f39c12; }
+.vs-value.grade-D { color: #e74c3c; }
+
+.vs-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.vocal-detail {
+  text-align: center;
+  font-size: 24rpx;
+  color: #888;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
 /* 薄弱考点 */
 .weak-card {
   margin-bottom: 24rpx;

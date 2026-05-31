@@ -7,6 +7,7 @@ Page({
     questions: [],
     currentIndex: 0,
     topicId: '',
+    paperId: '',
     maxRecordSeconds: 90,
     practiceRetries: 3,
     retriesLeft: 3,
@@ -19,11 +20,37 @@ Page({
 
   onLoad(options) {
     const topicId = options.topicId || '';
-    this.setData({ topicId });
-    this.loadQuestions();
+    const paperId = options.paperId || '';
+    this.setData({ topicId, paperId });
+
+    if (paperId) {
+      this.loadPaperQuestions(paperId);
+    } else {
+      this.loadTopicQuestions();
+    }
   },
 
-  async loadQuestions() {
+  /** 从试卷加载题目 */
+  async loadPaperQuestions(paperId) {
+    this.setData({ loading: true });
+    try {
+      const result = await callCloud('paper-get', { paperId });
+      const questions = (result && result.questions) || [];
+      if (!questions.length) {
+        this.setData({ loading: false });
+        wx.showToast({ title: '试卷暂无题目', icon: 'none' });
+        return;
+      }
+      this.setData({ questions, currentIndex: 0, loading: false });
+      this.loadQuestionDetail(questions[0].id);
+    } catch (err) {
+      this.setData({ loading: false });
+      wx.showToast({ title: '加载试卷失败', icon: 'none' });
+    }
+  },
+
+  /** 从考点随机加载题目 */
+  async loadTopicQuestions() {
     this.setData({ loading: true });
     try {
       const result = await callCloud('question-list', {
@@ -39,7 +66,6 @@ Page({
         return;
       }
 
-      // 随机打乱，取第一题
       const shuffled = list.sort(() => Math.random() - 0.5);
       this.setData({ questions: shuffled, currentIndex: 0, loading: false });
       this.loadQuestionDetail(shuffled[0].id);

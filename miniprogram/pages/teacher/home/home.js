@@ -20,4 +20,8 @@ Page({
   goAssign() {
     wx.navigateTo({ url: '/pages/teacher/assign/assign' });
   },
+
+  goVocalReview() {
+    wx.navigateTo({ url: '/pages/teacher/vocal-review/vocal-review' });
+  },
 });

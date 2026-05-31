@@ -11,7 +11,7 @@
     <navigator
       wx:for="{{assignments}}"
       wx:key="id"
-      url="/pages/exam/exam?paperId={{item.paperId}}"
+      url="{{item.subject === 'sight_singing' ? '/pages/vocal-practice/vocal-practice?paperId=' + item.paperId : '/pages/exam/exam?paperId=' + item.paperId}}"
       class="assignment-item"
     >
       <view class="assignment-title">{{item.title}}</view>
