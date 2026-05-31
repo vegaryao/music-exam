@@ -1,5 +1,5 @@
 const { callCloud, callCloudWithToast } = require('../../utils/request');
-const { pitchToMidi } = require('../../utils/vocal-score-adapter');
+const { scoreSpecToRefNotes } = require('../../utils/vocal-score-adapter');
 
 Page({
   data: {
