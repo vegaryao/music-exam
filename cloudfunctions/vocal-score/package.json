@@ -3,5 +3,8 @@
   "version": "1.0.0",
   "description": "视唱自动评分云函数",
   "main": "index.js",
-  "dependencies": {}
+  "dependencies": {
+    "wx-server-sdk": "latest",
+    "mpg123-decoder": "^1.0.0"
+  }
 }

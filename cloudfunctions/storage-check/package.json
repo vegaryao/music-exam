@@ -1,0 +1,9 @@
+{
+  "name": "storage-check",
+  "version": "1.0.0",
+  "description": "诊断云存储文件是否可用",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

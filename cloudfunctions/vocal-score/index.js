@@ -2,23 +2,15 @@ const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
-const { parseWav } = require('./lib/wav');
+const { downsample } = require('./lib/wav');
+const { decodeAudio } = require('./lib/audio-decoder');
 const { estimateF0 } = require('./lib/yin');
 const { segmentNotes, pitchToMidi } = require('./lib/note-segment');
 const { dtwAlign } = require('./lib/dtw');
 const { calculateScore } = require('./lib/scorer');
 
-/**
- * 视唱自动评分云函数
- *
- * 入参：{ questionId, fileId, durationMs }
- * 返回：{ code: 0, data: { autoScore } }
- *
- * 流水线：
- *   下载 WAV → 解析 PCM → YIN 基频 → Note 切分
- *   → 标准 Notes 时间换算 → DTW 对齐 → 分项分 + 等级
- *   → 写入 attempts 集合 → 返回 autoScore
- */
+const TARGET_SR = 11025;
+
 exports.main = async (event) => {
   const { questionId, fileId, durationMs } = event;
   if (!questionId || !fileId) {
@@ -27,65 +19,84 @@ exports.main = async (event) => {
 
   const wxContext = cloud.getWXContext();
   const openid = wxContext.OPENID;
+  const t0 = Date.now();
+
+  // 分步 try-catch 定位报错步骤
+  const steps = {};
+  let samples, sampleRate, dsSamples, dsRate, yinFrames, userNotes, refNotes, autoScore, contour;
 
   try {
-    // 1. 获取题目（含 scoreSpec）
+    // 1. 获取题目
     const qRes = await db.collection('questions').where({ id: questionId }).limit(1).get();
-    if (!qRes.data.length) {
-      return { code: 404, message: '题目不存在' };
-    }
+    if (!qRes.data.length) return { code: 404, message: '题目不存在' };
     const question = qRes.data[0];
     const scoreSpec = question.scoreSpec;
     if (!scoreSpec || !scoreSpec.notes || !scoreSpec.notes.length) {
       return { code: 400, message: '题目缺少 scoreSpec.notes' };
     }
+    steps.q = 'ok';
 
-    // 2. 下载录音 WAV
+    // 2. 下载录音
     const downloadRes = await cloud.downloadFile({ fileID: fileId });
     const wavBuffer = downloadRes.fileContent;
+    steps.dl = { size: wavBuffer.length, ms: Date.now() - t0 };
 
-    // 3. 解析 WAV → PCM
-    const { samples, sampleRate } = parseWav(wavBuffer);
+    // 3. 解码音频
+    const decoded = await decodeAudio(wavBuffer);
+    samples = decoded.samples;
+    sampleRate = decoded.sampleRate;
+    steps.decode = { sr: sampleRate, len: samples.length, ms: Date.now() - t0 };
 
-    // 4. YIN 基频估计
-    const yinFrames = estimateF0(samples, sampleRate);
+    // 4. 下采样
+    const dsFactor = Math.max(1, Math.floor(sampleRate / TARGET_SR));
+    dsSamples = downsample(samples, dsFactor);
+    dsRate = sampleRate / dsFactor;
+    steps.ds = { factor: dsFactor, sr: dsRate, len: dsSamples.length, ms: Date.now() - t0 };
 
-    // 5. Note 切分
-    const userNotes = segmentNotes(yinFrames);
+    // 5. YIN 基频估计
+    yinFrames = estimateF0(dsSamples, dsRate);
+    steps.yin = { frames: yinFrames.length, voiced: yinFrames.filter((f) => f.voiced).length, ms: Date.now() - t0 };
+
+    // 6. Note 切分
+    userNotes = segmentNotes(yinFrames);
+    steps.seg = { notes: userNotes.length, ms: Date.now() - t0 };
 
     if (userNotes.length < 2) {
+      console.log('[vocal-score] 检测音符太少, 步骤:', JSON.stringify(steps));
       return {
         code: 0,
         data: {
           autoScore: {
-            pitchScore: 0,
-            rhythmScore: 0,
-            overallScore: 0,
-            grade: 'D',
+            pitchScore: 0, rhythmScore: 0, overallScore: 0, grade: 'D',
             summary: '检测到的音符太少，请确保完整演唱旋律',
-            noteDetails: [],
-            contour: { reference: [], user: [] },
+            noteDetails: [], contour: { reference: [], user: [] },
           },
         },
       };
     }
 
-    // 6. 标准 Note 序列时间换算
-    const refNotes = scoreSpecToMs(scoreSpec);
+    // 7. 标准 Note 序列
+    refNotes = scoreSpecToMs(scoreSpec);
+    steps.ref = { notes: refNotes.length, ms: Date.now() - t0 };
 
-    // 7. DTW 对齐
+    // 7.5 八度纠偏：检测用户音高是否整体低于标准一个八度
+    userNotes = correctOctave(userNotes, refNotes);
+
+    // 8. DTW 对齐
     const { path } = dtwAlign(refNotes, userNotes);
+    steps.dtw = { pathLen: path.length, ms: Date.now() - t0 };
 
-    // 8. 评分
+    // 9. 评分
     const scoring = scoreSpec.scoring || {};
-    const autoScore = calculateScore(refNotes, userNotes, path, scoring);
+    autoScore = calculateScore(refNotes, userNotes, path, scoring);
+    steps.score = { overall: autoScore.overallScore, grade: autoScore.grade, ms: Date.now() - t0 };
 
-    // 9. 生成音高曲线（用于前端绘制）
-    const contour = buildContour(yinFrames, refNotes);
-
+    // 10. 音高曲线
+    contour = buildContour(yinFrames, refNotes);
     autoScore.contour = contour;
+    steps.contour = { userPts: contour.user.length, refPts: contour.reference.length, ms: Date.now() - t0 };
 
-    // 10. 写入 attempts 集合
+    // 11. 写入 attempts
     await db.collection('attempts').add({
       data: {
         openid,
@@ -98,22 +109,20 @@ exports.main = async (event) => {
         createdAt: db.serverDate(),
       },
     });
+    steps.db = 'ok';
 
+    console.log('[vocal-score] 全部完成, 步骤:', JSON.stringify(steps));
     return { code: 0, data: { autoScore } };
 
   } catch (err) {
-    console.error('[vocal-score]', err);
-    return { code: 500, message: `评分异常: ${err.message}` };
+    console.error('[vocal-score] 步骤:', JSON.stringify(steps), '错误:', err.message);
+    return { code: 500, message: `评分异常(${JSON.stringify(steps)}): ${err.message}` };
   }
 };
 
-/**
- * 将 scoreSpec.notes 转换为带毫秒时间的标准 Note 序列
- */
 function scoreSpecToMs(scoreSpec) {
   const { tempo, timeSignature, notes } = scoreSpec;
-  const [num, denom] = (timeSignature || '4/4').split('/').map(Number);
-  // startMs = startBeat × (60000 / tempo) × (4 / denom)
+  const [, denom] = (timeSignature || '4/4').split('/').map(Number);
   const beatMs = (60000 / tempo) * (4 / denom);
 
   return notes.map((n) => ({
@@ -125,13 +134,10 @@ function scoreSpecToMs(scoreSpec) {
   }));
 }
 
-/**
- * 构建音高曲线（前端 canvas 绘制用）
- */
 function buildContour(yinFrames, refNotes) {
-  // 用户曲线：每隔 50ms 取一个点
   const user = [];
-  for (const frame of yinFrames) {
+  for (let i = 0; i < yinFrames.length; i += 2) {
+    const frame = yinFrames[i];
     if (frame.voiced && frame.f0 > 0) {
       const midi = 69 + 12 * Math.log2(frame.f0 / 440);
       user.push({
@@ -141,7 +147,6 @@ function buildContour(yinFrames, refNotes) {
     }
   }
 
-  // 标准曲线：从 refNotes 展开为逐时间点
   const reference = [];
   for (const note of refNotes) {
     reference.push({ t: note.startMs, midi: note.pitchMidi });
@@ -149,4 +154,50 @@ function buildContour(yinFrames, refNotes) {
   }
 
   return { reference, user };
+}
+
+/**
+ * 八度纠偏：检测用户音高是否整体偏移一个八度（常见于男声）
+ * 通过比较用户音符与最近时间标准音符的音分差来判断
+ */
+function correctOctave(userNotes, refNotes) {
+  if (!userNotes.length || !refNotes.length) return userNotes;
+
+  // 收集时间上相近的 (ref, user) 音高差
+  const diffs = [];
+  for (const userNote of userNotes) {
+    // 找到时间最近的标准音符
+    let bestRef = null;
+    let bestDist = Infinity;
+    for (const refNote of refNotes) {
+      const dist = Math.abs(userNote.startMs - refNote.startMs);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestRef = refNote;
+      }
+    }
+    if (bestRef && bestDist < 2000) {
+      diffs.push(userNote.pitchMidi - bestRef.pitchMidi);
+    }
+  }
+
+  if (diffs.length < 3) return userNotes;
+
+  // 取中位数偏差
+  const sorted = diffs.slice().sort((a, b) => a - b);
+  const medianCents = 100 * sorted[Math.floor(sorted.length / 2)];
+
+  // 如果中位数偏差在 -15 到 -9 半音之间 → 整体低八度，统一上移
+  if (medianCents < -900 && medianCents > -1500) {
+    console.log('[vocal-score] 检测到八度偏低, 中位差:', Math.round(medianCents), '音分, 自动上移八度');
+    return userNotes.map((n) => ({ ...n, pitchMidi: n.pitchMidi + 12 }));
+  }
+
+  // 如果中位数偏差在 +9 到 +15 半音之间 → 整体高八度（不太常见，也处理）
+  if (medianCents > 900 && medianCents < 1500) {
+    console.log('[vocal-score] 检测到八度偏高, 中位差:', Math.round(medianCents), '音分, 自动下移八度');
+    return userNotes.map((n) => ({ ...n, pitchMidi: n.pitchMidi - 12 }));
+  }
+
+  return userNotes;
 }

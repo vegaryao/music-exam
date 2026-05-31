@@ -80,18 +80,34 @@
         {{autoScore.summary}}
       </view>
 
-      <!-- 逐音偏差列表 -->
-      <view class="note-details" wx:if="{{autoScore.noteDetails && autoScore.noteDetails.length}}">
-        <view class="detail-title">逐音详情</view>
-        <view class="detail-item" wx:for="{{autoScore.noteDetails}}" wx:key="index">
-          <text class="detail-idx">#{{item.index + 1}}</text>
-          <text class="detail-pitch">{{item.refPitch}}</text>
-          <text class="detail-deviation {{item.pitchCents > 10 ? 'sharp' : item.pitchCents < -10 ? 'flat' : 'ok'}}">
-            {{item.pitchCents > 0 ? '+' : ''}}{{item.pitchCents}}音分
-          </text>
-          <text class="detail-rhythm {{item.rhythmMs > 120 ? 'late' : 'ok'}}">
-            {{item.rhythmMs}}ms
-          </text>
+      <!-- 逐音对比条形图 -->
+      <view class="note-chart" wx:if="{{noteChartData && noteChartData.length}}">
+        <view class="chart-title">逐音对比 <text class="chart-subtitle">— 标准音高 ─ 实际演唱</text></view>
+
+        <scroll-view class="chart-scroll" scroll-x="{{true}}" enhanced show-scrollbar="{{false}}">
+          <view class="chart-rows">
+            <view class="chart-row" wx:for="{{noteChartData}}" wx:key="index">
+              <!-- 偏差竖条图 -->
+              <view class="chart-bar-col">
+                <!-- 偏高区域（标准线上方） -->
+                <view class="bar-above" wx:if="{{item.cents > 0}}" style="height: {{item.aboveHeight}}rpx; background: {{item.color}}"></view>
+                <!-- 标准线标记 -->
+                <view class="bar-ref-marker"></view>
+                <!-- 偏低区域（标准线下方） -->
+                <view class="bar-below" wx:if="{{item.cents < 0}}" style="height: {{item.belowHeight}}rpx; background: {{item.color}}"></view>
+              </view>
+              <!-- 音名 + 偏差值 -->
+              <text class="chart-pitch">{{item.refPitch}}</text>
+              <text class="chart-deviation {{item.deviationClass}}">{{item.cents > 0 ? '+' : ''}}{{item.cents}}</text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <!-- 图例 -->
+        <view class="chart-legend">
+          <view class="legend-dot legend-ok"></view><text>准确</text>
+          <view class="legend-dot legend-small"></view><text>轻微</text>
+          <view class="legend-dot legend-big"></view><text>偏差</text>
         </view>
       </view>
 

@@ -46,8 +46,12 @@ function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
     // 音高偏差（音分）= 100 × MIDI差值（MIDI已是对数域）
     const pitchCents = Math.round(100 * (user.pitchMidi - ref.pitchMidi));
 
-    // 节奏偏差（ms）
-    const rhythmMs = Math.round(user.startMs - ref.startMs);
+    // 节奏偏差：比较用户实际时长与标准时长（用比率避免整体速度差异导致全线扣分）
+    const userDur = (user.endMs - user.startMs) || 0;
+    const refDur = (ref.endMs - ref.startMs) || 1;
+    const durRatio = refDur > 0 ? userDur / refDur : 1;
+    // 将比率偏差转为等效时长偏差（ms），便于沿用现有评分公式
+    const rhythmMs = refDur > 0 ? Math.round(Math.abs(durRatio - 1) * refDur) : 0;
 
     // 时值权重（时值越长越重要）
     const weight = ref.durationBeats || 1;
@@ -77,9 +81,9 @@ function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
       const dir = pitchCents > 0 ? '偏高' : '偏低';
       if (absCents > 100) issues.push(`第${refIdx + 1}音${dir}(${Math.abs(pitchCents)}音分)`);
     }
-    if (absMs > rhythmTol * 1.5) {
-      const dir = rhythmMs > 0 ? '偏晚' : '偏早';
-      issues.push(`第${refIdx + 1}音${dir}(${Math.abs(rhythmMs)}ms)`);
+    if (rhythmMs > rhythmTol * 1.5) {
+      const dir = durRatio > 1 ? '偏长' : '偏短';
+      issues.push(`第${refIdx + 1}音时值${dir}(${rhythmMs}ms)`);
     }
 
     const detectedPitch = midiToPitch(user.pitchMidi);
@@ -87,7 +91,9 @@ function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
     noteDetails.push({
       index: refIdx,
       refPitch: ref.pitch,
+      refMidi: Math.round(ref.pitchMidi * 10) / 10,
       detectedPitch,
+      detectedMidi: Math.round(user.pitchMidi * 10) / 10,
       pitchCents,
       rhythmMs,
       pitchPoints: Math.round(pitchPoints),

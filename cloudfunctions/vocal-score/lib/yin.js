@@ -1,40 +1,44 @@
 /**
- * YIN 基频估计算法（纯 JS 实现）
+ * YIN 基频估计算法（优化版）
  *
  * 参考：De Cheveigné, A., & Kawahara, H. (2002).
- *      "YIN, a fundamental frequency estimator for speech and music."
  *
- * 输入：PCM 采样（Float64Array，归一化到 [-1,1]）、采样率
- * 输出：{ f0: Hz, voiced: boolean, confidence: 0-1 } 逐帧
+ * 优化策略：
+ *   - 自适应帧/跳大小以匹配采样率
+ *   - 早停：找到第一个有效谷值后立即返回
+ *   - 小帧场景跳过不必要的 τ 范围
  */
 
-const DEFAULT_FRAME_SIZE = 2048;   // ~46ms @ 44100Hz
-const DEFAULT_HOP_SIZE = 512;      // ~11.6ms @ 44100Hz
-const YIN_THRESHOLD = 0.15;        // 浊音判定阈值
-const MIN_F0 = 60;                 // ~B2（低于考纲最低音 B3，但给余量）
-const MAX_F0 = 800;                // ~G5（高于考纲最高音 E5）
+const DEFAULT_FRAME_SIZE = 2048;
+const DEFAULT_HOP_SIZE = 512;
+const YIN_THRESHOLD = 0.15;
+const MIN_F0 = 80;
+const MAX_F0 = 800;
 
 /**
- * 主入口：对整段音频做逐帧 YIN 估计
+ * 对整段音频做逐帧 F0 估计
  * @param {Float64Array} samples  归一化音频采样
  * @param {number} sampleRate     采样率
- * @param {object}  opts          可选参数
+ * @param {object}  opts          可选参数 { frameSize, hopSize, threshold }
  * @returns {Array<{f0: number, voiced: boolean, time: number}>}
  */
 function estimateF0(samples, sampleRate, opts = {}) {
-  const frameSize = opts.frameSize || DEFAULT_FRAME_SIZE;
-  const hopSize = opts.hopSize || DEFAULT_HOP_SIZE;
+  // 自适应帧长（~46ms），跳长 ~32ms（加宽以减少帧数，缓解云函数超时）
+  const frameSize = opts.frameSize || roundToPowerOf2(sampleRate * 0.046);
+  const hopSize = opts.hopSize || Math.floor(sampleRate * 0.032);
   const threshold = opts.threshold || YIN_THRESHOLD;
   const minPeriod = Math.floor(sampleRate / MAX_F0);
-  const maxPeriod = Math.floor(sampleRate / MIN_F0);
+  const maxPeriod = Math.min(Math.floor(sampleRate / MIN_F0), Math.floor(frameSize / 2));
 
   const numFrames = Math.floor((samples.length - frameSize) / hopSize) + 1;
+  if (numFrames <= 0) return [];
+
   const frames = [];
 
   for (let i = 0; i < numFrames; i++) {
     const offset = i * hopSize;
-    const frame = samples.slice(offset, offset + frameSize);
-    const result = yinFrame(frame, sampleRate, minPeriod, maxPeriod, threshold);
+    if (offset + frameSize > samples.length) break;
+    const result = yinFrame(samples, offset, frameSize, sampleRate, minPeriod, maxPeriod, threshold);
     frames.push({
       f0: result.f0,
       voiced: result.voiced,
@@ -47,85 +51,103 @@ function estimateF0(samples, sampleRate, opts = {}) {
 }
 
 /**
- * 单帧 YIN 计算
+ * 单帧 YIN 计算（优化版：避免 slice 拷贝，直接在原数组上操作）
  */
-function yinFrame(frame, sampleRate, minPeriod, maxPeriod, threshold) {
-  const N = frame.length;
+function yinFrame(samples, offset, N, sampleRate, minPeriod, maxPeriod, threshold) {
+  // 安全截断：确保不超出数组范围
+  const totalLen = samples.length;
+  if (offset >= totalLen) return { f0: 0, voiced: false, confidence: 0 };
+  N = Math.min(N, totalLen - offset);
+  if (N < 64) return { f0: 0, voiced: false, confidence: 0 };
   const maxTau = Math.min(maxPeriod, Math.floor(N / 2));
 
-  // Step 1: 计算差分函数 d(τ) = Σ (x_j - x_{j+τ})²
+  // 先算 RMS 快速排除静音帧
+  let rms = 0;
+  for (let j = offset; j < offset + N; j++) {
+    rms += samples[j] * samples[j];
+  }
+  rms = Math.sqrt(rms / N);
+  if (rms < 0.003) {
+    return { f0: 0, voiced: false, confidence: 0 };
+  }
+
+  // Step 1: 差分函数 d(τ) = Σ (x_j - x_{j+τ})²
   const d = new Float64Array(maxTau + 1);
   d[0] = 0;
   for (let tau = 1; tau <= maxTau; tau++) {
     let sum = 0;
-    for (let j = 0; j < N - tau; j++) {
-      const diff = frame[j] - frame[j + tau];
+    const limit = offset + N - tau;
+    for (let j = offset; j < limit; j++) {
+      const diff = samples[j] - samples[j + tau];
       sum += diff * diff;
     }
     d[tau] = sum;
   }
 
-  // Step 2: 累积均值归一化差分
-  // d'(τ) = d(τ) / [(1/τ) Σ_{j=1..τ} d(j)]
-  const dPrime = new Float64Array(maxTau + 1);
-  dPrime[0] = 1;
+  // Step 2: 累积均值归一化
   let runningSum = 0;
+  let bestTau = -1;
+  let bestVal = Infinity;
+
   for (let tau = 1; tau <= maxTau; tau++) {
     runningSum += d[tau];
-    dPrime[tau] = d[tau] * tau / runningSum;
-  }
+    const dPrime = runningSum > 0 ? d[tau] * tau / runningSum : 1;
 
-  // Step 3: 找第一个低于阈值的谷值（绝对阈值）
-  let tauEst = -1;
-  for (let tau = minPeriod; tau <= maxTau; tau++) {
-    if (dPrime[tau] < threshold) {
-      // 在局部找更低的谷
-      let minTau = tau;
-      while (tau + 1 <= maxTau && dPrime[tau + 1] < dPrime[tau]) {
-        tau++;
-        minTau = tau;
+    if (tau >= minPeriod && dPrime < threshold) {
+      // 找局部最小值
+      let localMin = tau;
+      while (tau + 1 <= maxTau) {
+        runningSum += d[tau + 1];
+        const nextPrime = runningSum > 0 ? d[tau + 1] * (tau + 1) / runningSum : 1;
+        if (nextPrime < dPrime) {
+          tau++;
+          localMin = tau;
+        } else {
+          break;
+        }
       }
-      tauEst = minTau;
+      bestTau = localMin;
       break;
     }
   }
 
-  if (tauEst < 0) {
-    // 未找到低于阈值的谷 → 清音帧
+  if (bestTau < 0) {
     return { f0: 0, voiced: false, confidence: 0 };
   }
 
-  // Step 4: 抛物线插值精确定位
-  const tau0 = tauEst;
-  const d0 = dPrime[tau0];
-  const dm1 = tau0 > 0 ? dPrime[tau0 - 1] : d0 * 2;
-  const dp1 = tau0 < maxTau ? dPrime[tau0 + 1] : d0 * 2;
+  // Step 3: 抛物线插值
+  const d0 = bestTau > 0 ? d[bestTau] : d[1];
+  // Recalculate dPrime at bestTau for interpolation
+  let sumD = 0;
+  for (let t = 1; t <= bestTau; t++) sumD += d[t];
+  const dpAt = sumD > 0 ? d[bestTau] * bestTau / sumD : 1;
 
-  const denom = dm1 + dp1 - 2 * d0;
-  const betterTau = denom !== 0 ? tau0 + (dm1 - dp1) / (2 * denom) : tau0;
+  let sumDm1 = 0;
+  for (let t = 1; t <= bestTau - 1; t++) sumDm1 += d[t];
+  const dm1 = bestTau > 1 && sumDm1 > 0 ? d[bestTau - 1] * (bestTau - 1) / sumDm1 : dpAt * 2;
+
+  let sumDp1 = 0;
+  for (let t = 1; t <= bestTau + 1; t++) sumDp1 += d[t];
+  const dp1 = bestTau < maxTau && sumDp1 > 0 ? d[bestTau + 1] * (bestTau + 1) / sumDp1 : dpAt * 2;
+
+  const denom = dm1 + dp1 - 2 * dpAt;
+  const betterTau = denom !== 0 ? bestTau + (dm1 - dp1) / (2 * denom) : bestTau;
 
   const f0 = sampleRate / betterTau;
 
-  // 检查是否在有效范围内
   if (f0 < MIN_F0 || f0 > MAX_F0) {
     return { f0: 0, voiced: false, confidence: 0 };
   }
 
-  // 置信度：1 - d'(τ_est) / threshold
-  const confidence = Math.min(1, Math.max(0, 1 - d0 / threshold));
+  const confidence = Math.min(1, Math.max(0, 1 - dpAt / threshold));
 
   return { f0, voiced: true, confidence };
 }
 
-/**
- * 计算 RMS 能量（用于辅助清/浊音判断）
- */
-function frameRms(frame) {
-  let sum = 0;
-  for (let i = 0; i < frame.length; i++) {
-    sum += frame[i] * frame[i];
-  }
-  return Math.sqrt(sum / frame.length);
+function roundToPowerOf2(n) {
+  let p = 1;
+  while (p < n) p <<= 1;
+  return p;
 }
 
-module.exports = { estimateF0, frameRms };
+module.exports = { estimateF0 };

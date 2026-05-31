@@ -51,6 +51,7 @@ Component({
   data: {
     displayImageUrl: '',   // 图片最终显示地址（HTTPS 或本地路径）
     imageLoading: false,    // cloud:// 转换中
+    imageError: false,      // 图片加载失败
     hasScoreSpec: false,
   },
 
@@ -61,36 +62,41 @@ Component({
   },
 
   methods: {
-    /** 解析图片 URL，cloud:// 自动转临时链接 */
+    /** 解析图片 URL，cloud:// 通过 getTempFileURL 转 HTTPS，再降级 downloadFile */
     _resolveImage(q) {
       const rawUrl = (q && q.scoreImageUrl) || '';
       const hasScoreSpec = !!(q && q.scoreSpec && q.scoreSpec.notes && q.scoreSpec.notes.length);
-      this.setData({ displayImageUrl: '', imageLoading: false, hasScoreSpec });
+      this.setData({ displayImageUrl: '', imageLoading: false, imageError: false, hasScoreSpec });
 
       if (!rawUrl) {
-        // 无图片 → Canvas 渲染
         if (hasScoreSpec) setTimeout(() => this._renderScore(), 150);
         return;
       }
 
       if (rawUrl.startsWith('cloud://')) {
-        // 云存储 ID → 下载到本地临时文件（比 getTempFileURL 更可靠）
         this.setData({ imageLoading: true });
-        wx.cloud.downloadFile({ fileID: rawUrl }).then((res) => {
-          if (res.statusCode === 200 && res.tempFilePath) {
-            this.setData({ displayImageUrl: res.tempFilePath, imageLoading: false });
-          } else {
-            console.error('[score-view] downloadFile 返回异常:', res);
-            this._fallbackToCanvas(hasScoreSpec);
-          }
-        }).catch((err) => {
-          console.error('[score-view] downloadFile 失败:', err);
-          this._fallbackToCanvas(hasScoreSpec);
-        });
+        this._loadCloudImage(rawUrl, hasScoreSpec);
       } else {
-        // 普通 HTTPS 地址，直接使用
         this.setData({ displayImageUrl: rawUrl });
       }
+    },
+
+    /** 通过云函数获取临时 HTTPS 链接（客户端无直接访问云存储权限） */
+    _loadCloudImage(fileID, hasScoreSpec) {
+      wx.cloud.callFunction({ name: 'storage-get-url', data: { fileID } })
+        .then((res) => {
+          const body = res.result || {};
+          if (body.code === 0 && body.data && body.data.tempFileURL) {
+            this.setData({ displayImageUrl: body.data.tempFileURL, imageLoading: false });
+          } else {
+            console.error('[score-view] storage-get-url 失败:', body.message);
+            this._fallbackToCanvas(hasScoreSpec);
+          }
+        })
+        .catch((err) => {
+          console.error('[score-view] storage-get-url 异常:', err);
+          this._fallbackToCanvas(hasScoreSpec);
+        });
     },
 
     _renderScore() {
@@ -254,7 +260,7 @@ Component({
     },
 
     _fallbackToCanvas(hasScoreSpec) {
-      this.setData({ imageLoading: false, displayImageUrl: '' });
+      this.setData({ imageLoading: false, imageError: true, displayImageUrl: '' });
       if (hasScoreSpec) setTimeout(() => this._renderScore(), 150);
     },
 

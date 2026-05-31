@@ -154,54 +154,134 @@
   line-height: 1.7;
 }
 
-/* 逐音详情 */
-.note-details {
+/* 逐音对比条形图 */
+.note-chart {
   margin-top: 24rpx;
+  background: #fafaf7;
+  border-radius: 16rpx;
+  padding: 20rpx 16rpx;
 }
 
-.detail-title {
+.chart-title {
   font-size: 28rpx;
   font-weight: 600;
   color: #333;
-  margin-bottom: 12rpx;
+  margin-bottom: 16rpx;
 }
 
-.detail-item {
+.chart-subtitle {
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #999;
+}
+
+.chart-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.chart-rows {
+  display: inline-flex;
+  gap: 6rpx;
+  padding: 4rpx 0 8rpx;
+}
+
+.chart-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 56rpx;
+  flex-shrink: 0;
+}
+
+/* 竖条图容器：标准线居中 */
+.chart-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 160rpx;
+  justify-content: center;
+}
+
+/* 标准音高参考线 */
+.bar-ref-marker {
+  width: 100%;
+  height: 3rpx;
+  background: #999;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.bar-ref-marker::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -5rpx;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-top: 6rpx solid #999;
+}
+
+/* 偏高/偏低区域 */
+.bar-above {
+  width: 18rpx;
+  border-radius: 3rpx 3rpx 0 0;
+  flex-shrink: 0;
+  min-height: 2rpx;
+}
+
+.bar-below {
+  width: 18rpx;
+  border-radius: 0 0 3rpx 3rpx;
+  flex-shrink: 0;
+  min-height: 2rpx;
+}
+
+/* 音名标签 */
+.chart-pitch {
+  font-size: 20rpx;
+  color: #555;
+  margin-top: 6rpx;
+  font-weight: 500;
+}
+
+/* 偏差数值 */
+.chart-deviation {
+  font-size: 18rpx;
+  margin-top: 2rpx;
+}
+
+.dev-ok { color: #27ae60; }
+.dev-small { color: #8bc34a; }
+.dev-mid { color: #f39c12; }
+.dev-big { color: #e74c3c; }
+
+/* 图例 */
+.chart-legend {
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  padding: 12rpx 8rpx;
-  border-bottom: 1rpx solid #f0f0f0;
-  font-size: 24rpx;
+  justify-content: center;
+  gap: 8rpx;
+  margin-top: 14rpx;
+  font-size: 20rpx;
+  color: #888;
 }
 
-.detail-idx {
-  width: 48rpx;
-  color: #999;
-  text-align: center;
+.legend-dot {
+  display: inline-block;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 4rpx;
+  margin-right: 2rpx;
 }
 
-.detail-pitch {
-  width: 64rpx;
-  font-weight: 500;
-  color: #333;
-}
-
-.detail-deviation {
-  flex: 1;
-  font-size: 22rpx;
-}
-
-.detail-rhythm {
-  width: 72rpx;
-  text-align: right;
-  font-size: 22rpx;
-}
-
-.sharp { color: #e74c3c; }
-.flat { color: #3498db; }
-.ok { color: #27ae60; }
-.late { color: #f39c12; }
+.legend-ok { background: #27ae60; }
+.legend-small { background: #8bc34a; }
+.legend-big { background: #e74c3c; }
 
 /* 结果操作按钮 */
 .result-actions {

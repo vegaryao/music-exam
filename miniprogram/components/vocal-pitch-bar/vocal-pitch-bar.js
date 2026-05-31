@@ -38,7 +38,7 @@ Component({
     },
 
     detached() {
-      if (this._rafId) cancelAnimationFrame(this._rafId);
+      if (this._rafId) clearTimeout(this._rafId);
     },
   },
 
@@ -76,7 +76,7 @@ Component({
         this._points = this._points.slice(-400);
       }
       if (!this._rafId) {
-        this._rafId = requestAnimationFrame(() => this._draw());
+        this._rafId = setTimeout(() => this._draw(), 16);
       }
     },
 

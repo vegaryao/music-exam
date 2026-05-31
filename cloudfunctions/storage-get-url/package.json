@@ -1,0 +1,9 @@
+{
+  "name": "storage-get-url",
+  "version": "1.0.0",
+  "description": "云函数端获取 cloud:// 文件的临时 HTTPS 链接",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

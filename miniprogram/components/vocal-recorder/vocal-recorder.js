@@ -2,23 +2,59 @@ const { detectF0 } = require('../../utils/vocal-f0');
 
 const RECORDER_OPTIONS = {
   duration: 120000,
-  sampleRate: 44100,
+  sampleRate: 11025,
   numberOfChannels: 1,
-  encodeBitRate: 192000,
+  encodeBitRate: 32000,
   format: 'wav',
-  frameSize: 10,          // 1024 samples/frame ≈ 23ms，用于实时音高检测
+  frameSize: 10,
 };
+
+/** 将 PCM 帧缓冲区拼装为 WAV 文件 */
+function assembleWav(frames, sampleRate, numChannels) {
+  const dataSize = frames.reduce((sum, f) => sum + f.byteLength, 0);
+  const headerSize = 44;
+  const buffer = new ArrayBuffer(headerSize + dataSize);
+  const view = new DataView(buffer);
+
+  const writeStr = (off, str) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+  };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, buffer.byteLength - 8, true);
+  writeStr(8, 'WAVE');
+
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * numChannels * 2, true);
+  view.setUint16(32, numChannels * 2, true);
+  view.setUint16(34, 16, true);
+
+  writeStr(36, 'data');
+  view.setUint32(40, dataSize, true);
+
+  const u8 = new Uint8Array(buffer);
+  let offset = 44;
+  for (const frame of frames) {
+    u8.set(new Uint8Array(frame), offset);
+    offset += frame.byteLength;
+  }
+  return buffer;
+}
 
 Component({
   properties: {
     maxSeconds: { type: Number, value: 90 },
     disabled: { type: Boolean, value: false },
-    enablePitch: { type: Boolean, value: false },  // 是否启用实时音高检测
+    enablePitch: { type: Boolean, value: false },
   },
 
   data: {
-    state: 'idle',        // idle | recording | recorded | playing
-    recordTime: 0,         // 已录制秒数
+    state: 'idle',
+    recordTime: 0,
     recordTimeText: '00:00',
     tempFilePath: '',
     hasRecording: false,
@@ -29,22 +65,29 @@ Component({
       this._recorder = wx.getRecorderManager();
       this._audio = wx.createInnerAudioContext();
       this._timer = null;
+      this._pcmFrames = [];      // 收集 PCM 帧用于拼 WAV
+      this._frameCount = 0;
 
       this._recorder.onStart(() => {
+        this._pcmFrames = [];
+        this._frameCount = 0;
         this._startTimer();
       });
 
       this._recorder.onStop((res) => {
         this._stopTimer();
-        this.setData({
-          state: 'recorded',
-          tempFilePath: res.tempFilePath,
-          hasRecording: true,
-        });
-        this.triggerEvent('recordcomplete', {
-          tempFilePath: res.tempFilePath,
-          durationMs: this.data.recordTime * 1000,
-        });
+        // 小额延迟确保最后一帧到达
+        setTimeout(() => {
+          this._assembleAndSaveWav().then((wavPath) => {
+            const finalPath = wavPath || res.tempFilePath;
+            console.log('[vocal-recorder] 录音完成, 路径:', finalPath, '帧数:', this._pcmFrames.length);
+            this.setData({ state: 'recorded', tempFilePath: finalPath, hasRecording: true });
+            this.triggerEvent('recordcomplete', {
+              tempFilePath: finalPath,
+              durationMs: this.data.recordTime * 1000,
+            });
+          });
+        }, 300);
       });
 
       this._recorder.onError((err) => {
@@ -63,33 +106,32 @@ Component({
         console.error('[vocal-recorder] audio', err);
       });
 
-      // 实时音高检测
-      if (this.data.enablePitch) {
-        this._frameCount = 0;
-        this._recorder.onFrameRecorded((res) => {
-          this._frameCount++;
-          // 每 2 帧检测一次以降低 CPU 开销
+      // 收集 PCM 帧 + 实时音高检测
+      this._recorder.onFrameRecorded((res) => {
+        this._pcmFrames.push(res.frameBuffer);
+        this._frameCount++;
+
+        if (this.data.enablePitch) {
+          // 每 2 帧检测一次
           if (this._frameCount % 2 !== 0) return;
           try {
             const result = detectF0(res.frameBuffer);
             if (result) {
               this.triggerEvent('pitch', {
-                time: this.data.recordTime * 1000 + (this._frameCount * 23), // 估算时刻
+                time: this.data.recordTime * 1000 + (this._frameCount * 23),
                 midi: result.midi,
                 voiced: result.voiced,
                 f0: result.f0,
               });
             }
-          } catch (_) { /* 检测失败静默 */ }
-        });
-      }
+          } catch (_) {}
+        }
+      });
     },
 
     detached() {
       this._stopTimer();
-      if (this._audio) {
-        this._audio.destroy();
-      }
+      if (this._audio) this._audio.destroy();
     },
   },
 
@@ -97,7 +139,6 @@ Component({
     async startRecord() {
       if (this.data.disabled) return;
 
-      // 检查录音权限
       try {
         await this._requestAuth();
       } catch (_) {
@@ -129,6 +170,8 @@ Component({
     resetRecord() {
       this._stopTimer();
       if (this._audio) this._audio.stop();
+      this._pcmFrames = [];
+      this._frameCount = 0;
       this.setData({
         state: 'idle',
         recordTime: 0,
@@ -137,6 +180,24 @@ Component({
         hasRecording: false,
       });
       this.triggerEvent('reset');
+    },
+
+    /** 将收集的 PCM 帧拼成 WAV 文件保存到本地 */
+    async _assembleAndSaveWav() {
+      const frames = this._pcmFrames;
+      if (frames.length === 0) return '';
+
+      try {
+        const wavBuf = assembleWav(frames, 11025, 1);
+        const fs = wx.getFileSystemManager();
+        const wavPath = `${wx.env.USER_DATA_PATH}/vocal_${Date.now()}.wav`;
+        fs.writeFileSync(wavPath, wavBuf);
+        console.log('[vocal-recorder] WAV 拼装完成, 帧数:', frames.length, '大小:', wavBuf.byteLength);
+        return wavPath;
+      } catch (err) {
+        console.error('[vocal-recorder] WAV 拼装失败:', err);
+        return '';
+      }
     },
 
     _startTimer() {

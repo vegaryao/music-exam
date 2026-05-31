@@ -1,4 +1,4 @@
-const { callCloud, callCloudWithToast } = require('../../utils/request');
+const { callCloud } = require('../../utils/request');
 const { scoreSpecToRefNotes } = require('../../utils/vocal-score-adapter');
 
 Page({
@@ -180,27 +180,36 @@ Page({
     }
 
     this.setData({ scoring: true, uploadProgress: 0 });
+    console.log('[vocal-practice] 开始提交评分, tempFilePath:', this.data.tempFilePath);
 
     try {
       // 1. 上传录音到云存储
+      console.log('[vocal-practice] 开始上传录音...');
       const uploadRes = await this._uploadRecording();
+      console.log('[vocal-practice] 上传完成:', JSON.stringify(uploadRes));
       const fileId = uploadRes.fileID;
+      if (!fileId) throw new Error('上传未返回 fileID');
 
       // 2. 调用 vocal-score 云函数评分
-      const autoScore = await callCloudWithToast('vocal-score', {
+      console.log('[vocal-practice] 调用 vocal-score, fileId:', fileId);
+      const result = await callCloud('vocal-score', {
         questionId: this.data.question.id,
         fileId,
         durationMs: this.data.durationMs,
       });
+      console.log('[vocal-practice] vocal-score 返回:', JSON.stringify(result));
 
+      const autoScore = result.autoScore || result;
       this.setData({
         autoScore,
+        noteChartData: buildNoteChartData(autoScore.noteDetails),
         scoring: false,
         retriesLeft: this.data.retriesLeft - 1,
       });
     } catch (err) {
+      console.error('[vocal-practice] submitScore 失败:', err);
       this.setData({ scoring: false });
-      wx.showToast({ title: '评分失败，请重试', icon: 'none' });
+      wx.showToast({ title: (err && err.message) || '评分失败，请重试', icon: 'none' });
     }
   },
 
@@ -244,3 +253,41 @@ Page({
     await this.loadQuestionDetail(this.data.questions[nextIdx].id);
   },
 });
+
+/** 将逐音详情转为竖条图数据 */
+function buildNoteChartData(noteDetails) {
+  if (!noteDetails || !noteDetails.length) return [];
+
+  const MAX_BAR_RPX = 120;
+  const MAX_CENTS = 200;
+
+  return noteDetails.map((item) => {
+    const absCents = Math.abs(item.pitchCents);
+    const barH = Math.min(absCents / MAX_CENTS * MAX_BAR_RPX, MAX_BAR_RPX);
+
+    // 颜色：绿 <25 <50 黄 <100 橙 ≥100 红
+    let color, deviationClass;
+    if (absCents <= 25) {
+      color = '#27ae60';
+      deviationClass = 'dev-ok';
+    } else if (absCents <= 50) {
+      color = '#8bc34a';
+      deviationClass = 'dev-small';
+    } else if (absCents <= 100) {
+      color = '#f39c12';
+      deviationClass = 'dev-mid';
+    } else {
+      color = '#e74c3c';
+      deviationClass = 'dev-big';
+    }
+
+    return {
+      refPitch: item.refPitch,
+      cents: item.pitchCents,
+      aboveHeight: item.pitchCents > 0 ? barH : 0,
+      belowHeight: item.pitchCents < 0 ? barH : 0,
+      color,
+      deviationClass,
+    };
+  });
+}
