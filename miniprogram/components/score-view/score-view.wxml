@@ -5,10 +5,10 @@
     <text class="meta-item">♩ = {{question.scoreSpec.tempo}}</text>
   </view>
   <!-- 优先显示图片 -->
-  <view class="score-image-wrap" wx:if="{{hasImage}}">
+  <view class="score-image-wrap" wx:if="{{hasImage && displayImageUrl}}">
     <image
       class="score-image"
-      src="{{question.scoreImageUrl}}"
+      src="{{displayImageUrl}}"
       mode="widthFix"
       binderror="onImageError"
     />

@@ -10,12 +10,10 @@ function octave(pitch) {
   return m ? parseInt(m[1]) : 4;
 }
 
-/** 音高 → 高音谱表 staff 位置（0=下加一线 E4, 4=B4, 8=上线 F5） */
 function staffY(pitch) {
   return diatonicIndex(pitch) + octave(pitch) * 7 - 30;
 }
 
-/** 调号 → 升降号位置列表 */
 function keyAccidentals(keySig) {
   if (!keySig) return [];
   const sharps = { G: [8, 1], D: [8, 1, 5], A: [8, 1, 5, 2], E: [8, 1, 5, 2, 6], B: [8, 1, 5, 2, 6, 3] };
@@ -27,7 +25,6 @@ function keyAccidentals(keySig) {
   return [];
 }
 
-/** 将音符按小节分组 */
 function groupMeasures(notes, beatsPerMeasure) {
   const measures = [];
   let cur = [];
@@ -54,6 +51,7 @@ Component({
   data: {
     hasImage: false,
     hasScoreSpec: false,
+    displayImageUrl: '',   // cloud:// 转换后的临时 HTTPS 链接
   },
 
   lifetimes: {
@@ -71,9 +69,25 @@ Component({
   methods: {
     _checkAndRender() {
       const q = this.data.question;
-      const hasImage = !!(q && q.scoreImageUrl);
+      const rawUrl = q && q.scoreImageUrl;
+      const hasImage = !!rawUrl;
       const hasScoreSpec = !!(q && q.scoreSpec && q.scoreSpec.notes && q.scoreSpec.notes.length);
       this.setData({ hasImage, hasScoreSpec });
+
+      if (hasImage && rawUrl.startsWith('cloud://')) {
+        // 云存储 fileID → 临时 HTTPS 链接
+        wx.cloud.getTempFileURL({ fileList: [rawUrl] }).then((res) => {
+          const item = res.fileList && res.fileList[0];
+          if (item && item.tempFileURL) {
+            this.setData({ displayImageUrl: item.tempFileURL });
+          }
+        }).catch((err) => {
+          console.error('[score-view] getTempFileURL 失败:', err);
+        });
+      } else if (hasImage) {
+        this.setData({ displayImageUrl: rawUrl });
+      }
+
       if (hasScoreSpec && !hasImage) {
         setTimeout(() => this._renderScore(), 150);
       }
@@ -90,7 +104,6 @@ Component({
         const spec = this.data.question.scoreSpec;
         const measures = groupMeasures(spec.notes, parseInt(spec.timeSignature.split('/')[0]));
 
-        // 布局参数（px）
         const lineSp = 10;
         const staffTop = 50;
         const beatWidth = 48;
@@ -116,12 +129,10 @@ Component({
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, width, height);
 
-        // 逐行绘制
         for (let li = 0; li < lineCount; li++) {
           const lineBaseY = staffTop + li * lineH;
-          const lineBLY = lineBaseY + sLineSp * 4; // 本行下加一线 Y
+          const lineBLY = lineBaseY + sLineSp * 4;
 
-          // 画 5 条线
           ctx.strokeStyle = '#444';
           ctx.lineWidth = Math.max(0.6, 1 * scale);
           for (let i = 0; i < 5; i++) {
@@ -132,14 +143,12 @@ Component({
             ctx.stroke();
           }
 
-          // 左端线
           ctx.lineWidth = Math.max(1.5, 2 * scale);
           ctx.beginPath();
           ctx.moveTo(leftMargin, lineBaseY);
           ctx.lineTo(leftMargin, lineBaseY + sLineSp * 4);
           ctx.stroke();
 
-          // 谱号 + 调号 + 拍号（仅第一行）
           let headX = leftMargin + 6;
           if (li === 0) {
             ctx.fillStyle = '#1a5f4a';
@@ -166,7 +175,6 @@ Component({
             headX += 16;
           }
 
-          // 绘制音符
           const startM = li * sBarsPerLine;
           const endM = Math.min(startM + sBarsPerLine, measures.length);
           const musicStart = leftMargin + (li === 0 ? headX - leftMargin : 2);
@@ -180,7 +188,6 @@ Component({
               const nStaffY = staffY(n.pitch);
               const noteY = lineBLY - nStaffY * (sLineSp / 2);
 
-              // 加线
               if (nStaffY < 0) {
                 for (let l = -2; l >= nStaffY; l -= 2) {
                   const ly = lineBLY - l * (sLineSp / 2);
@@ -203,14 +210,12 @@ Component({
                 }
               }
 
-              // 符头（实心圆）
               const headR = 3.8 * scale;
               ctx.fillStyle = '#1a5f4a';
               ctx.beginPath();
               ctx.arc(noteX, noteY, headR, 0, Math.PI * 2);
               ctx.fill();
 
-              // 符干
               const stemUp = nStaffY < 4;
               const stemLen = sLineSp * 3.2;
               const stemX = stemUp ? noteX + headR - 0.8 : noteX - headR + 0.8;
@@ -222,7 +227,6 @@ Component({
               ctx.stroke();
             }
 
-            // 小节线（非第一小节左侧 + 最后一小节双线）
             if (mi > startM) {
               ctx.strokeStyle = '#444';
               ctx.lineWidth = Math.max(1, 1.5 * scale);
