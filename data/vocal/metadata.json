@@ -1,0 +1,15 @@
+[
+  {
+    "id": "VOC-GD-0101",
+    "topicId": "vocal_key_1flat",
+    "difficulty": 3,
+    "stem": "F大调综合视唱练习，4/4拍，含八分音符与附点节奏",
+    "midiFile": "data/vocal/1.mid",
+    "imageFile": "data/vocal/1.png",
+    "analysis": "F大调，注意Bb4降号音准。含八分音符和附点节奏型，保持节奏均匀。",
+    "maxRecordSeconds": 60,
+    "practiceRetries": 3,
+    "examMode": false,
+    "tempo": 60
+  }
+]

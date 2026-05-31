@@ -1,0 +1,14 @@
+[
+  {
+    "id": "VOC-GD-0101",
+    "topicId": "vocal_key_1sharp",
+    "difficulty": 1,
+    "stem": "G大调基础练习，4/4拍",
+    "midiFile": "data/vocal/VOC-0101.mid",
+    "imageFile": "data/vocal/VOC-0101.png",
+    "analysis": "注意F#4音准",
+    "maxRecordSeconds": 45,
+    "practiceRetries": 5,
+    "examMode": false
+  }
+]
