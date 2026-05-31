@@ -75,6 +75,7 @@ Page({
       this.loadQuestionDetail(shuffled[0].id);
     } catch (err) {
       this.setData({ loading: false });
+      console.error('[vocal-practice] loadTopicQuestions 失败:', err);
       wx.showToast({ title: '加载题目失败', icon: 'none' });
     }
   },
@@ -109,6 +110,7 @@ Page({
       // 设置标准参考线
       if (pitchBar) pitchBar.setRefNotes(refData.notes, refData.totalMs);
     } catch (err) {
+      console.error('[vocal-practice] loadQuestionDetail 失败, id:', id, 'err:', err);
       wx.showToast({ title: '题目详情加载失败', icon: 'none' });
     }
   },
