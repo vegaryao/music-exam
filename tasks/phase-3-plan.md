@@ -36,8 +36,8 @@
 
 ## 3D · 增强（可选）
 
-- [ ] **P3D.1** 录唱中实时音高条（练习模式，类 K 歌）
-- [ ] **P3D.2** `tools/generate-vocal-scores.js`：scoreSpec → PNG
+- [x] **P3D.1** 录唱中实时音高条（练习模式，类 K 歌）
+- [x] **P3D.2** score-view Canvas 动态渲染五线谱（替代离线 PNG 生成）
 - [ ] **P3D.3** 气息/技巧等扩展维（对标全民K歌五维，非 MVP）
 
 ---
