@@ -1,15 +1,19 @@
+const { detectF0 } = require('../../utils/vocal-f0');
+
 const RECORDER_OPTIONS = {
-  duration: 120000,       // 最长录制 120 秒
+  duration: 120000,
   sampleRate: 44100,
   numberOfChannels: 1,
   encodeBitRate: 192000,
   format: 'wav',
+  frameSize: 10,          // 1024 samples/frame ≈ 23ms，用于实时音高检测
 };
 
 Component({
   properties: {
     maxSeconds: { type: Number, value: 90 },
     disabled: { type: Boolean, value: false },
+    enablePitch: { type: Boolean, value: false },  // 是否启用实时音高检测
   },
 
   data: {
@@ -58,6 +62,27 @@ Component({
         wx.showToast({ title: '播放失败', icon: 'none' });
         console.error('[vocal-recorder] audio', err);
       });
+
+      // 实时音高检测
+      if (this.data.enablePitch) {
+        this._frameCount = 0;
+        this._recorder.onFrameRecorded((res) => {
+          this._frameCount++;
+          // 每 2 帧检测一次以降低 CPU 开销
+          if (this._frameCount % 2 !== 0) return;
+          try {
+            const result = detectF0(res.frameBuffer);
+            if (result) {
+              this.triggerEvent('pitch', {
+                time: this.data.recordTime * 1000 + (this._frameCount * 23), // 估算时刻
+                midi: result.midi,
+                voiced: result.voiced,
+                f0: result.f0,
+              });
+            }
+          } catch (_) { /* 检测失败静默 */ }
+        });
+      }
     },
 
     detached() {

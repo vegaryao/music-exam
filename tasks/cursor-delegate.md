@@ -1,20 +1,21 @@
 # Cursor 代跑任务（偶尔使用）
 
-由 Cursor 通过 `claude -p` 或 Cursor 子代理执行的小块任务。完成后在此记录。
-
 | 日期 | 任务 | 状态 | 备注 |
 |------|------|------|------|
-| 2026-05-26 | 初始化文档 + 小程序骨架 | 完成 | 见本次提交 |
+| 2026-05-26 | Phase 2 文档 + 指令包 | 暂停 | `ppt2-phase2-pack`，不在主项目开发 |
+| 2026-05-26 | Phase 3 视唱 + K歌式评分规划 | 完成 | `docs/phase-3-scoring.md` |
 
-## 可委派给 `claude -p` 的示例
+## 当前方向
+
+- **Phase 1**：乐理，已内测
+- **Phase 2**：练耳，**暂停**
+- **Phase 3**：视唱，**进行中** → Claude Code 读 `tasks/phase-3-claude-code.md`
+
+## Claude Code 启动
 
 ```powershell
 cd E:\porject\ppt2
-claude -p "阅读 tasks/phase-1-mvp.md，仅实现 T2.1 和 T2.2：question-card 组件与 theory-practice 页面。不要改云函数。" --allowed-tools "Edit Read Write"
+claude
 ```
 
-```powershell
-claude -p "实现 cloudfunctions/practice-submit，按 docs/api-contract.md 的 practice.submit 约定，含单选多选判断判分。" --allowed-tools "Edit Read Write Bash"
-```
-
-**注意**：代跑前确保 `tasks/phase-1-mvp.md` 中依赖项已勾选，避免与 Claude Code 会话同时改同一文件。
+粘贴 `tasks/phase-3-claude-code.md` 中的启动指令。

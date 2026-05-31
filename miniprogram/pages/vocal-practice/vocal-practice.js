@@ -1,4 +1,5 @@
 const { callCloud, callCloudWithToast } = require('../../utils/request');
+const { pitchToMidi } = require('../../utils/vocal-score-adapter');
 
 Page({
   data: {
@@ -16,6 +17,9 @@ Page({
     scoring: false,
     autoScore: null,
     uploadProgress: 0,
+    isExamMode: false,      // 模拟考模式隐藏标准线
+    refNotesMs: [],         // 标准音符（已转毫秒）
+    totalMs: 45000,
   },
 
   onLoad(options) {
@@ -78,6 +82,17 @@ Page({
   async loadQuestionDetail(id) {
     try {
       const q = await callCloud('question-get', { id });
+
+      // 计算标准音符时间线和模式
+      const refData = q.scoreSpec
+        ? scoreSpecToRefNotes(q.scoreSpec)
+        : { notes: [], totalMs: 45000 };
+      const isExamMode = q.examMode === true;
+
+      // 清除上一题的 pitch 数据
+      const pitchBar = this.selectComponent('#pitchBar');
+      if (pitchBar) pitchBar.clear();
+
       this.setData({
         question: q,
         maxRecordSeconds: q.maxRecordSeconds || 90,
@@ -86,7 +101,13 @@ Page({
         autoScore: null,
         tempFilePath: '',
         durationMs: 0,
+        isExamMode,
+        refNotesMs: refData.notes,
+        totalMs: refData.totalMs,
       });
+
+      // 设置标准参考线
+      if (pitchBar) pitchBar.setRefNotes(refData.notes, refData.totalMs);
     } catch (err) {
       wx.showToast({ title: '题目详情加载失败', icon: 'none' });
     }
@@ -136,7 +157,17 @@ Page({
 
   /** 重录回调 */
   onRecordReset() {
-    this.setData({ tempFilePath: '', durationMs: 0 });
+    const pitchBar = this.selectComponent('#pitchBar');
+    if (pitchBar) pitchBar.clear();
+    this.setData({ tempFilePath: '', durationMs: 0, autoScore: null });
+  },
+
+  /** 实时音高回调 */
+  onPitch(e) {
+    const pitchBar = this.selectComponent('#pitchBar');
+    if (pitchBar) {
+      pitchBar.addPitchPoint(e.detail);
+    }
   },
 
   /** 提交评分 */
@@ -188,6 +219,11 @@ Page({
 
   /** 再练一次（同一题重录） */
   retryPractice() {
+    const pitchBar = this.selectComponent('#pitchBar');
+    if (pitchBar) {
+      pitchBar.clear();
+      pitchBar.setRefNotes(this.data.refNotesMs, this.data.totalMs);
+    }
     this.setData({
       autoScore: null,
       tempFilePath: '',

@@ -1,6 +1,6 @@
 # 广东音乐高考 · 视唱练耳乐理答题小程序
 
-机构版微信小程序。首期只做**乐理**模块；听写、视唱在后续 phase 扩展。
+机构版微信小程序。Phase 1 **乐理**已内测；Phase 2 练耳**暂停**；当前开发 **Phase 3 视唱**（谱面 + 录音，无自动评分）。
 
 ## 技术栈
 
@@ -50,7 +50,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - `multiple_choice` 多选（部分得分可二期）
 - `true_false` 判断
 
-听辨、记谱、视唱题型**本期不实现**，但题目 JSON 预留 `audioUrl` 字段。
+听辨、记谱题型属 Phase 2（暂停）。视唱自动评分见 `docs/phase-3-scoring.md`（音准+节奏，参考全民K歌）。
 
 ## 环境与配置
 
@@ -59,20 +59,22 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 ## 协作方式
 
-1. 按 `tasks/phase-1-mvp.md` 顺序执行，完成一项将 `[ ]` 改为 `[x]`
-2. 大改前先读 `docs/PLAN.md` 与 `docs/api-contract.md`
-3. 题库变更：Excel 第 1 行标题「广东音乐联考视唱练耳乐理训练社」、第 2 行列名 → `node tools/import-questions.js` → 云库 `questions`
-4. Cursor 负责架构与任务文档；Claude Code 负责实现；冲突时以 `docs/` 为准
+1. Phase 1 已完成见 `tasks/phase-1-mvp.md`
+2. **Phase 3 视唱**按 `tasks/phase-3-plan.md` 执行
+3. Phase 2 练耳暂停，勿在主项目实现 `ear_training`
+4. 大改前先读 `docs/PLAN.md` 与 `docs/api-contract.md`
+5. 乐理题库：Excel → `node tools/import-questions.js` → 云库 `questions`
+6. Cursor 负责架构与任务文档；Claude Code 负责实现；冲突时以 `docs/` 为准
 
 ## 禁止
 
 - 不要宣称「官方真题」除非有授权
 - 不要把完整题库 commit 到公开仓库（大文件走云存储）
-- 首期不要做视唱自动评分
+- 视唱 **必须** 做音准+节奏自动评分（见 `docs/phase-3-scoring.md`）；**禁止**宣称等同省统考官方评分
 
 ## 参考考纲
 
-广东省音乐类专业省统考：**乐理与听写**（首期仅练乐理笔试/机考选择题部分）。考点树见 `docs/topic-tree.json`。
+广东省音乐类专业省统考：Phase 1 乐理见 `docs/topic-tree.json`；Phase 3 视唱见 `docs/topic-tree-vocal.json`。
 
 ## 踩坑记录（Phase 1 实战经验）
 

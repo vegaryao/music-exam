@@ -22,12 +22,21 @@
         <text>播放标准音 a¹</text>
       </view>
 
-      <!-- 录音组件 -->
+      <!-- 录音组件（含实时音高） -->
       <vocal-recorder
         maxSeconds="{{maxRecordSeconds}}"
         disabled="{{retriesLeft <= 0}}"
+        enablePitch="{{true}}"
         bind:recordcomplete="onRecordComplete"
         bind:reset="onRecordReset"
+        bind:pitch="onPitch"
+      />
+
+      <!-- 实时音高条 -->
+      <vocal-pitch-bar
+        id="pitchBar"
+        examMode="{{isExamMode}}"
+        visible="{{!autoScore}}"
       />
 
       <!-- 提交评分按钮 -->

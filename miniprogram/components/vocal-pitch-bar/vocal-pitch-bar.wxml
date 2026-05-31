@@ -1,0 +1,6 @@
+<view class="pitch-bar-wrap" wx:if="{{visible}}">
+  <view class="pitch-bar-header">
+    <text class="pitch-bar-title">{{examMode ? '实时音高' : '音高跟线'}}</text>
+  </view>
+  <canvas type="2d" id="pitchCanvas" class="pitch-canvas"></canvas>
+</view>
