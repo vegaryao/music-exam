@@ -4,8 +4,9 @@
     <text class="meta-item">{{question.scoreSpec.timeSignature}}</text>
     <text class="meta-item">♩ = {{question.scoreSpec.tempo}}</text>
   </view>
-  <!-- 优先显示图片 -->
-  <view class="score-image-wrap" wx:if="{{hasImage && displayImageUrl}}">
+
+  <!-- 状态1: 图片已就绪 -->
+  <view class="score-image-wrap" wx:if="{{displayImageUrl}}">
     <image
       class="score-image"
       src="{{displayImageUrl}}"
@@ -13,17 +14,25 @@
       binderror="onImageError"
     />
   </view>
-  <!-- 无图片但有 scoreSpec：Canvas 动态渲染 -->
+
+  <!-- 状态2: cloud:// 转换中，显示加载 -->
+  <view class="score-placeholder" wx:elif="{{imageLoading}}">
+    <text class="staff-hint">加载谱面…</text>
+  </view>
+
+  <!-- 状态3: 无图片有 scoreSpec → Canvas -->
   <view class="score-canvas-wrap" wx:elif="{{hasScoreSpec}}">
     <canvas type="2d" id="scoreCanvas" class="score-canvas"></canvas>
   </view>
-  <!-- 无图片无 scoreSpec：占位 -->
+
+  <!-- 状态4: 无图片无 scoreSpec -->
   <view class="score-placeholder" wx:else>
     <view class="staff-placeholder">
       <text class="staff-icon">𝄞</text>
       <text class="staff-hint">暂无五线谱</text>
     </view>
   </view>
+
   <view class="score-stem" wx:if="{{question.stem}}">
     <text>{{question.stem}}</text>
   </view>

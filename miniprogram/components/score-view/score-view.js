@@ -49,47 +49,51 @@ Component({
   },
 
   data: {
-    hasImage: false,
+    displayImageUrl: '',   // 图片最终显示地址（HTTPS 或本地路径）
+    imageLoading: false,    // cloud:// 转换中
     hasScoreSpec: false,
-    displayImageUrl: '',   // cloud:// 转换后的临时 HTTPS 链接
-  },
-
-  lifetimes: {
-    attached() {
-      this._checkAndRender();
-    },
   },
 
   observers: {
     'question'(q) {
-      this._checkAndRender();
+      this._resolveImage(q);
     },
   },
 
   methods: {
-    _checkAndRender() {
-      const q = this.data.question;
-      const rawUrl = q && q.scoreImageUrl;
-      const hasImage = !!rawUrl;
+    /** 解析图片 URL，cloud:// 自动转临时链接 */
+    _resolveImage(q) {
+      const rawUrl = (q && q.scoreImageUrl) || '';
       const hasScoreSpec = !!(q && q.scoreSpec && q.scoreSpec.notes && q.scoreSpec.notes.length);
-      this.setData({ hasImage, hasScoreSpec });
+      this.setData({ displayImageUrl: '', imageLoading: false, hasScoreSpec });
 
-      if (hasImage && rawUrl.startsWith('cloud://')) {
-        // 云存储 fileID → 临时 HTTPS 链接
+      if (!rawUrl) {
+        // 无图片 → Canvas 渲染
+        if (hasScoreSpec) setTimeout(() => this._renderScore(), 150);
+        return;
+      }
+
+      if (rawUrl.startsWith('cloud://')) {
+        // 云存储 ID → 临时 HTTPS 链接
+        this.setData({ imageLoading: true });
         wx.cloud.getTempFileURL({ fileList: [rawUrl] }).then((res) => {
           const item = res.fileList && res.fileList[0];
-          if (item && item.tempFileURL) {
-            this.setData({ displayImageUrl: item.tempFileURL });
+          if (item && item.tempFileURL && !item.errMsg) {
+            this.setData({ displayImageUrl: item.tempFileURL, imageLoading: false });
+          } else {
+            // 转换失败，降级 Canvas
+            console.error('[score-view] getTempFileURL 返回异常:', item);
+            this.setData({ imageLoading: false });
+            if (hasScoreSpec) setTimeout(() => this._renderScore(), 150);
           }
         }).catch((err) => {
           console.error('[score-view] getTempFileURL 失败:', err);
+          this.setData({ imageLoading: false });
+          if (hasScoreSpec) setTimeout(() => this._renderScore(), 150);
         });
-      } else if (hasImage) {
+      } else {
+        // 普通 HTTPS 地址，直接使用
         this.setData({ displayImageUrl: rawUrl });
-      }
-
-      if (hasScoreSpec && !hasImage) {
-        setTimeout(() => this._renderScore(), 150);
       }
     },
 
@@ -102,6 +106,7 @@ Component({
         const dpr = wx.getSystemInfoSync().pixelRatio;
         const width = res[0].width;
         const spec = this.data.question.scoreSpec;
+        if (!spec) return;
         const measures = groupMeasures(spec.notes, parseInt(spec.timeSignature.split('/')[0]));
 
         const lineSp = 10;
@@ -253,7 +258,8 @@ Component({
     },
 
     onImageError() {
-      this.setData({ hasImage: false });
+      console.warn('[score-view] 图片加载失败，降级 Canvas');
+      this.setData({ displayImageUrl: '', imageLoading: false });
       if (this.data.hasScoreSpec) {
         setTimeout(() => this._renderScore(), 150);
       }
