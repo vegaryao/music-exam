@@ -13,7 +13,7 @@ const { calculateScore } = require('./lib/scorer');
 const TARGET_SR = 11025;
 
 exports.main = async (event) => {
-  const { questionId, fileId, durationMs } = event;
+  const { questionId, fileId, durationMs, practiceTempo } = event;
   if (!questionId || !fileId) {
     return { code: 400, message: '缺少 questionId 或 fileId' };
   }
@@ -83,8 +83,11 @@ exports.main = async (event) => {
       };
     }
 
-    // 7. 标准 Note 序列
-    refNotes = scoreSpecToMs(scoreSpec);
+    // 7. 标准 Note 序列（用户变速练习时按调整后速度展开）
+    const effectiveScoreSpec = practiceTempo
+      ? { ...scoreSpec, tempo: practiceTempo }
+      : scoreSpec;
+    refNotes = scoreSpecToMs(effectiveScoreSpec);
     steps.ref = { notes: refNotes.length, ms: Date.now() - t0 };
 
     // 7.5 八度纠偏：检测用户音高是否整体低于标准一个八度

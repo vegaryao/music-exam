@@ -62,7 +62,7 @@ function scoreDimension(deviation, tolerance, penaltyPerUnit) {
  */
 function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
   // 容差参数
-  const pitchTol = scoring.pitchToleranceCents || 50;
+  const pitchTol = scoring.pitchToleranceCents || 35;
   const onsetTol = scoring.rhythmOnsetToleranceMs || 200;
   const durTol = scoring.rhythmDurToleranceMs || 250;
 

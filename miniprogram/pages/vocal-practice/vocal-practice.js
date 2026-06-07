@@ -187,6 +187,7 @@ Page({
         questionId: this.data.question.id,
         fileId,
         durationMs: this.data.durationMs,
+        practiceTempo: this.data.practiceTempo,
       });
       console.log('[vocal-practice] vocal-score 返回:', JSON.stringify(result));
 

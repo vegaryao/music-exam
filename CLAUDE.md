@@ -116,12 +116,14 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - YIN frameSize ~46ms, hopSize 32ms
 - 下采样目标 11025Hz
 - 音准权重 60%，节奏权重 40%（可通过 `scoreSpec.scoring` 配置）
+- 音准默认容差 35 音分（v2 收紧），扣分斜率 2分/音分
 - 节奏分 = onsetWeight × 起音分 + (1-onsetWeight) × 时值分
-- 节奏默认容差：起音 200ms / 时值 250ms / 扣分斜率 0.33/ms（v2 放宽，可通过 scoring 覆盖）
+- 节奏默认容差：起音 200ms / 时值 250ms / 扣分斜率 0.33/ms
 - coverage 完整度扣分（可关闭 `coveragePenalty: false`）
 - DTW 距离 = dtwPitchWeight × pitchCents/100 + dtwTimeWeight × timeDiff/200
 - 可视音域：F3(53) ~ A5(81)
 - 评分版本 `scoringVersion: "2.0"`
+- 练习速度可调（BPM 数字输入，30-200），变速评分由云函数按 practiceTempo 重算参考时间线
 
 ## 视唱题库
 
@@ -310,3 +312,9 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **现象**：vocal-pitch-bar 在录音时显示实时音高条，但视唱练习用户关注的是唱完后的评分结果而非录音中的实时反馈。
 **决策**：从练习页移除该组件，保留在组件目录备用。同时移除 `enablePitch`、`bind:pitch`、`onPitch` 及所有 `selectComponent('#pitchBar')` 调用。
 **教训：非核心实时反馈可能分散注意力——视唱场景下，录音±节拍器已足够，评分结果才是用户焦点。**
+
+### 29. 变速评分：传 practiceTempo 而非 tempoScale
+
+**现象**：练习页支持调速后，评分需感知用户练习速度，否则节奏分全扣。
+**设计决策**：不传比率传绝对值 `practiceTempo`，云函数用 `{ ...scoreSpec, tempo: practiceTempo }` 重算参考时间线。DTW 对齐和 scorer 逻辑零改动。**教训：调整参考基准比修改评分公式更简单——让用户数据和参考数据在同一坐标系下，后续一切自然成立。**
+
