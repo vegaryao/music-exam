@@ -20,6 +20,10 @@ Page({
     isExamMode: false,      // 模拟考模式隐藏标准线
     refNotesMs: [],         // 标准音符（已转毫秒）
     totalMs: 45000,
+    countInBars: 1,         // 预备拍小节数
+    enableMetronome: true,  // 录制中节拍器开关
+    practiceTempo: 60,      // 练习速度（用户可调）
+    originalTempo: 60,      // 原始速度（切题恢复）
   },
 
   onLoad(options) {
@@ -85,14 +89,11 @@ Page({
       const q = await callCloud('question-get', { id });
 
       // 计算标准音符时间线和模式
+      const origTempo = (q.scoreSpec && q.scoreSpec.tempo) || 60;
       const refData = q.scoreSpec
         ? scoreSpecToRefNotes(q.scoreSpec)
         : { notes: [], totalMs: 45000 };
       const isExamMode = q.examMode === true;
-
-      // 清除上一题的 pitch 数据
-      const pitchBar = this.selectComponent('#pitchBar');
-      if (pitchBar) pitchBar.clear();
 
       this.setData({
         question: q,
@@ -105,10 +106,10 @@ Page({
         isExamMode,
         refNotesMs: refData.notes,
         totalMs: refData.totalMs,
+        practiceTempo: origTempo,
+        originalTempo: origTempo,
       });
 
-      // 设置标准参考线
-      if (pitchBar) pitchBar.setRefNotes(refData.notes, refData.totalMs);
     } catch (err) {
       console.error('[vocal-practice] loadQuestionDetail 失败, id:', id, 'err:', err);
       wx.showToast({ title: '题目详情加载失败', icon: 'none' });
@@ -159,17 +160,7 @@ Page({
 
   /** 重录回调 */
   onRecordReset() {
-    const pitchBar = this.selectComponent('#pitchBar');
-    if (pitchBar) pitchBar.clear();
     this.setData({ tempFilePath: '', durationMs: 0, autoScore: null });
-  },
-
-  /** 实时音高回调 */
-  onPitch(e) {
-    const pitchBar = this.selectComponent('#pitchBar');
-    if (pitchBar) {
-      pitchBar.addPitchPoint(e.detail);
-    }
   },
 
   /** 提交评分 */
@@ -199,10 +190,10 @@ Page({
       });
       console.log('[vocal-practice] vocal-score 返回:', JSON.stringify(result));
 
-      const autoScore = result.autoScore || result;
+      const autoScore = result && result.autoScore ? result.autoScore : result;
+      console.log('[vocal-practice] autoScore keys:', Object.keys(autoScore || {}));
       this.setData({
         autoScore,
-        noteChartData: buildNoteChartData(autoScore.noteDetails),
         scoring: false,
         retriesLeft: this.data.retriesLeft - 1,
       });
@@ -230,16 +221,46 @@ Page({
 
   /** 再练一次（同一题重录） */
   retryPractice() {
-    const pitchBar = this.selectComponent('#pitchBar');
-    if (pitchBar) {
-      pitchBar.clear();
-      pitchBar.setRefNotes(this.data.refNotesMs, this.data.totalMs);
-    }
     this.setData({
       autoScore: null,
       tempFilePath: '',
       durationMs: 0,
     });
+  },
+
+  /** 切换节拍器开关 */
+  toggleMetronome(e) {
+    this.setData({ enableMetronome: e.detail.value });
+  },
+
+  /** 速度输入过程中自由更新显示值 */
+  onTempoInput(e) {
+    const raw = e.detail.value;
+    this.setData({ practiceTempo: raw === '' ? '' : parseInt(raw) || raw });
+  },
+
+  /** 失焦时校验并应用速度 */
+  onTempoBlur(e) {
+    const val = parseInt(e.detail.value);
+    if (isNaN(val) || val < 30 || val > 200) {
+      wx.showToast({ title: '速度范围 30-200 BPM', icon: 'none' });
+      this.setData({ practiceTempo: this.data.originalTempo });
+      return;
+    }
+    const q = this.data.question;
+    if (!q || !q.scoreSpec) return;
+    const adjustedSpec = { ...q.scoreSpec, tempo: val };
+    const refData = scoreSpecToRefNotes(adjustedSpec);
+    this.setData({
+      practiceTempo: val,
+      refNotesMs: refData.notes,
+      totalMs: refData.totalMs,
+    });
+  },
+
+  /** 设置预备拍小节数 */
+  setCountInBars(e) {
+    this.setData({ countInBars: parseInt(e.currentTarget.dataset.bars) || 0 });
   },
 
   /** 下一题 */
@@ -249,45 +270,16 @@ Page({
       wx.showToast({ title: '已是最后一题', icon: 'none' });
       return;
     }
-    this.setData({ currentIndex: nextIdx });
+    // 重置录音状态
+    const recorder = this.selectComponent('#recorder');
+    if (recorder) recorder.resetRecord();
+    this.setData({
+      currentIndex: nextIdx,
+      tempFilePath: '',
+      durationMs: 0,
+      autoScore: null,
+    });
     await this.loadQuestionDetail(this.data.questions[nextIdx].id);
   },
 });
 
-/** 将逐音详情转为竖条图数据 */
-function buildNoteChartData(noteDetails) {
-  if (!noteDetails || !noteDetails.length) return [];
-
-  const MAX_BAR_RPX = 120;
-  const MAX_CENTS = 200;
-
-  return noteDetails.map((item) => {
-    const absCents = Math.abs(item.pitchCents);
-    const barH = Math.min(absCents / MAX_CENTS * MAX_BAR_RPX, MAX_BAR_RPX);
-
-    // 颜色：绿 <25 <50 黄 <100 橙 ≥100 红
-    let color, deviationClass;
-    if (absCents <= 25) {
-      color = '#27ae60';
-      deviationClass = 'dev-ok';
-    } else if (absCents <= 50) {
-      color = '#8bc34a';
-      deviationClass = 'dev-small';
-    } else if (absCents <= 100) {
-      color = '#f39c12';
-      deviationClass = 'dev-mid';
-    } else {
-      color = '#e74c3c';
-      deviationClass = 'dev-big';
-    }
-
-    return {
-      refPitch: item.refPitch,
-      cents: item.pitchCents,
-      aboveHeight: item.pitchCents > 0 ? barH : 0,
-      belowHeight: item.pitchCents < 0 ? barH : 0,
-      color,
-      deviationClass,
-    };
-  });
-}

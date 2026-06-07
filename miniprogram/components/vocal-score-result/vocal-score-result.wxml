@@ -1,0 +1,40 @@
+<view class="result-container {{compact ? 'compact' : ''}}">
+  <!-- 分数头部 -->
+  <view class="result-header">
+    <view class="big-score">{{autoScore.overallScore}}</view>
+    <view class="grade-badge grade-{{autoScore.grade}}">{{autoScore.grade}}</view>
+  </view>
+
+  <!-- 维度分数 -->
+  <view class="dimension-scores">
+    <view class="dim-item">
+      <text class="dim-label">音准</text>
+      <view class="dim-bar-wrap">
+        <view class="dim-bar" style="width:{{autoScore.pitchScore}}%;background:#3498db"></view>
+      </view>
+      <text class="dim-value">{{autoScore.pitchScore}}</text>
+    </view>
+    <view class="dim-item">
+      <text class="dim-label">节奏</text>
+      <view class="dim-bar-wrap">
+        <view class="dim-bar" style="width:{{autoScore.rhythmScore}}%;background:#e67e22"></view>
+      </view>
+      <text class="dim-value">{{autoScore.rhythmScore}}</text>
+    </view>
+  </view>
+
+  <!-- 评审总结 -->
+  <view class="result-summary" wx:if="{{autoScore.summary}}">{{autoScore.summary}}</view>
+
+  <!-- 钢琴卷帘（可选） -->
+  <view class="piano-roll-section" wx:if="{{showPianoRoll && autoScore.noteDetails && autoScore.noteDetails.length}}">
+    <view class="chart-title">音高时序对比 <text class="chart-subtitle">— 浅蓝标准 · 彩色演唱</text></view>
+    <vocal-piano-roll noteDetails="{{autoScore.noteDetails}}" totalDurationMs="{{totalMs}}" />
+  </view>
+
+  <!-- 操作按钮（可选） -->
+  <view class="result-actions" wx:if="{{showActions}}">
+    <button class="btn-action btn-retry" wx:if="{{retriesLeft > 0}}" bindtap="onRetry">再练一次 ({{retriesLeft}})</button>
+    <button class="btn-action btn-next" bindtap="onNext">下一题</button>
+  </view>
+</view>

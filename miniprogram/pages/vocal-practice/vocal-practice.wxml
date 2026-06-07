@@ -22,21 +22,47 @@
         <text>播放标准音 a¹</text>
       </view>
 
-      <!-- 录音组件（含实时音高） -->
+      <!-- 节拍器设置 -->
+      <view class="metro-settings" wx:if="{{question}}">
+        <view class="metro-row">
+          <text class="metro-label">节拍器</text>
+          <switch checked="{{enableMetronome}}" bindchange="toggleMetronome" color="#1a5f4a" />
+        </view>
+        <view class="metro-row">
+          <text class="metro-label">速度</text>
+          <view class="tempo-input-wrap">
+            <input
+              class="tempo-input"
+              type="number"
+              value="{{practiceTempo}}"
+              bindinput="onTempoInput"
+              bindblur="onTempoBlur"
+            />
+            <text class="tempo-unit">BPM</text>
+            <text class="tempo-orig" wx:if="{{practiceTempo !== originalTempo}}">原速 ♩={{originalTempo}}</text>
+          </view>
+        </view>
+        <view class="metro-row" wx:if="{{enableMetronome}}">
+          <text class="metro-label">预备拍</text>
+          <view class="countin-picker">
+            <view class="countin-opt {{countInBars === 0 ? 'active' : ''}}" bindtap="setCountInBars" data-bars="{{0}}">关</view>
+            <view class="countin-opt {{countInBars === 1 ? 'active' : ''}}" bindtap="setCountInBars" data-bars="{{1}}">1小节</view>
+            <view class="countin-opt {{countInBars === 2 ? 'active' : ''}}" bindtap="setCountInBars" data-bars="{{2}}">2小节</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 录音组件（含实时音高 + 预备拍 + 节拍器） -->
       <vocal-recorder
+        id="recorder"
         maxSeconds="{{maxRecordSeconds}}"
         disabled="{{retriesLeft <= 0}}"
-        enablePitch="{{true}}"
+        tempo="{{practiceTempo}}"
+        timeSignature="{{question.scoreSpec.timeSignature || '4/4'}}"
+        countInBars="{{countInBars}}"
+        enableMetronome="{{enableMetronome}}"
         bind:recordcomplete="onRecordComplete"
         bind:reset="onRecordReset"
-        bind:pitch="onPitch"
-      />
-
-      <!-- 实时音高条 -->
-      <vocal-pitch-bar
-        id="pitchBar"
-        examMode="{{isExamMode}}"
-        visible="{{!autoScore}}"
       />
 
       <!-- 提交评分按钮 -->
@@ -53,73 +79,15 @@
     </view>
 
     <!-- 评分结果 -->
-    <view class="score-result" wx:if="{{autoScore}}">
-      <view class="result-header">
-        <view class="big-score">{{autoScore.overallScore}}</view>
-        <view class="grade-badge grade-{{autoScore.grade}}">{{autoScore.grade}}</view>
-      </view>
-
-      <view class="dimension-scores">
-        <view class="dim-item">
-          <text class="dim-label">音准</text>
-          <view class="dim-bar-wrap">
-            <view class="dim-bar" style="width:{{autoScore.pitchScore}}%;background:#3498db"></view>
-          </view>
-          <text class="dim-value">{{autoScore.pitchScore}}</text>
-        </view>
-        <view class="dim-item">
-          <text class="dim-label">节奏</text>
-          <view class="dim-bar-wrap">
-            <view class="dim-bar" style="width:{{autoScore.rhythmScore}}%;background:#e67e22"></view>
-          </view>
-          <text class="dim-value">{{autoScore.rhythmScore}}</text>
-        </view>
-      </view>
-
-      <view class="result-summary" wx:if="{{autoScore.summary}}">
-        {{autoScore.summary}}
-      </view>
-
-      <!-- 逐音对比条形图 -->
-      <view class="note-chart" wx:if="{{noteChartData && noteChartData.length}}">
-        <view class="chart-title">逐音对比 <text class="chart-subtitle">— 标准音高 ─ 实际演唱</text></view>
-
-        <scroll-view class="chart-scroll" scroll-x="{{true}}" enhanced show-scrollbar="{{false}}">
-          <view class="chart-rows">
-            <view class="chart-row" wx:for="{{noteChartData}}" wx:key="index">
-              <!-- 偏差竖条图 -->
-              <view class="chart-bar-col">
-                <!-- 偏高区域（标准线上方） -->
-                <view class="bar-above" wx:if="{{item.cents > 0}}" style="height: {{item.aboveHeight}}rpx; background: {{item.color}}"></view>
-                <!-- 标准线标记 -->
-                <view class="bar-ref-marker"></view>
-                <!-- 偏低区域（标准线下方） -->
-                <view class="bar-below" wx:if="{{item.cents < 0}}" style="height: {{item.belowHeight}}rpx; background: {{item.color}}"></view>
-              </view>
-              <!-- 音名 + 偏差值 -->
-              <text class="chart-pitch">{{item.refPitch}}</text>
-              <text class="chart-deviation {{item.deviationClass}}">{{item.cents > 0 ? '+' : ''}}{{item.cents}}</text>
-            </view>
-          </view>
-        </scroll-view>
-
-        <!-- 图例 -->
-        <view class="chart-legend">
-          <view class="legend-dot legend-ok"></view><text>准确</text>
-          <view class="legend-dot legend-small"></view><text>轻微</text>
-          <view class="legend-dot legend-big"></view><text>偏差</text>
-        </view>
-      </view>
-
-      <!-- 操作按钮 -->
-      <view class="result-actions">
-        <button class="btn-action btn-retry" wx:if="{{retriesLeft > 0}}" bindtap="retryPractice">
-          再练一次 ({{retriesLeft}})
-        </button>
-        <button class="btn-action btn-next" bindtap="nextQuestion">
-          下一题
-        </button>
-      </view>
-    </view>
+    <vocal-score-result
+      wx:if="{{autoScore}}"
+      autoScore="{{autoScore}}"
+      totalMs="{{totalMs}}"
+      showPianoRoll="{{true}}"
+      showActions="{{true}}"
+      retriesLeft="{{retriesLeft}}"
+      bind:retry="retryPractice"
+      bind:next="nextQuestion"
+    />
   </block>
 </view>

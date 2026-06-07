@@ -1,4 +1,5 @@
 const { detectF0 } = require('../../utils/vocal-f0');
+const { Metronome } = require('../../utils/metronome');
 
 const RECORDER_OPTIONS = {
   duration: 120000,
@@ -50,6 +51,12 @@ Component({
     maxSeconds: { type: Number, value: 90 },
     disabled: { type: Boolean, value: false },
     enablePitch: { type: Boolean, value: false },
+
+    // 节拍器参数
+    tempo: { type: Number, value: 60 },
+    timeSignature: { type: String, value: '4/4' },
+    countInBars: { type: Number, value: 1 },
+    enableMetronome: { type: Boolean, value: true },
   },
 
   data: {
@@ -58,6 +65,24 @@ Component({
     recordTimeText: '00:00',
     tempFilePath: '',
     hasRecording: false,
+
+    // 预备拍
+    countInActive: false,
+    countInBeat: 0,
+    countInTotal: 0,
+    countInNumber: '',
+    beatsPerBar: 4,
+
+    // 节拍指示
+    beatFlash: false,
+    isAccentBeat: false,
+  },
+
+  observers: {
+    'timeSignature': function (sig) {
+      const [, denom] = (sig || '4/4').split('/').map(Number);
+      this.setData({ beatsPerBar: denom || 4 });
+    },
   },
 
   lifetimes: {
@@ -65,18 +90,20 @@ Component({
       this._recorder = wx.getRecorderManager();
       this._audio = wx.createInnerAudioContext();
       this._timer = null;
-      this._pcmFrames = [];      // 收集 PCM 帧用于拼 WAV
+      this._pcmFrames = [];
       this._frameCount = 0;
+      this._metro = null;
 
       this._recorder.onStart(() => {
         this._pcmFrames = [];
         this._frameCount = 0;
         this._startTimer();
+        this._startMetronome();
       });
 
       this._recorder.onStop((res) => {
         this._stopTimer();
-        // 小额延迟确保最后一帧到达
+        this._stopMetronome();
         setTimeout(() => {
           this._assembleAndSaveWav().then((wavPath) => {
             const finalPath = wavPath || res.tempFilePath;
@@ -92,6 +119,7 @@ Component({
 
       this._recorder.onError((err) => {
         this._stopTimer();
+        this._stopMetronome();
         this.setData({ state: 'idle' });
         wx.showToast({ title: '录音失败，请重试', icon: 'none' });
         console.error('[vocal-recorder]', err);
@@ -106,13 +134,11 @@ Component({
         console.error('[vocal-recorder] audio', err);
       });
 
-      // 收集 PCM 帧 + 实时音高检测
       this._recorder.onFrameRecorded((res) => {
         this._pcmFrames.push(res.frameBuffer);
         this._frameCount++;
 
         if (this.data.enablePitch) {
-          // 每 2 帧检测一次
           if (this._frameCount % 2 !== 0) return;
           try {
             const result = detectF0(res.frameBuffer);
@@ -131,11 +157,16 @@ Component({
 
     detached() {
       this._stopTimer();
+      this._stopMetronome();
       if (this._audio) this._audio.destroy();
     },
   },
 
   methods: {
+    /**
+     * 开始录音（含预备拍）
+     * 点击后先播放预备拍，结束后自动开始实际录音
+     */
     async startRecord() {
       if (this.data.disabled) return;
 
@@ -146,6 +177,56 @@ Component({
         return;
       }
 
+      const bars = this.data.countInBars;
+      if (bars > 0 && this.data.enableMetronome) {
+        this._startCountIn(bars);
+      } else {
+        this._startActualRecord();
+      }
+    },
+
+    /** 预备拍倒计时 */
+    _startCountIn(bars) {
+      const [, denom] = (this.data.timeSignature || '4/4').split('/').map(Number);
+      const beatsPerBar = denom || 4;
+      const totalBeats = bars * beatsPerBar;
+
+      this.setData({
+        state: 'countIn',
+        countInActive: true,
+        countInBeat: 0,
+        countInTotal: totalBeats,
+        countInDots: new Array(totalBeats).fill(0),
+        countInNumber: '',
+      });
+
+      if (!this._metro) this._metro = new Metronome();
+
+      this._metro.startCountIn(
+        this.data.tempo,
+        beatsPerBar,
+        bars,
+        (current, total) => {
+          const remaining = total - current + 1;
+          this.setData({
+            countInBeat: current,
+            countInNumber: remaining <= 4 ? String(remaining) : '', // 最后 4 拍显示数字
+            beatFlash: true,
+            isAccentBeat: (current - 1) % beatsPerBar === 0,
+          });
+          // 闪一下节拍指示
+          clearTimeout(this._flashTimer);
+          this._flashTimer = setTimeout(() => this.setData({ beatFlash: false }), 120);
+        },
+        () => {
+          this.setData({ state: 'idle', countInActive: false, countInNumber: '' });
+          this._startActualRecord();
+        }
+      );
+    },
+
+    /** 实际开始录音（预备拍结束后调用） */
+    _startActualRecord() {
       this.setData({ state: 'recording', recordTime: 0, recordTimeText: '00:00' });
       this._recorder.start(RECORDER_OPTIONS);
     },
@@ -169,7 +250,8 @@ Component({
 
     resetRecord() {
       this._stopTimer();
-      if (this._audio) this._audio.stop();
+      this._stopMetronome();
+      if (this._audio && this.data.state === 'playing') this._audio.stop();
       this._pcmFrames = [];
       this._frameCount = 0;
       this.setData({
@@ -178,11 +260,45 @@ Component({
         recordTimeText: '00:00',
         tempFilePath: '',
         hasRecording: false,
+        countInActive: false,
+        countInBeat: 0,
+        countInNumber: '',
       });
       this.triggerEvent('reset');
     },
 
-    /** 将收集的 PCM 帧拼成 WAV 文件保存到本地 */
+    /** 开始持续节拍器（录制期间使用） */
+    _startMetronome() {
+      if (!this.data.enableMetronome) return;
+
+      const [, denom] = (this.data.timeSignature || '4/4').split('/').map(Number);
+      const beatsPerBar = denom || 4;
+
+      if (!this._metro) this._metro = new Metronome();
+
+      this._metro.startContinuous(
+        this.data.tempo,
+        beatsPerBar,
+        (beatIndex) => {
+          const beatInBar = beatIndex % beatsPerBar;
+          this.setData({
+            beatFlash: true,
+            isAccentBeat: beatInBar === 0,
+          });
+          clearTimeout(this._flashTimer);
+          this._flashTimer = setTimeout(() => this.setData({ beatFlash: false }), 120);
+        }
+      );
+    },
+
+    /** 停止节拍器 */
+    _stopMetronome() {
+      if (this._metro) {
+        this._metro.stop();
+        this._metro = null;
+      }
+    },
+
     async _assembleAndSaveWav() {
       const frames = this._pcmFrames;
       if (frames.length === 0) return '';

@@ -77,30 +77,65 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 ```
 客户端录音 → PCM帧收集 → 拼装WAV → 上传云存储
   → vocal-score云函数: downloadFile → decodeAudio → downsample(11025Hz)
-  → YIN基频估计 → Note切分 → 八度纠偏 → DTW对齐 → 评分(pitch:60% + rhythm:40%)
+  → YIN基频估计 → [F0后处理: 中值滤波+帧级八度纠错] → Note切分
+  → 全局八度纠偏 → DTW对齐 → 评分(pitch:60% + rhythm:40%)
   → 写入attempts集合 → 返回autoScore
-  → 客户端展示总分/等级/逐音对比竖条图
+  → 客户端展示总分/等级/钢琴卷帘对比图
 ```
 
 ### 评分云函数 (`cloudfunctions/vocal-score/`)
 
 | 模块 | 文件 | 职责 |
 |------|------|------|
-| 入口 | `index.js` | 步骤编排 + 八度纠偏 `correctOctave()` |
+| 入口 | `index.js` | 步骤编排 + 全局八度纠偏 `correctOctave()` |
 | 音频解码 | `lib/audio-decoder.js` | 自动检测 WAV/MP3，WASM + JS降级 |
 | WAV解析 | `lib/wav.js` | parseWav + downsample，含边界保护 |
 | 基频估计 | `lib/yin.js` | YIN算法，MIN_F0=80Hz, hop=32ms |
+| **F0后处理** | **`lib/f0-post.js`** | **中值滤波(5帧) + 帧级八度纠错(邻域检测±12半音跳变)** |
 | 音符切分 | `lib/note-segment.js` | 浊音帧聚合，80ms最短音 |
-| DTW对齐 | `lib/dtw.js` | 音高+时间联合距离 |
-| 评分 | `lib/scorer.js` | 音准容差50音分，节奏比较时值比率 |
+| DTW对齐 | `lib/dtw.js` | 音高+时间联合距离，可配权重 |
+| 评分 | `lib/scorer.js` | v2.0 音准+节奏(起音+时值双指标)，coverage扣分，全参数可配 |
+
+### 前端组件
+
+| 组件 | 路径 | 功能 |
+|------|------|------|
+| vocal-recorder | `components/vocal-recorder/` | 录音控制，含预备拍+节拍器 |
+| vocal-pitch-bar | `components/vocal-pitch-bar/` | 实时音高条 F3-A5（**已从练习页移除**，组件保留备用） |
+| **vocal-piano-roll** | `components/vocal-piano-roll/` | Canvas MIDI钢琴卷帘，双Canvas（固定音名标签+可滚动内容），音块对比 |
+| **vocal-score-result** | `components/vocal-score-result/` | 视唱评分结果展示（总分、等级、维度分、钢琴卷帘、操作按钮），练习页与教师回放页复用 |
+| score-view | `components/score-view/` | 五线谱渲染 |
+
+### 节拍器
+
+`utils/metronome.js`：WebAudio 合成节拍器，支持预备拍（countIn）+ 录制中持续节拍。强拍 880Hz/弱拍 1200Hz 短促 click 音。
 
 ### 关键参数
 
 - 录音采样率 11025Hz（兼顾质量与文件大小，适配免费版3秒超时）
 - YIN frameSize ~46ms, hopSize 32ms
 - 下采样目标 11025Hz
-- 音准权重 60%，节奏权重 40%
-- DTW 距离 = pitchCents/100 + timeDiff/200，八度错误 +10 惩罚
+- 音准权重 60%，节奏权重 40%（可通过 `scoreSpec.scoring` 配置）
+- 节奏分 = onsetWeight × 起音分 + (1-onsetWeight) × 时值分
+- 节奏默认容差：起音 200ms / 时值 250ms / 扣分斜率 0.33/ms（v2 放宽，可通过 scoring 覆盖）
+- coverage 完整度扣分（可关闭 `coveragePenalty: false`）
+- DTW 距离 = dtwPitchWeight × pitchCents/100 + dtwTimeWeight × timeDiff/200
+- 可视音域：F3(53) ~ A5(81)
+- 评分版本 `scoringVersion: "2.0"`
+
+## 视唱题库
+
+| 项目 | 内容 |
+|------|------|
+| 题目数 | 40 题（VOC-GD-0101 ~ 0140） |
+| 调性分布 | F大调 20 题 + G大调 20 题 |
+| 难度 | 全部 L1（基础），♩=60，8-10 小节 |
+| 素材 | 每题配 MIDI（scoreSpec.notes 来源）+ PNG 谱面图 |
+| 试卷 | PAPER-VOCAL-DEMO（4 题抽选） |
+| 导入方式 | `admin-import-questions` 云函数，分 40 批单张上传谱面图 |
+
+生成工具：`tools/import-vocal-questions.js` + `tools/gen-vocal-metadata.js`
+元数据：`data/vocal/metadata.json`
 
 ## 参考考纲
 
@@ -221,3 +256,57 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **现象**：`invalid encodeBitRate "192000"` → 改为 96000 又报 `should be greater than 16000 and less than 48000`。
 **根因**：WeChat RecorderManager 的 `encodeBitRate` 有效范围随 `sampleRate` 而变：44100Hz 时是 32000~128000，11025Hz 时是 16000~48000。
 **解决**：11025Hz 采样率对应 `encodeBitRate: 32000`。**教训：encodeBitRate 不是固定范围，降低采样率时需同步调整。**
+
+### 20. vocal-pitch-bar 音高轴方向要匹配直觉
+
+**现象**：实时音高条左侧标签从上往下读高→低（与钢琴卷帘一致），用户反馈"反了"。
+**根因**：钢琴卷帘类视图高音在上是标准；但实时滚动的音高条（上下范围固定），从上往下低→高（瀑布图方向）更符合演唱直觉。
+**解决**：`_midiToY` 改用 `ratio * h` 映射（低音在上，高音在下），从左到右读标签自上而下为 F3→A5。**教训：实时跟随类视图与静态对比图的 Y 轴约定可以不同，优先匹配用户直觉而非统一标准。**
+
+### 21. Canvas 组件需在 attached 延迟获取 node
+
+**现象**：`createSelectorQuery().select('#canvas').fields({ node: true })` 返回 null。
+**根因**：组件 `attached` 生命周期时 Canvas 节点可能尚未挂载。
+**解决**：`fields().exec()` 回调中判断 `!res[0].node` 时 `setTimeout(() => this._initCanvas(), 200)` 重试。**教训：Canvas 2D API 节点获取有竞态，必须做降级重试。**
+
+### 22. scorer v2 节奏=起音+时值双指标
+
+**现象**：原节奏分只用 DTW 对齐后的时值比率，抢拍/拖拍惩罚弱。
+**根因**：`scorer.js` v1 的 `rhythmErrorMs` 基于 DTW 对齐的序列位置而非绝对起音差。
+**解决**：v2.0 改为 `rhythmScore = onsetWeight × onsetPoints + (1-onsetWeight) × durPoints`，onset 经全局 tempoScale 校正。**教训：节奏评估必须同时看"是否在拍子上"（起音差）和"唱了多久"（时值差）。**
+
+### 23. scroll-view 不设高度导致 Canvas 纵向被裁剪
+
+**现象**：钢琴卷帘和音高曲线的 `scroll-view` 内 Canvas 高度 ~600px，但实际只显示一小截。
+**根因**：`scroll-view` 没有显式 `height`，不会自动撑开到子元素高度，默认高度可能只有视口高度。
+**解决**：`<scroll-view style="height: {{canvasHeight}}px;">`，让容器高度匹配 Canvas。**教训：scroll-view 必须显式指定高度，不能依赖内容撑开。**
+
+### 24. 双 Canvas 冻结标签实现固定列
+
+**现象**：钢琴卷帘横向滚动时左侧音名标签跟着跑。
+**根因**：单 Canvas 方案下所有内容都在滚动区内。
+**解决**：主 Canvas 画网格+音块（scroll-view 内），标签 Canvas 绝对定位覆盖左侧（`position: absolute; z-index: 2`），白色背景遮住主 Canvas 的空白区。**两个 Canvas 查询必须合并到一个 `createSelectorQuery` 中，否则异步回调时序不一致导致标签 Canvas 未就绪。****教训：多 Canvas 叠加方案必须同步初始化，异步分离会导致绘制时序错乱。**
+
+### 25. vocal-pitch-bar Y 轴方向：实时跟随 vs 静态对比
+
+**现象**：静态钢琴卷帘高音在上（标准），但实时音高条用同样方向用户不适应。
+**根因**：实时滚动的音高条（上下固定范围）更像瀑布图，低音在上/高音在下更符合从上往下读的直觉。
+**解决**：`_midiToY` 改用 `ratio * h` 映射，标签从上往下读 F3→A5。**教训：实时跟随类视图与静态对比图可以有不同的 Y 轴约定。**
+
+### 26. 评分结果组件抽离与多页复用
+
+**现象**：练习页和教师回放页各自内联评分结果 UI（分数头、维度条、总结文字、钢琴卷帘），样式重复两套（`.dimension-scores` vs `.detail-scores`）。
+**解决**：抽离 `vocal-score-result` 组件，`compact` 模式适配教师端嵌入式展示，`showPianoRoll`/`showActions` 控制可选区块。组件内部注册 `vocal-piano-roll` 子组件，两页各只需 ~6 行标签。
+**教训：UI 复用的粒度是"业务区块"而非"基础控件"——评分结果这种跨页面业务语义一致的区块天然适合组件化。**
+
+### 27. 云函数测试面板 base64 图片输入超限
+
+**现象**：`admin-import-questions` 导入谱面图时报 `InternalError`，每批 2 张 base64 PNG 约 137KB。
+**根因**：云函数测试面板对输入 JSON 有隐式大小限制（约 100KB），超过后报内部错误而非明确超限提示。
+**解决**：将 ASSET_BATCH_SIZE 从 2 降为 1，每批 ~70KB 顺利通过。40 张图分 40 次导入。**教训：云函数测试面板不是 API 网关，base64 大文件应走云存储直传或分批更细。**
+
+### 28. 实时音高条在视唱练习中并非必要
+
+**现象**：vocal-pitch-bar 在录音时显示实时音高条，但视唱练习用户关注的是唱完后的评分结果而非录音中的实时反馈。
+**决策**：从练习页移除该组件，保留在组件目录备用。同时移除 `enablePitch`、`bind:pitch`、`onPitch` 及所有 `selectComponent('#pitchBar')` 调用。
+**教训：非核心实时反馈可能分散注意力——视唱场景下，录音±节拍器已足够，评分结果才是用户焦点。**

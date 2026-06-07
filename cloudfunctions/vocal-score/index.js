@@ -5,6 +5,7 @@ const db = cloud.database();
 const { downsample } = require('./lib/wav');
 const { decodeAudio } = require('./lib/audio-decoder');
 const { estimateF0 } = require('./lib/yin');
+const { medianFilter, correctOctaveFrames } = require('./lib/f0-post');
 const { segmentNotes, pitchToMidi } = require('./lib/note-segment');
 const { dtwAlign } = require('./lib/dtw');
 const { calculateScore } = require('./lib/scorer');
@@ -57,8 +58,15 @@ exports.main = async (event) => {
     yinFrames = estimateF0(dsSamples, dsRate);
     steps.yin = { frames: yinFrames.length, voiced: yinFrames.filter((f) => f.voiced).length, ms: Date.now() - t0 };
 
+    // 5.5 F0 后处理：中值滤波 + 帧级八度纠错
+    const filteredFrames = medianFilter(yinFrames, 5);
+    const correctedFrames = correctOctaveFrames(filteredFrames, 8);
+    const octaveFixes = correctedFrames.filter((f) => f.octaveFixed).length;
+    const medianFixes = correctedFrames.filter((f) => f.medianFiltered).length;
+    steps.f0post = { medianFixes, octaveFixes, ms: Date.now() - t0 };
+
     // 6. Note 切分
-    userNotes = segmentNotes(yinFrames);
+    userNotes = segmentNotes(correctedFrames);
     steps.seg = { notes: userNotes.length, ms: Date.now() - t0 };
 
     if (userNotes.length < 2) {
@@ -82,17 +90,20 @@ exports.main = async (event) => {
     // 7.5 八度纠偏：检测用户音高是否整体低于标准一个八度
     userNotes = correctOctave(userNotes, refNotes);
 
-    // 8. DTW 对齐
-    const { path } = dtwAlign(refNotes, userNotes);
+    // 8. DTW 对齐（传入评分配置中的 DTW 参数）
+    const scoring = scoreSpec.scoring || {};
+    const { path } = dtwAlign(refNotes, userNotes, {
+      dtwPitchWeight: scoring.dtwPitchWeight,
+      dtwTimeWeight: scoring.dtwTimeWeight,
+    });
     steps.dtw = { pathLen: path.length, ms: Date.now() - t0 };
 
     // 9. 评分
-    const scoring = scoreSpec.scoring || {};
     autoScore = calculateScore(refNotes, userNotes, path, scoring);
     steps.score = { overall: autoScore.overallScore, grade: autoScore.grade, ms: Date.now() - t0 };
 
-    // 10. 音高曲线
-    contour = buildContour(yinFrames, refNotes);
+    // 10. 音高曲线（使用后处理后的帧）
+    contour = buildContour(correctedFrames, refNotes);
     autoScore.contour = contour;
     steps.contour = { userPts: contour.user.length, refPts: contour.reference.length, ms: Date.now() - t0 };
 
