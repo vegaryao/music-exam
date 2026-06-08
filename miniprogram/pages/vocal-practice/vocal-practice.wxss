@@ -84,9 +84,22 @@
 .progress-bar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 16rpx 8rpx;
   font-size: 24rpx;
   color: #888;
+}
+.progress-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.btn-next {
+  font-size: 22rpx;
+  color: #1a5f4a;
+  border: 1px solid #1a5f4a;
+  background: #fff;
+  padding: 4rpx 16rpx;
 }
 
 .action-section {

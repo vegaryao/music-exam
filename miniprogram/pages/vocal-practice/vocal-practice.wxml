@@ -36,7 +36,10 @@
     <!-- 答题进度 -->
     <view class="progress-bar">
       <text>第 {{currentIndex + 1}} / {{questions.length}} 题</text>
-      <text wx:if="{{practiceRetries > 0}}">剩余重录次数: {{retriesLeft}}</text>
+      <view class="progress-right">
+        <text wx:if="{{practiceRetries > 0}}">剩余重录次数: {{retriesLeft}}</text>
+        <button class="btn-next" bindtap="nextQuestion" size="mini" disabled="{{currentIndex >= questions.length - 1}}">下一题</button>
+      </view>
     </view>
 
     <!-- 五线谱 -->
