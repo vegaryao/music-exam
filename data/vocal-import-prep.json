@@ -1,0 +1,18 @@
+{
+  "cleanupMalformedImports": true,
+  "deleteQuestionIds": [
+    "VOC-GD-0001",
+    "VOC-GD-0002",
+    "VOC-GD-0003",
+    "VOC-GD-0004",
+    "VOC-GD-0005",
+    "VOC-GD-0006",
+    "VOC-GD-0007",
+    "VOC-GD-0008",
+    "VOC-GD-0009",
+    "VOC-GD-0010",
+    "VOC-GD-0011",
+    "VOC-GD-0012"
+  ],
+  "source": "vocal-import-prep"
+}
