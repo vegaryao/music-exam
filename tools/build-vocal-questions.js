@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * 批量构建视唱题目：PNG + MIDI + 元数据 → 完整题目 JSON Lines
+ * @deprecated 请使用 npm run import:vocal（tools/import-vocal-questions.js）
+ *
+ * 批量构建视唱题目：PNG + MIDI + 元数据 → JSON Lines（仅调试 MIDI 解析用）
  *
  * 用法:
  *   node tools/build-vocal-questions.js <metadata.json> [--out data/vocal-questions.json]

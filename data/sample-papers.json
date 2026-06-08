@@ -18,11 +18,12 @@
     "subject": "sight_singing",
     "durationMinutes": 15,
     "questionIds": [
-      "VOC-GD-0001",
-      "VOC-GD-0004",
-      "VOC-GD-0007"
+      "VOC-GD-0101",
+      "VOC-GD-0110",
+      "VOC-GD-0121",
+      "VOC-GD-0134"
     ],
-    "totalScore": 300,
+    "totalScore": 400,
     "orgId": ""
   }
 ]

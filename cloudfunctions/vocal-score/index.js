@@ -10,7 +10,7 @@ const { segmentNotes, pitchToMidi } = require('./lib/note-segment');
 const { dtwAlign } = require('./lib/dtw');
 const { calculateScore } = require('./lib/scorer');
 
-const TARGET_SR = 11025;
+const TARGET_SR = 22050;
 
 exports.main = async (event) => {
   const { questionId, fileId, durationMs, practiceTempo } = event;

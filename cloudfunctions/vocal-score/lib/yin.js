@@ -25,7 +25,7 @@ const MAX_F0 = 800;
 function estimateF0(samples, sampleRate, opts = {}) {
   // 自适应帧长（~46ms），跳长 ~32ms（加宽以减少帧数，缓解云函数超时）
   const frameSize = opts.frameSize || roundToPowerOf2(sampleRate * 0.046);
-  const hopSize = opts.hopSize || Math.floor(sampleRate * 0.032);
+  const hopSize = opts.hopSize || Math.floor(sampleRate * 0.023);
   const threshold = opts.threshold || YIN_THRESHOLD;
   const minPeriod = Math.floor(sampleRate / MAX_F0);
   const maxPeriod = Math.min(Math.floor(sampleRate / MIN_F0), Math.floor(frameSize / 2));

@@ -8,9 +8,9 @@
  * 通过方法 addPitchPoint({time, midi, voiced}) 添加实时数据点
  */
 
-const CANVAS_H = 320; // rpx 转换前逻辑高度
-const MIDI_MIN = 57;   // A3
-const MIDI_MAX = 79;   // G5
+const CANVAS_H = 320;
+const MIDI_MIN = 53;   // F3
+const MIDI_MAX = 81;   // A5
 
 Component({
   properties: {
@@ -104,23 +104,37 @@ Component({
 
       ctx.clearRect(0, 0, w, h);
 
-      // 绘制网格线
-      ctx.strokeStyle = '#e8e8e8';
-      ctx.lineWidth = 0.5;
+      // 绘制网格线 + 左侧音名标签（低音在上，高音在下）
+      const whiteKeys = new Set([0, 2, 4, 5, 7, 9, 11]);
+
       for (let midi = MIDI_MIN; midi <= MIDI_MAX; midi++) {
         const y = this._midiToY(midi, h);
+        const noteIdx = ((midi % 12) + 12) % 12;
+        const isWhite = whiteKeys.has(noteIdx);
+
+        // 网格线
+        ctx.strokeStyle = isWhite ? '#e8e8e8' : '#f0f0f0';
+        ctx.lineWidth = isWhite ? 0.5 : 0.3;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        // 标注音名（C4=60 等自然音）
-        const noteNames = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-        const noteIdx = ((midi % 12) + 12) % 12;
+        // C 音粗线 + 标签
         if (noteIdx === 0) {
-          ctx.fillStyle = '#ccc';
-          ctx.font = '10px sans-serif';
-          ctx.fillText(`C${Math.floor(midi / 12) - 1}`, 4, y - 3);
+          ctx.strokeStyle = '#ccc';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+
+          const octave = Math.floor(midi / 12) - 1;
+          ctx.fillStyle = '#999';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`C${octave}`, 4, y);
         }
       }
 
@@ -130,9 +144,28 @@ Component({
         for (const note of this._refRects) {
           const x1 = (note.startMs / totalMs) * w;
           const x2 = (note.endMs / totalMs) * w;
+          const bw = Math.max(x2 - x1, 4);
           const y = this._midiToY(note.pitchMidi, h);
-          ctx.fillStyle = 'rgba(26, 95, 74, 0.25)';
-          ctx.fillRect(x1, y - 6, Math.max(x2 - x1, 3), 12);
+          const bh = 14;
+
+          // 填充
+          ctx.fillStyle = 'rgba(26, 95, 74, 0.18)';
+          ctx.fillRect(x1, y - bh / 2, bw, bh);
+
+          // 描边
+          ctx.strokeStyle = 'rgba(26, 95, 74, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x1, y - bh / 2, bw, bh);
+
+          // 音名标注（宽度 > 40px 时显示）
+          if (bw > 40) {
+            const name = this._midiToName(note.pitchMidi);
+            ctx.fillStyle = 'rgba(26, 95, 74, 0.6)';
+            ctx.font = '9px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(name, x1 + bw / 2, y);
+          }
         }
       }
 
@@ -182,7 +215,15 @@ Component({
 
     _midiToY(midi, h) {
       const ratio = (midi - MIDI_MIN) / (MIDI_MAX - MIDI_MIN);
-      return h - (ratio * h * 0.85 + h * 0.075); // 留上下边距
+      return ratio * h * 0.85 + h * 0.075; // 低音在上，高音在下
+    },
+
+    _midiToName(midi) {
+      const names = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+      const rounded = Math.round(midi);
+      const octave = Math.floor(rounded / 12) - 1;
+      const name = names[((rounded % 12) + 12) % 12];
+      return `${name}${octave}`;
     },
   },
 });

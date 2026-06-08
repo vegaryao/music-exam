@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "视唱回放"
+  "navigationBarTitleText": "视唱回放",
+  "usingComponents": {
+    "vocal-score-result": "/components/vocal-score-result/vocal-score-result"
+  }
 }

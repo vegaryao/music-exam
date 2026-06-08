@@ -26,9 +26,11 @@
 | 维度 | 字段 | 权重 | 说明 |
 |------|------|------|------|
 | **音准** | `pitchScore` | **60%** | 每个标准音的音高偏差（音分 cents），在容差内满分 |
-| **节奏** | `rhythmScore` | **40%** | 每个标准音的起音时刻偏差（ms），在窗口内满分 |
+| **节奏** | `rhythmScore` | **40%** | 起音偏差（50%）+ 时值偏差（50%），经全局 tempo 校正 |
+| **完整度** | `coverage` | 乘数 | 已对齐标准音数 / 总标准音数，对音准/节奏分做乘法惩罚 |
 | **综合** | `overallScore` | — | `0.6 × pitchScore + 0.4 × rhythmScore`，四舍五入 |
 | **等级** | `grade` | — | 见下表 |
+| **版本** | `scoringVersion` | — | `"2.0"`，用于回溯调参 |
 
 ### 等级映射（类全民K歌 SABC）
 
@@ -46,10 +48,15 @@
 
 | 参数 | 默认 | 说明 |
 |------|------|------|
-| `pitchToleranceCents` | 50 | ±50 音分内视为「准」（约半音内宽松，视唱可收紧到 35） |
-| `rhythmToleranceMs` | 120 | 起音偏差 ±120ms 内满分（类 K 歌得分窗口） |
-| `octavePenalty` | true | 八度唱错大幅扣分 |
-| `ignorePickup` | true | 标准音 a¹ 后的预备拍不计分 |
+| `pitchToleranceCents` | 50 | ±50 音分内视为「准」 |
+| `rhythmOnsetToleranceMs` | 120 | 起音偏差 ±120ms 内满分 |
+| `rhythmDurToleranceMs` | 150 | 时值偏差 ±150ms 内满分 |
+| `rhythmOnsetWeight` | 0.5 | 起音在节奏分中的权重（剩余给时值） |
+| `pitchWeight` | 0.6 | 音准在综合分中的权重 |
+| `rhythmWeight` | 0.4 | 节奏在综合分中的权重 |
+| `coveragePenalty` | true | 漏音是否乘性惩罚音准/节奏分 |
+| `dtwPitchWeight` | 1.0 | DTW 对齐中音高距离权重 |
+| `dtwTimeWeight` | 0.5 | DTW 对齐中时间距离权重 |
 
 ---
 
@@ -66,7 +73,12 @@
     "pickupBeats": 0,
     "scoring": {
       "pitchToleranceCents": 50,
-      "rhythmToleranceMs": 120
+      "rhythmOnsetToleranceMs": 120,
+      "rhythmDurToleranceMs": 150,
+      "pitchWeight": 0.6,
+      "rhythmWeight": 0.4,
+      "coveragePenalty": true,
+      "scoringVersion": "2.0"
     },
     "notes": [
       { "pitch": "D4", "startBeat": 0, "durationBeats": 1 },
@@ -130,19 +142,24 @@ startMs = startBeat × (60000 / tempo) × (4 / 分母拍号)
 
 ```
 if |pitchErrorCents| <= tolerance: notePitch = 100
-else: notePitch = max(0, 100 - k × (|error| - tolerance))   // k 约 2~3
-pitchScore = 加权平均(notePitch)，权重可按时值
+else: notePitch = max(0, 100 - 2 × (|error| - tolerance))
+pitchScore = 加权平均(notePitch) × coverage，权重按时值
 ```
 
-**节奏分**（每个对齐音）：
+**节奏分**（每个对齐音，v2.0 起音+时值双指标）：
 
 ```
-if |rhythmErrorMs| <= tolerance: noteRhythm = 100
-else: noteRhythm = max(0, 100 - k2 × (|error| - tolerance))
-rhythmScore = 加权平均(noteRhythm)
+onsetErrorMs = |startUser - startRef| / tempoScale   // 经全局速度校正
+durErrorMs = |(endUser-startUser) - (endRef-startRef)|
+noteRhythm = 0.5 × onsetPoints + 0.5 × durPoints    // 各50%
+rhythmScore = 加权平均(noteRhythm) × coverage
 ```
 
-**八度错误**：若 pitchError 接近 ±1200 cents，该音 notePitch = 0 或 ≤20。
+**tempoScale**：从对齐对时值比率取中位数，避免整体偏快/偏慢导致全线扣分。
+
+**coverage**（v2.0 新增）：`已对齐标准音数 / refNotes.length`，漏音按比例惩罚音准分和节奏分。未匹配的标准音在 noteDetails 中标记 `missed: true`；多余的用户音标记 `extra: true`。
+
+**八度错误**：`correctOctave()` 整体检测 ±12 半音偏移并修正；DTW 八度错误额外 +10 代价。
 
 ---
 
@@ -168,14 +185,19 @@ rhythmScore = 加权平均(noteRhythm)
   "rhythmScore": 76,
   "overallScore": 83,
   "grade": "A",
+  "coverage": 100,
   "summary": "音准较好，第 3、7 音偏低；第 5 音起音偏晚",
+  "scoringVersion": "2.0",
   "noteDetails": [
     {
       "index": 0,
       "refPitch": "D4",
+      "refMidi": 62,
       "detectedPitch": "D4",
+      "detectedMidi": 61.9,
       "pitchCents": -8,
-      "rhythmMs": 45,
+      "onsetMs": 45,
+      "durMs": 30,
       "pitchPoints": 98,
       "rhythmPoints": 92
     }
@@ -240,3 +262,9 @@ rhythmScore = 加权平均(noteRhythm)
 - [ ] 标准 MIDI/人声金标样本 overallScore ≥ 90
 - [ ] 结果页可见音准/节奏分项与曲线
 - [ ] 真机录音 → 云端评分 → 3s 内返回（视音频长度）
+
+---
+
+## 10. 优化路线
+
+MVP 已实现后，见 **`docs/phase-3-scoring-optimization.md`**（节奏算法修正、真人金标、pitch 曲线 UI 等）。

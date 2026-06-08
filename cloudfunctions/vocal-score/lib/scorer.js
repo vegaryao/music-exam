@@ -64,12 +64,12 @@ function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
   // 容差参数
   const pitchTol = scoring.pitchToleranceCents || 35;
   const onsetTol = scoring.rhythmOnsetToleranceMs || 200;
-  const durTol = scoring.rhythmDurToleranceMs || 250;
+  const durTol = scoring.rhythmDurToleranceMs || 350;
 
   // 评分权重
   const onsetWeight = scoring.rhythmOnsetWeight || 0.5;    // 节奏内起音 vs 时值权重
-  const pitchWeight = scoring.pitchWeight || 0.6;           // 综合分中音准权重
-  const rhythmWeight = scoring.rhythmWeight || 0.4;         // 综合分中节奏权重
+  const pitchWeight = scoring.pitchWeight || 0.65;          // 综合分中音准权重
+  const rhythmWeight = scoring.rhythmWeight || 0.35;        // 综合分中节奏权重
   const coveragePenalty = scoring.coveragePenalty !== undefined ? scoring.coveragePenalty : true;
 
   if (!alignPath || alignPath.length === 0) {

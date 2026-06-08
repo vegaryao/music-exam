@@ -1,21 +1,18 @@
 /**
- * 视唱评分回归测试
+ * 视唱评分回归测试 v2.0
  *
- * 本地离线测试评分管线（不依赖云环境）：
- *   生成金标 WAV → YIN → Note 切分 → DTW → 评分
+ * 读取 data/vocal-golden/manifest.json，逐项执行评分管线并断言分数区间。
+ * 支持两种 WAV 来源：
+ *   - generate: 合成正弦波（perfect / offkey / silent）
+ *   - wavFile:  预录制真人 WAV（放入 data/vocal-golden/）
  *
  * 用法：node tools/test-vocal-score.js
- *
- * 验收标准：
- * - 准唱样本 overallScore >= 90
- * - 跑调样本 overallScore < 60
- * - 重复评分结果稳定（误差 <= 2 分）
+ * 可选：node tools/test-vocal-score.js --verbose  显示逐音明细
  */
 
 const fs = require('fs');
 const path = require('path');
 
-// 直接引用 lib（无云环境依赖）
 const { parseWav } = require('../cloudfunctions/vocal-score/lib/wav');
 const { estimateF0 } = require('../cloudfunctions/vocal-score/lib/yin');
 const { segmentNotes, pitchToMidi } = require('../cloudfunctions/vocal-score/lib/note-segment');
@@ -23,100 +20,12 @@ const { dtwAlign } = require('../cloudfunctions/vocal-score/lib/dtw');
 const { calculateScore } = require('../cloudfunctions/vocal-score/lib/scorer');
 
 const SAMPLE_RATE = 44100;
+const MANIFEST_PATH = path.join(__dirname, '..', 'data', 'vocal-golden', 'manifest.json');
+const GOLDEN_DIR = path.join(__dirname, '..', 'data', 'vocal-golden');
 
-// ---------- 测试用例 ----------
+const verbose = process.argv.includes('--verbose');
 
-/** 简单 G 大调旋律 scoreSpec（与 VOC-GD-0001 一致） */
-const testScoreSpec = {
-  tempo: 80,
-  timeSignature: '4/4',
-  notes: [
-    { pitch: 'G4', startBeat: 0, durationBeats: 1 },
-    { pitch: 'A4', startBeat: 1, durationBeats: 1 },
-    { pitch: 'B4', startBeat: 2, durationBeats: 1 },
-    { pitch: 'C5', startBeat: 3, durationBeats: 1 },
-    { pitch: 'D5', startBeat: 4, durationBeats: 2 },
-    { pitch: 'B4', startBeat: 6, durationBeats: 1 },
-    { pitch: 'G4', startBeat: 7, durationBeats: 1 },
-  ],
-  scoring: { pitchToleranceCents: 50, rhythmToleranceMs: 150 },
-};
-
-// ---------- 工具函数 ----------
-
-/** 将 scoreSpec.notes 转为带 ms 的 refNotes */
-function scoreSpecToMs(spec) {
-  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
-  return spec.notes.map((n) => ({
-    pitch: n.pitch,
-    pitchMidi: pitchToMidi(n.pitch),
-    startMs: Math.round(n.startBeat * beatMs),
-    endMs: Math.round((n.startBeat + n.durationBeats) * beatMs),
-    durationBeats: n.durationBeats,
-  }));
-}
-
-/** 生成标准旋律的正弦波 WAV（模拟完全准唱） */
-function generatePerfectWav(spec, sampleRate) {
-  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
-  const totalMs = spec.notes.reduce((max, n) =>
-    Math.max(max, (n.startBeat + n.durationBeats) * beatMs), 0) + 500;
-  const numSamples = Math.floor(totalMs / 1000 * sampleRate);
-  const buf = Buffer.alloc(44 + numSamples * 2);
-
-  // WAV header
-  writeWavHeader(buf, numSamples, sampleRate);
-
-  // 逐音生成正弦波
-  for (let i = 0; i < numSamples; i++) {
-    const t = i / sampleRate * 1000; // ms
-    let sample = 0;
-
-    for (const note of spec.notes) {
-      const nStart = note.startBeat * beatMs;
-      const nEnd = (note.startBeat + note.durationBeats) * beatMs;
-      if (t >= nStart && t < nEnd) {
-        const freq = 440 * Math.pow(2, (pitchToMidi(note.pitch) - 69) / 12);
-        const fadeIn = Math.min(1, (t - nStart) / 15);      // 15ms attack
-        const fadeOut = Math.min(1, (nEnd - t) / 30);       // 30ms release
-        sample = 0.8 * fadeIn * fadeOut * Math.sin(2 * Math.PI * freq * t / 1000);
-        break;
-      }
-    }
-    buf.writeInt16LE(Math.round(sample * 32767), 44 + i * 2);
-  }
-
-  return buf;
-}
-
-/** 生成跑调版 WAV（整体偏移 200 音分） */
-function generateOffKeyWav(spec, sampleRate, centShift) {
-  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
-  const totalMs = spec.notes.reduce((max, n) =>
-    Math.max(max, (n.startBeat + n.durationBeats) * beatMs), 0) + 500;
-  const numSamples = Math.floor(totalMs / 1000 * sampleRate);
-  const buf = Buffer.alloc(44 + numSamples * 2);
-  writeWavHeader(buf, numSamples, sampleRate);
-
-  for (let i = 0; i < numSamples; i++) {
-    const t = i / sampleRate * 1000;
-    let sample = 0;
-    for (const note of spec.notes) {
-      const nStart = note.startBeat * beatMs;
-      const nEnd = (note.startBeat + note.durationBeats) * beatMs;
-      if (t >= nStart && t < nEnd) {
-        const baseFreq = 440 * Math.pow(2, (pitchToMidi(note.pitch) - 69) / 12);
-        const freq = baseFreq * Math.pow(2, centShift / 1200); // 偏移
-        const fadeIn = Math.min(1, (t - nStart) / 15);
-        const fadeOut = Math.min(1, (nEnd - t) / 30);
-        sample = 0.8 * fadeIn * fadeOut * Math.sin(2 * Math.PI * freq * t / 1000);
-        break;
-      }
-    }
-    buf.writeInt16LE(Math.round(sample * 32767), 44 + i * 2);
-  }
-  return buf;
-}
+// ---------- WAV 生成 ----------
 
 function writeWavHeader(buf, numSamples, sampleRate) {
   const dataSize = numSamples * 2;
@@ -135,68 +44,213 @@ function writeWavHeader(buf, numSamples, sampleRate) {
   buf.writeUInt32LE(dataSize, 40);
 }
 
-/** 完整评分管线 */
-function scoreWav(wavBuffer) {
+function generatePerfectWav(spec, sampleRate) {
+  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
+  const totalMs = spec.notes.reduce((max, n) =>
+    Math.max(max, (n.startBeat + n.durationBeats) * beatMs), 0) + 500;
+  const numSamples = Math.floor(totalMs / 1000 * sampleRate);
+  const buf = Buffer.alloc(44 + numSamples * 2);
+  writeWavHeader(buf, numSamples, sampleRate);
+
+  for (let i = 0; i < numSamples; i++) {
+    const t = i / sampleRate * 1000;
+    let sample = 0;
+    for (const note of spec.notes) {
+      const nStart = note.startBeat * beatMs;
+      const nEnd = (note.startBeat + note.durationBeats) * beatMs;
+      if (t >= nStart && t < nEnd) {
+        const freq = 440 * Math.pow(2, (pitchToMidi(note.pitch) - 69) / 12);
+        const fadeIn = Math.min(1, (t - nStart) / 15);
+        const fadeOut = Math.min(1, (nEnd - t) / 30);
+        sample = 0.8 * fadeIn * fadeOut * Math.sin(2 * Math.PI * freq * t / 1000);
+        break;
+      }
+    }
+    buf.writeInt16LE(Math.round(sample * 32767), 44 + i * 2);
+  }
+  return buf;
+}
+
+function generateOffKeyWav(spec, sampleRate, centShift) {
+  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
+  const totalMs = spec.notes.reduce((max, n) =>
+    Math.max(max, (n.startBeat + n.durationBeats) * beatMs), 0) + 500;
+  const numSamples = Math.floor(totalMs / 1000 * sampleRate);
+  const buf = Buffer.alloc(44 + numSamples * 2);
+  writeWavHeader(buf, numSamples, sampleRate);
+
+  for (let i = 0; i < numSamples; i++) {
+    const t = i / sampleRate * 1000;
+    let sample = 0;
+    for (const note of spec.notes) {
+      const nStart = note.startBeat * beatMs;
+      const nEnd = (note.startBeat + note.durationBeats) * beatMs;
+      if (t >= nStart && t < nEnd) {
+        const baseFreq = 440 * Math.pow(2, (pitchToMidi(note.pitch) - 69) / 12);
+        const freq = baseFreq * Math.pow(2, centShift / 1200);
+        const fadeIn = Math.min(1, (t - nStart) / 15);
+        const fadeOut = Math.min(1, (nEnd - t) / 30);
+        sample = 0.8 * fadeIn * fadeOut * Math.sin(2 * Math.PI * freq * t / 1000);
+        break;
+      }
+    }
+    buf.writeInt16LE(Math.round(sample * 32767), 44 + i * 2);
+  }
+  return buf;
+}
+
+function scoreSpecToMs(spec) {
+  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
+  return spec.notes.map((n) => ({
+    pitch: n.pitch,
+    pitchMidi: pitchToMidi(n.pitch),
+    startMs: Math.round(n.startBeat * beatMs),
+    endMs: Math.round((n.startBeat + n.durationBeats) * beatMs),
+    durationBeats: n.durationBeats,
+  }));
+}
+
+// ---------- 评分管线 ----------
+
+function scoreWav(wavBuffer, scoreSpec) {
   const { samples, sampleRate } = parseWav(wavBuffer);
   const yinFrames = estimateF0(samples, sampleRate);
   const userNotes = segmentNotes(yinFrames);
-  const refNotes = scoreSpecToMs(testScoreSpec);
+
+  if (userNotes.length < 2) {
+    return {
+      pitchScore: 0, rhythmScore: 0, overallScore: 0, grade: 'D',
+      coverage: 0, summary: '检测到的音符太少', noteDetails: [], scoringVersion: '2.0',
+    };
+  }
+
+  const refNotes = scoreSpecToMs(scoreSpec);
   const { path } = dtwAlign(refNotes, userNotes);
-  return calculateScore(refNotes, userNotes, path, testScoreSpec.scoring);
+  return calculateScore(refNotes, userNotes, path, scoreSpec.scoring || {});
 }
 
 // ---------- 测试执行 ----------
 
-console.log('=== 视唱评分回归测试 ===\n');
+function getWavBuffer(testCase) {
+  if (testCase.wavFile) {
+    const wavPath = path.join(GOLDEN_DIR, testCase.wavFile);
+    if (!fs.existsSync(wavPath)) {
+      console.error(`  ⚠️ WAV 文件不存在: ${testCase.wavFile}（跳过）`);
+      return null;
+    }
+    return fs.readFileSync(wavPath);
+  }
 
-let passed = 0;
-let failed = 0;
+  if (testCase.generate === 'perfect') {
+    return generatePerfectWav(testCase.scoreSpec, SAMPLE_RATE);
+  }
+  if (testCase.generate === 'offkey') {
+    return generateOffKeyWav(testCase.scoreSpec, SAMPLE_RATE, testCase.centShift || 200);
+  }
+  if (testCase.generate === 'silent') {
+    const numSamples = SAMPLE_RATE; // 1 秒静音
+    const buf = Buffer.alloc(44 + numSamples * 2);
+    writeWavHeader(buf, numSamples, SAMPLE_RATE);
+    return buf;
+  }
 
-function assert(label, condition, detail) {
-  if (condition) {
-    console.log(`  ✅ ${label}`);
-    passed++;
-  } else {
-    console.log(`  ❌ ${label} — ${detail}`);
-    failed++;
+  console.error(`  ⚠️ 未知生成方式: ${testCase.generate}（跳过）`);
+  return null;
+}
+
+function runTests() {
+  console.log('=== 视唱评分回归测试 v2.0 ===\n');
+
+  if (!fs.existsSync(MANIFEST_PATH)) {
+    console.error(`❌ manifest 不存在: ${MANIFEST_PATH}`);
+    process.exit(1);
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8'));
+  console.log(`加载 ${manifest.length} 个测试用例\n`);
+
+  let passed = 0;
+  let failed = 0;
+  let skipped = 0;
+
+  for (const testCase of manifest) {
+    const { id, description, expected } = testCase;
+    console.log(`[${id}] ${description}`);
+
+    const wavBuffer = getWavBuffer(testCase);
+    if (!wavBuffer) {
+      skipped++;
+      continue;
+    }
+
+    try {
+      const result = scoreWav(wavBuffer, testCase.scoreSpec);
+      const { overallScore, pitchScore, rhythmScore, grade, coverage } = result;
+
+      console.log(`  音准: ${pitchScore}, 节奏: ${rhythmScore}, 综合: ${overallScore}, 等级: ${grade}, 完整度: ${coverage}%`);
+
+      if (verbose && result.noteDetails.length > 0) {
+        for (const note of result.noteDetails) {
+          if (note.missed) {
+            console.log(`    [${note.index}] ${note.refPitch} → 未唱`);
+          } else if (note.extra) {
+            console.log(`    [多余] ${note.detectedPitch}`);
+          } else {
+            const onsetStr = note.onsetMs != null ? `起音${note.onsetMs}ms` : '';
+            const durStr = note.durMs != null ? `时值差${note.durMs}ms` : '';
+            console.log(`    [${note.index}] ${note.refPitch} → ${note.detectedPitch} 音差${note.pitchCents}音分 ${onsetStr} ${durStr}`);
+          }
+        }
+      }
+
+      if (result.summary) {
+        console.log(`  总结: ${result.summary}`);
+      }
+
+      // 断言
+      let caseOk = true;
+
+      if (expected.overallScore) {
+        const [lo, hi] = expected.overallScore;
+        if (overallScore < lo || overallScore > hi) {
+          console.log(`  ❌ 综合分 ${overallScore} 不在期望区间 [${lo}, ${hi}]`);
+          caseOk = false;
+        }
+      }
+
+      if (expected.grade && !expected.grade.includes(grade)) {
+        console.log(`  ❌ 等级 ${grade} 不在期望列表 [${expected.grade.join(', ')}]`);
+        caseOk = false;
+      }
+
+      if (expected.pitchScore) {
+        const [lo, hi] = expected.pitchScore;
+        if (pitchScore < lo || pitchScore > hi) {
+          console.log(`  ❌ 音准分 ${pitchScore} 不在期望区间 [${lo}, ${hi}]`);
+          caseOk = false;
+        }
+      }
+
+      if (caseOk) {
+        console.log(`  ✅ 通过\n`);
+        passed++;
+      } else {
+        console.log('');
+        failed++;
+      }
+    } catch (err) {
+      console.log(`  ❌ 异常: ${err.message}\n`);
+      failed++;
+    }
+  }
+
+  // 汇总
+  const total = passed + failed;
+  console.log(`=== 测试结果: ${passed}/${total} 通过${skipped > 0 ? ` (${skipped} 跳过)` : ''} ===`);
+  if (failed > 0) {
+    console.log(`\n${failed} 项失败，请检查评分算法或调整期望区间。`);
+    process.exit(1);
   }
 }
 
-// Test 1: 金标准唱 → 应得高分
-console.log('[Test 1] 标准准唱样本（整体评分 >= 90）');
-const perfectWav = generatePerfectWav(testScoreSpec, SAMPLE_RATE);
-const perfectResult = scoreWav(perfectWav);
-console.log(`  音准: ${perfectResult.pitchScore}, 节奏: ${perfectResult.rhythmScore}, 综合: ${perfectResult.overallScore}, 等级: ${perfectResult.grade}`);
-assert('综合分 >= 90', perfectResult.overallScore >= 90, `实际 ${perfectResult.overallScore}`);
-assert('等级为 S', perfectResult.grade === 'S', `实际 ${perfectResult.grade}`);
-
-// Test 2: 跑调样本 → 应低分
-console.log('\n[Test 2] 偏移 +200 音分跑调样本（整体评分 < 60）');
-const offKeyWav = generateOffKeyWav(testScoreSpec, SAMPLE_RATE, 200);
-const offKeyResult = scoreWav(offKeyWav);
-console.log(`  音准: ${offKeyResult.pitchScore}, 节奏: ${offKeyResult.rhythmScore}, 综合: ${offKeyResult.overallScore}, 等级: ${offKeyResult.grade}`);
-assert('综合分 < 60', offKeyResult.overallScore < 60, `实际 ${offKeyResult.overallScore}`);
-
-// Test 3: 重复评分稳定性
-console.log('\n[Test 3] 重复评分稳定性（误差 <= 2 分）');
-const wav1 = generatePerfectWav(testScoreSpec, SAMPLE_RATE);
-const wav2 = generatePerfectWav(testScoreSpec, SAMPLE_RATE);
-const r1 = scoreWav(wav1);
-const r2 = scoreWav(wav2);
-const diff = Math.abs(r1.overallScore - r2.overallScore);
-console.log(`  第1次: ${r1.overallScore}, 第2次: ${r2.overallScore}, 差异: ${diff}`);
-assert('两次评分差距 <= 2', diff <= 2, `实际差异 ${diff}`);
-
-// Test 4: 空录音 → D 等级
-console.log('\n[Test 4] 静音（空录音）检测');
-const silentWav = Buffer.alloc(44 + SAMPLE_RATE * 1000); // 空 WAV
-writeWavHeader(silentWav, SAMPLE_RATE / 1000, SAMPLE_RATE);
-const silentResult = scoreWav(silentWav);
-console.log(`  综合: ${silentResult.overallScore}, 等级: ${silentResult.grade}`);
-assert('空录音综合分 = 0', silentResult.overallScore === 0, `实际 ${silentResult.overallScore}`);
-
-// 汇总
-console.log(`\n=== 测试结果: ${passed}/${passed + failed} 通过 ===`);
-if (failed > 0) {
-  process.exit(1);
-}
+runTests();

@@ -76,7 +76,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 ```
 客户端录音 → PCM帧收集 → 拼装WAV → 上传云存储
-  → vocal-score云函数: downloadFile → decodeAudio → downsample(11025Hz)
+  → vocal-score云函数: downloadFile → decodeAudio → 22050Hz（付费版）
   → YIN基频估计 → [F0后处理: 中值滤波+帧级八度纠错] → Note切分
   → 全局八度纠偏 → DTW对齐 → 评分(pitch:60% + rhythm:40%)
   → 写入attempts集合 → 返回autoScore
@@ -112,9 +112,9 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 ### 关键参数
 
-- 录音采样率 11025Hz（兼顾质量与文件大小，适配免费版3秒超时）
-- YIN frameSize ~46ms, hopSize 32ms
-- 下采样目标 11025Hz
+- 录音采样率 22050Hz（付费版，平衡质量与文件大小）
+- YIN frameSize ~46ms, hopSize 23ms
+- 无需下采样（录音即目标采样率）
 - 音准权重 60%，节奏权重 40%（可通过 `scoreSpec.scoring` 配置）
 - 音准默认容差 35 音分（v2 收紧），扣分斜率 2分/音分
 - 节奏分 = onsetWeight × 起音分 + (1-onsetWeight) × 时值分
@@ -317,4 +317,9 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 **现象**：练习页支持调速后，评分需感知用户练习速度，否则节奏分全扣。
 **设计决策**：不传比率传绝对值 `practiceTempo`，云函数用 `{ ...scoreSpec, tempo: practiceTempo }` 重算参考时间线。DTW 对齐和 scorer 逻辑零改动。**教训：调整参考基准比修改评分公式更简单——让用户数据和参考数据在同一坐标系下，后续一切自然成立。**
+
+### 30. 付费版解除 3 秒限制后的优化
+
+**现象**：升级付费版后，云函数不再受 3 秒硬超时约束。
+**优化**：录音采样率 11025→22050Hz，编码比特率 32000→64000，YIN hopSize 32→23ms。文件大一倍但云函数超时从 3s→60s 完全覆盖。22050Hz 是甜点——44100Hz 收益递减且文件偏大。下采样步骤实际被跳过（录音即目标采样率）。**教训：免费版的激进降采样策略在付费版可安全回退，优先提升采样率而非增加算法复杂度。**
 

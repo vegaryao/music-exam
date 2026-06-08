@@ -48,24 +48,13 @@
       <view class="attempt-detail" wx:if="{{expandedId === item._id && item.autoScore}}">
         <view class="detail-stem">{{item.questionStem || '视唱题'}}</view>
 
-        <view class="detail-scores">
-          <view class="ds-item">
-            <text class="ds-label">音准</text>
-            <view class="ds-bar-wrap">
-              <view class="ds-bar" style="width:{{item.autoScore.pitchScore}}%;background:#3498db"></view>
-            </view>
-            <text class="ds-val">{{item.autoScore.pitchScore}}</text>
-          </view>
-          <view class="ds-item">
-            <text class="ds-label">节奏</text>
-            <view class="ds-bar-wrap">
-              <view class="ds-bar" style="width:{{item.autoScore.rhythmScore}}%;background:#e67e22"></view>
-            </view>
-            <text class="ds-val">{{item.autoScore.rhythmScore}}</text>
-          </view>
-        </view>
-
-        <view class="detail-summary" wx:if="{{item.autoScore.summary}}">{{item.autoScore.summary}}</view>
+        <vocal-score-result
+          autoScore="{{item.autoScore}}"
+          totalMs="{{item.durationMs}}"
+          showPianoRoll="{{true}}"
+          showActions="{{false}}"
+          compact="{{true}}"
+        />
 
         <view class="detail-actions">
           <button class="btn-play" data-fileid="{{item.recordFileId}}" catchtap="playRecording">
@@ -81,7 +70,7 @@
             <text class="ni-idx">#{{n.index + 1}}</text>
             <text class="ni-pitch">{{n.refPitch}}→{{n.detectedPitch}}</text>
             <text class="ni-cents {{n.pitchCents > 10 ? 'sharp' : n.pitchCents < -10 ? 'flat' : 'ok'}}">{{n.pitchCents > 0 ? '+' : ''}}{{n.pitchCents}}¢</text>
-            <text class="ni-rhythm {{n.rhythmMs > 120 ? 'late' : 'ok'}}">{{n.rhythmMs}}ms</text>
+            <text class="ni-rhythm {{n.onsetMs > 120 ? 'late' : 'ok'}}">起{{n.onsetMs}}ms</text>
           </view>
         </view>
       </view>

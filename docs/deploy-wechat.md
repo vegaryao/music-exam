@@ -44,6 +44,9 @@ module.exports = {
 | `stats-user-profile` | 学生个人统计 | W4 |
 | `assignment-create` | 布置作业 | W4 |
 | `assignment-list` | 学生待完成作业 | W4 |
+| `vocal-score` | 视唱录音自动评分 | P3 |
+| `vocal-review-list` | 教师班级视唱录音列表 | P3 |
+| `admin-import-questions` | 批量导入题库/试卷（含视唱 upsert） | W1/P3 |
 
 ## 4. 数据库集合
 
@@ -70,6 +73,41 @@ node tools/import-questions.js (Get-ChildItem data\*.xlsx).FullName -o data/ques
 ```
 
 云开发控制台 → `questions` 集合 → 导入 `data/questions.json`（300 题），或调用云函数 `admin-import-questions`。
+
+### 视唱题库（本地 PNG + MIDI）
+
+1. 将五线谱 **PNG** 与 **MIDI** 放入 `data/vocal/`
+2. 在 `data/vocal/metadata.json` 登记每道题（见 `data/vocal/README.md`）
+3. 生成导入包：
+
+```powershell
+cd E:\porject\ppt2
+npm run import:vocal
+```
+
+生成（**两阶段**，避免云函数测试请求体超限 `SignatureFailure / request size limit`）：
+
+| 文件 | 用途 | 约大小 |
+|------|------|--------|
+| `data/vocal-import-prep.json` | 清理误导入 + 删旧测试题（**先跑**） | ~1KB |
+| `data/vocal-lite-batch-*.json` | 题目 + `scoreSpec`（无图，5 题/批） | ~35KB/批 |
+| `data/vocal-asset-batch-*.json` | 仅谱面 PNG（2 张/批） | ~150KB/批 |
+| `data/vocal-papers-import.json` | 视唱模考卷 | 很小 |
+
+**⚠ 禁止「数据库 → questions → 导入文件」**（会 `id: null` → E11000）。
+
+**云函数测试 `admin-import-questions`（按序执行）：**
+
+1. **重新部署** `admin-import-questions`（`config.json` **120s / 256MB**）
+2. `data/vocal-import-prep.json` — 清理误导入 + 删 `VOC-GD-0001`～`0012`
+3. **阶段 A**：依次粘贴 `vocal-lite-batch-1.json` … `vocal-lite-batch-8.json`（每批 5 题）  
+   - 期望 `code: 0`，`questions.imported` 或 `updated`
+4. **阶段 B**：依次粘贴 `vocal-asset-batch-1.json` … `vocal-asset-batch-20.json`（每批 2 图）  
+   - 期望 `assets.updated` + `assetsUploaded`（谱面上传至 `vocal/scores/`）
+5. `data/vocal-papers-import.json` — 更新试卷
+6. 小程序「视唱」验证谱面图与评分
+
+单文件含大量 base64（如旧的 `vocal-import-batch-*.json`）会超过控制台限制，**请用 lite + asset 分批**。
 
 ## 6. 手动录入测试数据
 

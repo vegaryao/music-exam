@@ -3,7 +3,10 @@
   "private": true,
   "description": "广东音乐高考乐理机构版小程序",
   "scripts": {
-    "import:questions": "node tools/import-questions.js"
+    "import:questions": "node tools/import-questions.js",
+    "gen:vocal-meta": "node tools/gen-vocal-metadata.js",
+    "import:vocal": "node tools/import-vocal-questions.js",
+    "test:vocal-score": "node tools/test-vocal-score.js"
   },
   "dependencies": {
     "xlsx": "^0.18.5"

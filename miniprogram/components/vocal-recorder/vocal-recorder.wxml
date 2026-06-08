@@ -1,8 +1,29 @@
 <view class="vocal-recorder">
+  <!-- 预备拍倒计时 -->
+  <view class="countin-overlay" wx:if="{{state === 'countIn'}}">
+    <view class="countin-label">预备拍</view>
+    <view class="countin-beats">
+      <view
+        class="countin-dot {{index < countInBeat ? 'countin-dot-done' : ''}} {{index === countInBeat - 1 ? 'countin-dot-current' : ''}} {{(index % beatsPerBar === 0) ? 'countin-dot-accent' : ''}}"
+        wx:for="{{countInDots}}"
+        wx:key="index"
+      ></view>
+    </view>
+    <view class="countin-number" wx:if="{{countInNumber}}">{{countInNumber}}</view>
+    <view class="countin-tempo">♩ = {{tempo}}</view>
+  </view>
+
   <!-- 录制前 -->
   <view class="recorder-idle" wx:if="{{state === 'idle'}}">
     <view class="rec-hint">点击下方按钮开始视唱</view>
     <view class="rec-tips">录音时长上限 {{maxSeconds}} 秒</view>
+    <view class="rec-meta" wx:if="{{enableMetronome && countInBars > 0}}">
+      <text>♩ = {{tempo}}</text>
+      <text class="rec-meta-div">|</text>
+      <text>{{timeSignature}} 拍</text>
+      <text class="rec-meta-div">|</text>
+      <text>预备拍 {{countInBars}} 小节</text>
+    </view>
   </view>
 
   <!-- 录制中 -->
@@ -10,6 +31,10 @@
     <view class="rec-indicator">
       <view class="rec-dot"></view>
       <text class="rec-text">录音中</text>
+      <!-- 节拍指示 -->
+      <view class="beat-indicator {{beatFlash ? 'beat-flash' : ''}} {{isAccentBeat ? 'beat-accent' : ''}}" wx:if="{{enableMetronome}}">
+        <view class="beat-dot"></view>
+      </view>
     </view>
     <view class="rec-timer">{{recordTimeText}}</view>
     <view class="rec-bar">
@@ -35,6 +60,15 @@
     >
       <text class="btn-icon">🎤</text>
       <text>开始视唱</text>
+    </button>
+
+    <!-- 预备拍等待中 -->
+    <button
+      wx:if="{{state === 'countIn'}}"
+      class="btn-record btn-record-countin"
+      disabled
+    >
+      <text>等待预备拍...</text>
     </button>
 
     <!-- 停止录音 -->

@@ -1,0 +1,11 @@
+<view class="piano-container">
+  <scroll-view class="piano-scroll" scroll-x enhanced show-scrollbar="{{false}}" style="height: {{canvasHeight}}px;">
+    <canvas type="2d" id="pianoCanvas"
+      style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+    ></canvas>
+  </scroll-view>
+  <canvas type="2d" id="labelCanvas" class="label-canvas"
+    style="width: 56px; height: {{canvasHeight}}px;"
+  ></canvas>
+  <view wx:if="{{!ready}}" class="piano-loading">加载对比图...</view>
+</view>

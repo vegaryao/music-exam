@@ -40,7 +40,8 @@ Cursor 代跑记录见 `tasks/cursor-delegate.md`。
 | `docs/PLAN.md` | 产品与分期 |
 | `docs/phase-3-sight-singing.md` | Phase 3 视唱考纲与流程 |
 | `docs/phase-3-decisions.md` | Phase 3 产品决策 |
-| `docs/phase-3-scoring.md` | **K歌式音准/节奏评分算法** |
+| `docs/phase-3-scoring.md` | K歌式音准/节奏评分算法 |
+| `docs/phase-3-scoring-optimization.md` | **评分优化方案（当前重点）** |
 | `tasks/phase-3-claude-code.md` | **Claude Code 执行指令（当前）** |
 | `tasks/phase-3-plan.md` | Phase 3 任务清单 |
 | `tasks/phase-1-mvp.md` | 首期任务清单 |

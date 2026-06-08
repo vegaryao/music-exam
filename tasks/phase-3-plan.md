@@ -34,11 +34,28 @@
 - [x] **P3C.2** `stats-user-profile` 视唱练习次数、均分、最佳等级
 - [x] **P3C.3** `PAPER-VOCAL-DEMO` + 作业布置（assign 页含视唱卷、首页按 subject 跳转）
 
+## 3E · 评分系统优化（当前重点）
+
+> 详见 **`docs/phase-3-scoring-optimization.md`**（现状审查 + 分阶段方案）
+
+- [x] **P3E.1** scorer 节奏分：起音偏差 + 时值偏差 + 全局 tempo 校正
+- [x] **P3E.2** 漏音/多音 coverage 扣分 + 未唱音标记
+- [x] **P3E.3** 移除 MP3 正弦波降级；WAV 契约测试
+- [x] **P3E.4** `data/vocal-golden/` 真人金标 + 扩展 `test-vocal-score.js`
+- [x] **P3E.5** F0 后处理（中值滤波 + 帧级八度纠错）
+- [x] **P3E.6** `scoreSpec.scoring` v2 + `scoringVersion`
+- [x] **P3E.7** `vocal-contour-chart` 连续 pitch 曲线（消费 contour）
+- [x] **P3E.8** 练习模式标准音高跟线
+- [x] **P3E.9** `vocal-score-result` 组件抽离 + 教师端复用
+- [x] **P3E.10** `npm run test:vocal-score`
+
+---
+
 ## 3D · 增强（可选）
 
 - [x] **P3D.1** 录唱中实时音高条（练习模式，类 K 歌）
 - [x] **P3D.2** score-view Canvas 动态渲染五线谱（替代离线 PNG 生成）
-- [ ] **P3D.3** 气息/技巧等扩展维（对标全民K歌五维，非 MVP）
+- [x] **P3D.3** 气息/技巧等扩展维（对标全民K歌五维，非 MVP）
 
 ---
 
@@ -57,7 +74,7 @@
 云函数：**`vocal-score`**（建议 30s+ 超时）、更新 `question-list`。
 
 ```powershell
-npm run test:vocal-score   # 待添加
+npm run test:vocal-score
 ```
 
 `app.json` 录音权限说明需提及「用于视唱评分」。

@@ -6,6 +6,7 @@
       "id": "vocal_key",
       "label": "调号",
       "topics": [
+        { "id": "vocal_key_natural", "label": "C 自然调", "desc": "C 大调、a 小调等" },
         { "id": "vocal_key_1sharp", "label": "一升调", "desc": "G 大调、e 小调等" },
         { "id": "vocal_key_1flat", "label": "一降调", "desc": "F 大调、d 小调等" }
       ]

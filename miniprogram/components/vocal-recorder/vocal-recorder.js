@@ -3,9 +3,9 @@ const { Metronome } = require('../../utils/metronome');
 
 const RECORDER_OPTIONS = {
   duration: 120000,
-  sampleRate: 11025,
+  sampleRate: 22050,
   numberOfChannels: 1,
-  encodeBitRate: 32000,
+  encodeBitRate: 64000,
   format: 'wav',
   frameSize: 10,
 };
@@ -87,72 +87,77 @@ Component({
 
   lifetimes: {
     attached() {
-      this._recorder = wx.getRecorderManager();
-      this._audio = wx.createInnerAudioContext();
-      this._timer = null;
-      this._pcmFrames = [];
-      this._frameCount = 0;
-      this._metro = null;
-
-      this._recorder.onStart(() => {
+      try {
+        this._recorder = wx.getRecorderManager();
+        this._audio = wx.createInnerAudioContext();
+        this._timer = null;
         this._pcmFrames = [];
         this._frameCount = 0;
-        this._startTimer();
-        this._startMetronome();
-      });
+        this._metro = null;
 
-      this._recorder.onStop((res) => {
-        this._stopTimer();
-        this._stopMetronome();
-        setTimeout(() => {
-          this._assembleAndSaveWav().then((wavPath) => {
-            const finalPath = wavPath || res.tempFilePath;
-            console.log('[vocal-recorder] 录音完成, 路径:', finalPath, '帧数:', this._pcmFrames.length);
-            this.setData({ state: 'recorded', tempFilePath: finalPath, hasRecording: true });
-            this.triggerEvent('recordcomplete', {
-              tempFilePath: finalPath,
-              durationMs: this.data.recordTime * 1000,
-            });
-          });
-        }, 300);
-      });
+        this._recorder.onStart(() => {
+          this._pcmFrames = [];
+          this._frameCount = 0;
+          this._startTimer();
+          this._startMetronome();
+        });
 
-      this._recorder.onError((err) => {
-        this._stopTimer();
-        this._stopMetronome();
-        this.setData({ state: 'idle' });
-        wx.showToast({ title: '录音失败，请重试', icon: 'none' });
-        console.error('[vocal-recorder]', err);
-      });
-
-      this._audio.onEnded(() => {
-        this.setData({ state: 'recorded' });
-      });
-
-      this._audio.onError((err) => {
-        wx.showToast({ title: '播放失败', icon: 'none' });
-        console.error('[vocal-recorder] audio', err);
-      });
-
-      this._recorder.onFrameRecorded((res) => {
-        this._pcmFrames.push(res.frameBuffer);
-        this._frameCount++;
-
-        if (this.data.enablePitch) {
-          if (this._frameCount % 2 !== 0) return;
-          try {
-            const result = detectF0(res.frameBuffer);
-            if (result) {
-              this.triggerEvent('pitch', {
-                time: this.data.recordTime * 1000 + (this._frameCount * 23),
-                midi: result.midi,
-                voiced: result.voiced,
-                f0: result.f0,
+        this._recorder.onStop((res) => {
+          this._stopTimer();
+          this._stopMetronome();
+          setTimeout(() => {
+            this._assembleAndSaveWav().then((wavPath) => {
+              const finalPath = wavPath || res.tempFilePath;
+              console.log('[vocal-recorder] 录音完成, 路径:', finalPath, '帧数:', this._pcmFrames.length);
+              this.setData({ state: 'recorded', tempFilePath: finalPath, hasRecording: true });
+              this.triggerEvent('recordcomplete', {
+                tempFilePath: finalPath,
+                durationMs: this.data.recordTime * 1000,
               });
-            }
-          } catch (_) {}
-        }
-      });
+            });
+          }, 300);
+        });
+
+        this._recorder.onError((err) => {
+          this._stopTimer();
+          this._stopMetronome();
+          this.setData({ state: 'idle' });
+          wx.showToast({ title: '录音失败，请重试', icon: 'none' });
+          console.error('[vocal-recorder]', err);
+        });
+
+        this._audio.onEnded(() => {
+          this.setData({ state: 'recorded' });
+        });
+
+        this._audio.onError((err) => {
+          wx.showToast({ title: '播放失败', icon: 'none' });
+          console.error('[vocal-recorder] audio', err);
+        });
+
+        this._recorder.onFrameRecorded((res) => {
+          this._pcmFrames.push(res.frameBuffer);
+          this._frameCount++;
+
+          if (this.data.enablePitch) {
+            if (this._frameCount % 2 !== 0) return;
+            try {
+              const result = detectF0(res.frameBuffer);
+              if (result) {
+                this.triggerEvent('pitch', {
+                  time: this.data.recordTime * 1000 + (this._frameCount * 23),
+                  midi: result.midi,
+                  voiced: result.voiced,
+                  f0: result.f0,
+                });
+              }
+            } catch (_) {}
+          }
+        });
+
+      } catch (err) {
+        console.error('[vocal-recorder] attached 初始化异常:', err);
+      }
     },
 
     detached() {
@@ -304,7 +309,7 @@ Component({
       if (frames.length === 0) return '';
 
       try {
-        const wavBuf = assembleWav(frames, 11025, 1);
+        const wavBuf = assembleWav(frames, 22050, 1);
         const fs = wx.getFileSystemManager();
         const wavPath = `${wx.env.USER_DATA_PATH}/vocal_${Date.now()}.wav`;
         fs.writeFileSync(wavPath, wavBuf);
