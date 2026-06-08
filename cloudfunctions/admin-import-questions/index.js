@@ -296,6 +296,66 @@ async function importPapers(papers, upsert) {
   return { imported, updated, skipped, failed, errors };
 }
 
+/** 一键修复：从已有图片记录提取 cloud:// 前缀，批量补全空白 scoreImageUrl */
+async function recoverVocalImageUrls(collection) {
+  // 1. 找任意一个有有效 cloud:// 链接的视唱题，提取前缀
+  const sample = await collection
+    .where({
+      subject: 'sight_singing',
+    })
+    .limit(100)
+    .get();
+
+  let prefix = null;
+  for (const doc of sample.data) {
+    const url = doc.scoreImageUrl || '';
+    const m = url.match(/^(cloud:\/\/[^/]+\/)/);
+    if (m) {
+      prefix = m[1];
+      break;
+    }
+  }
+
+  if (!prefix) {
+    return { error: '未找到任何有效 cloud:// 图片链接，请先导入至少一道 asset 批次' };
+  }
+
+  // 2. 找出所有 scoreImageUrl 为空的视唱题
+  const allVocal = await collection
+    .where({ subject: 'sight_singing' })
+    .limit(200)
+    .get();
+
+  const needFix = allVocal.data.filter(
+    (doc) => !doc.scoreImageUrl || !doc.scoreImageUrl.startsWith('cloud://')
+  );
+
+  if (!needFix.length) {
+    return { message: '所有题目已有有效 scoreImageUrl，无需修复', fixed: 0 };
+  }
+
+  // 3. 逐个更新
+  let fixed = 0;
+  const failed = [];
+  for (const doc of needFix) {
+    const fileID = prefix + 'vocal/scores/' + doc.id + '.png';
+    try {
+      await collection.doc(doc._id).update({
+        data: {
+          scoreImageUrl: fileID,
+          imageUrl: fileID,
+          updatedAt: db.serverDate(),
+        },
+      });
+      fixed++;
+    } catch (err) {
+      failed.push({ id: doc.id, reason: err.message || err.errMsg });
+    }
+  }
+
+  return { fixed, total: needFix.length, prefix, failed: failed.slice(0, 10) };
+}
+
 exports.main = async (event) => {
   try {
     const questions = event.questions;
@@ -308,6 +368,12 @@ exports.main = async (event) => {
     const doCleanup = !!event.cleanupMalformedImports;
 
     const result = { source: source || 'unknown', upsert: upsert, uploadAssets: uploadAssets };
+
+    if (event.recoverVocalImageUrls) {
+      const recRes = await recoverVocalImageUrls(db.collection('questions'));
+      result.recover = recRes;
+      return { code: 0, data: result };
+    }
 
     if (doCleanup) {
       const cleanRes = await cleanupMalformedImports(db.collection('questions'));
