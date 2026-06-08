@@ -24,18 +24,53 @@ Page({
     enableMetronome: true,  // 录制中节拍器开关
     practiceTempo: 60,      // 练习速度（用户可调）
     originalTempo: 60,      // 原始速度（切题恢复）
+    checkMode: false,       // 检查模式：列出全部题目图片状态
+    checkList: [],          // 检查模式题目列表
+    checking: false,        // 正在加载检查列表
   },
 
   onLoad(options) {
     const topicId = options.topicId || '';
     const paperId = options.paperId || '';
-    this.setData({ topicId, paperId });
+    const checkMode = options.check === '1';
+    this.setData({ topicId, paperId, checkMode });
 
-    if (paperId) {
+    if (checkMode) {
+      this.loadCheckList();
+    } else if (paperId) {
       this.loadPaperQuestions(paperId);
     } else {
       this.loadTopicQuestions();
     }
+  },
+
+  /** 检查模式：加载全部视唱题图片状态 */
+  async loadCheckList() {
+    this.setData({ checking: true });
+    try {
+      const res = await callCloud('admin-import-questions', { listVocalStatus: true });
+      const data = (res && res.data) || res || {};
+      const items = data.items || [];
+      // 按 ID 排序
+      items.sort((a, b) => a.id.localeCompare(b.id));
+      this.setData({ checkList: items, checking: false, loading: false });
+    } catch (err) {
+      console.error('[vocal-practice] loadCheckList 失败:', err);
+      this.setData({ checking: false, loading: false });
+    }
+  },
+
+  /** 检查模式：点击某题查看详情 */
+  onCheckItemTap(e) {
+    const id = e.currentTarget.dataset.id;
+    const idx = parseInt(e.currentTarget.dataset.index);
+    this.setData({ checkMode: false, currentIndex: idx, questions: this.data.checkList, loading: true });
+    this.loadQuestionDetail(id);
+  },
+
+  /** 返回检查列表 */
+  backToCheckList() {
+    this.setData({ checkMode: true, question: null, autoScore: null, tempFilePath: '', loading: false });
   },
 
   /** 从试卷加载题目 */

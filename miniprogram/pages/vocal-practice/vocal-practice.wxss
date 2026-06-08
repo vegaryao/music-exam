@@ -2,6 +2,74 @@
   padding-bottom: 60rpx;
 }
 
+/* 检查模式 */
+.check-header {
+  padding: 24rpx 32rpx 12rpx;
+  text-align: center;
+}
+.check-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+.check-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+.check-list {
+  height: 85vh;
+  padding: 0 16rpx;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  margin: 8rpx 0;
+  border-radius: 12rpx;
+  background: #f9f9f9;
+  font-size: 26rpx;
+}
+.check-item.ok {
+  border-left: 6rpx solid #4caf50;
+}
+.check-item.fail {
+  border-left: 6rpx solid #f44336;
+  background: #fff0f0;
+}
+.check-icon {
+  font-size: 36rpx;
+  width: 48rpx;
+  text-align: center;
+  color: #4caf50;
+}
+.check-item.fail .check-icon {
+  color: #f44336;
+}
+.check-id {
+  font-weight: 600;
+  margin-right: 16rpx;
+  min-width: 160rpx;
+  color: #333;
+}
+.check-stem {
+  color: #666;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.check-back-bar {
+  padding: 12rpx 24rpx;
+}
+.btn-check-back {
+  font-size: 24rpx;
+  color: #1a5f4a;
+  border: 1px solid #1a5f4a;
+  background: #fff;
+}
+
 .loading-wrap {
   display: flex;
   justify-content: center;

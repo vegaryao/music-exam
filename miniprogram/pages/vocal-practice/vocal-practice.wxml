@@ -1,5 +1,33 @@
 <view class="container">
-  <!-- 加载中 -->
+  <!-- 检查模式：全部题目图片状态清单 -->
+  <block wx:if="{{checkMode}}">
+    <view class="check-header">
+      <text class="check-title">视唱题库检查（共 {{checkList.length}} 题）</text>
+      <text class="check-hint">点击可查看谱面详情</text>
+    </view>
+    <scroll-view class="check-list" scroll-y enhanced show-scrollbar="{{true}}">
+      <view
+        class="check-item {{item.hasImage ? 'ok' : 'fail'}}"
+        wx:for="{{checkList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+        bindtap="onCheckItemTap"
+      >
+        <text class="check-icon">{{item.hasImage ? '✓' : '✗'}}</text>
+        <text class="check-id">{{item.id}}</text>
+        <text class="check-stem">{{item.stem}}</text>
+      </view>
+    </scroll-view>
+  </block>
+
+  <!-- 正常练习模式 -->
+  <block wx:elif="{{!checkMode}}">
+  <!-- 检查模式返回按钮 -->
+  <view class="check-back-bar" wx:if="{{checkList.length > 0 && !loading && !checkMode}}">
+    <button class="btn-check-back" bindtap="backToCheckList" size="mini">← 返回列表</button>
+  </view>
+
   <view class="loading-wrap" wx:if="{{loading}}">
     <view class="loading-text">加载视唱题目…</view>
   </view>
@@ -89,5 +117,6 @@
       bind:retry="retryPractice"
       bind:next="nextQuestion"
     />
+  </block>
   </block>
 </view>

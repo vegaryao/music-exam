@@ -372,6 +372,26 @@ exports.main = async (event) => {
 
     const result = { source: source || 'unknown', upsert: upsert, uploadAssets: uploadAssets };
 
+    if (event.listVocalStatus) {
+      const { data } = await db.collection('questions')
+        .where({ subject: 'sight_singing' })
+        .field({ id: true, stem: true, scoreImageUrl: true })
+        .limit(200)
+        .get();
+      return {
+        code: 0,
+        data: {
+          total: data.length,
+          items: data.map(d => ({
+            id: d.id,
+            stem: d.stem,
+            hasImage: !!(d.scoreImageUrl && d.scoreImageUrl.startsWith('cloud://')),
+            scoreImageUrl: d.scoreImageUrl || '',
+          })),
+        },
+      };
+    }
+
     if (event.recoverVocalImageUrls) {
       const recRes = await recoverVocalImageUrls(db.collection('questions'));
       result.recover = recRes;
