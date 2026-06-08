@@ -298,21 +298,23 @@ async function importPapers(papers, upsert) {
 
 /** 一键修复：从已有图片记录提取 cloud:// 前缀，批量补全空白 scoreImageUrl */
 async function recoverVocalImageUrls(collection) {
-  // 1. 找任意一个有有效 cloud:// 链接的视唱题，提取前缀
-  const sample = await collection
-    .where({
-      subject: 'sight_singing',
-    })
-    .limit(100)
+  // 1. 一次查询获取所有视唱题，同时找前缀和待修复列表
+  const { data: allVocal } = await collection
+    .where({ subject: 'sight_singing' })
+    .limit(200)
     .get();
 
   let prefix = null;
-  for (const doc of sample.data) {
+  const needFix = [];
+
+  for (const doc of allVocal) {
     const url = doc.scoreImageUrl || '';
-    const m = url.match(/^(cloud:\/\/[^/]+\/)/);
-    if (m) {
-      prefix = m[1];
-      break;
+    if (!prefix && url.startsWith('cloud://')) {
+      const m = url.match(/^(cloud:\/\/[^/]+\/)/);
+      if (m) prefix = m[1];
+    }
+    if (!url.startsWith('cloud://')) {
+      needFix.push(doc);
     }
   }
 
@@ -320,36 +322,37 @@ async function recoverVocalImageUrls(collection) {
     return { error: '未找到任何有效 cloud:// 图片链接，请先导入至少一道 asset 批次' };
   }
 
-  // 2. 找出所有 scoreImageUrl 为空的视唱题
-  const allVocal = await collection
-    .where({ subject: 'sight_singing' })
-    .limit(200)
-    .get();
-
-  const needFix = allVocal.data.filter(
-    (doc) => !doc.scoreImageUrl || !doc.scoreImageUrl.startsWith('cloud://')
-  );
-
   if (!needFix.length) {
     return { message: '所有题目已有有效 scoreImageUrl，无需修复', fixed: 0 };
   }
 
-  // 3. 逐个更新
+  // 2. 分批并行更新（每批 10 个并发，避免超 DB 限制）
+  const BATCH = 10;
   let fixed = 0;
   const failed = [];
-  for (const doc of needFix) {
-    const fileID = prefix + 'vocal/scores/' + doc.id + '.png';
-    try {
-      await collection.doc(doc._id).update({
-        data: {
-          scoreImageUrl: fileID,
-          imageUrl: fileID,
-          updatedAt: db.serverDate(),
-        },
-      });
-      fixed++;
-    } catch (err) {
-      failed.push({ id: doc.id, reason: err.message || err.errMsg });
+
+  for (let i = 0; i < needFix.length; i += BATCH) {
+    const batch = needFix.slice(i, i + BATCH);
+    const results = await Promise.all(
+      batch.map(async (doc) => {
+        const fileID = prefix + 'vocal/scores/' + doc.id + '.png';
+        try {
+          await collection.doc(doc._id).update({
+            data: {
+              scoreImageUrl: fileID,
+              imageUrl: fileID,
+              updatedAt: db.serverDate(),
+            },
+          });
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, id: doc.id, reason: err.message || err.errMsg };
+        }
+      })
+    );
+    for (const r of results) {
+      if (r.ok) fixed++;
+      else failed.push({ id: r.id, reason: r.reason });
     }
   }
 
