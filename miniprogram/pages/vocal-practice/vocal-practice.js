@@ -100,7 +100,7 @@ Page({
         subject: 'sight_singing',
         topicId: this.data.topicId || undefined,
         page: 1,
-        pageSize: 10,
+        pageSize: 100,
       });
       const list = result && result.list ? result.list : [];
       if (!list.length) {
