@@ -1,3 +1,4 @@
+<nav-bar title="教师工作台" showBack="{{true}}"></nav-bar>
 <view class="container">
   <view class="header">
     <view class="greeting">{{userName}}，下午好</view>
@@ -6,19 +7,19 @@
 
   <view class="menu-grid">
     <view class="menu-card" bindtap="goClasses">
-      <view class="menu-icon">📊</view>
+      <view class="menu-icon">◈</view>
       <view class="menu-title">班级统计</view>
       <view class="menu-desc">查看学生完成情况</view>
     </view>
 
     <view class="menu-card" bindtap="goAssign">
-      <view class="menu-icon">📝</view>
+      <view class="menu-icon">✎</view>
       <view class="menu-title">布置作业</view>
       <view class="menu-desc">选试卷、设截止时间</view>
     </view>
 
     <view class="menu-card" bindtap="goVocalReview">
-      <view class="menu-icon">🎤</view>
+      <view class="menu-icon">♪</view>
       <view class="menu-title">视唱回放</view>
       <view class="menu-desc">听录音 · 看评分</view>
     </view>

@@ -1,3 +1,4 @@
+<nav-bar title="视唱练习" showBack="{{true}}"></nav-bar>
 <view class="container">
   <view class="header">
     <view class="title">视唱练习</view>

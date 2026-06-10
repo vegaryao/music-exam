@@ -7,8 +7,8 @@
 
 .type-tag {
   font-size: 22rpx;
-  color: #1a5f4a;
-  background: #e8f4ef;
+  color: #BC95C6;
+  background: #F5F0F7;
   padding: 4rpx 16rpx;
   border-radius: 8rpx;
 }
@@ -64,8 +64,8 @@
 }
 
 .option.selected {
-  border-color: #1a5f4a;
-  background: #eef7f3;
+  border-color: #BC95C6;
+  background: #F5F0F7;
   box-shadow: 0 2rpx 12rpx rgba(26, 95, 74, 0.12);
 }
 

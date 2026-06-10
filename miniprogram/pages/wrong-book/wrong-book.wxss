@@ -20,8 +20,8 @@
 
 .wb-tag {
   font-size: 22rpx;
-  color: #1a5f4a;
-  background: #e8f4ef;
+  color: #BC95C6;
+  background: #F5F0F7;
   padding: 2rpx 12rpx;
   border-radius: 6rpx;
   flex-shrink: 0;
@@ -114,7 +114,7 @@
 
 .label { color: #888; }
 
-.value { font-weight: 600; color: #1a5f4a; }
+.value { font-weight: 600; color: #BC95C6; }
 
 .analysis-text {
   color: #555;

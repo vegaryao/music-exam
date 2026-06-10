@@ -1,30 +1,36 @@
 /* ========== 设计令牌 ========== */
 page {
-  --color-primary: #1a5f4a;
-  --color-primary-light: #2e8b6e;
-  --color-primary-dark: #134a3a;
-  --color-primary-bg: rgba(26, 95, 74, 0.08);
-  --color-text: #333333;
-  --color-text-secondary: #666666;
-  --color-text-muted: #999999;
-  --color-border: #e8e8e8;
-  --color-danger: #c0392b;
-  --color-danger-bg: #fdecea;
-  --color-surface: #ffffff;
-  --color-page-bg: #f5f6f8;
-  --radius-sm: 12rpx;
-  --radius-md: 16rpx;
-  --radius-lg: 24rpx;
+  --color-primary: #BC95C6;
+  --color-primary-light: #CEAFD6;
+  --color-primary-dark: #9B74A8;
+  --color-primary-bg: rgba(188, 149, 198, 0.08);
+  --color-accent-teal: #7DC4CC;
+  --color-accent-yellow: #FBBF24;
+  --color-accent-blue: #6366F1;
+  --color-accent-green: #7DC4CC;
+  --color-accent-purple: #BC95C6;
+  --color-text: #3D3648;
+  --color-text-secondary: #7B6F88;
+  --color-text-muted: #B0A4BC;
+  --color-border: #E8E2ED;
+  --color-danger: #E74C3C;
+  --color-danger-bg: #FDECEA;
+  --color-surface: #FFFFFF;
+  --color-page-bg: #F2F0F5;
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
   --radius-pill: 999rpx;
-  --shadow-btn: 0 8rpx 20rpx rgba(26, 95, 74, 0.22);
-  --shadow-card: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  --shadow-btn: 0 8rpx 28rpx rgba(188, 149, 198, 0.35);
+  --shadow-card: 0 4rpx 20rpx rgba(80, 60, 100, 0.06);
   --btn-height: 96rpx;
   --btn-height-sm: 64rpx;
   --btn-height-mini: 56rpx;
 
   font-size: 28rpx;
   color: var(--color-text);
-  background: var(--color-page-bg);
+  background: linear-gradient(160deg, rgba(188, 149, 198, 0.18) 0%, rgba(125, 196, 204, 0.14) 100%);
+  background-attachment: fixed;
 }
 
 .container {
@@ -37,52 +43,74 @@ page {
   padding: 24rpx;
   margin-bottom: 24rpx;
   box-shadow: var(--shadow-card);
+  border: 2rpx solid var(--color-border);
 }
 
 /* ========== 品牌头图 ========== */
 .hero-card {
-  background: linear-gradient(135deg, #1a5f4a, #2e8b6e);
-  border-radius: 20rpx;
-  padding: 48rpx 36rpx;
+  background: linear-gradient(160deg, #BC95C6 0%, #C5A3D4 30%, #92C9CF 70%, #7DC4CC 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 36rpx 40rpx;
   margin-bottom: 32rpx;
   color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-notes {
+  font-size: 36rpx;
+  letter-spacing: 16rpx;
+  opacity: 0.35;
+  margin-bottom: 16rpx;
 }
 
 .hero-title {
-  font-size: 40rpx;
-  font-weight: 700;
+  font-size: 42rpx;
+  font-weight: 800;
   margin-bottom: 8rpx;
+  letter-spacing: 2rpx;
 }
 
 .hero-subtitle {
   font-size: 26rpx;
-  opacity: 0.85;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.hero-sparkles {
+  font-size: 28rpx;
+  letter-spacing: 12rpx;
+  opacity: 0.35;
+  margin-top: 16rpx;
 }
 
 /* ========== 页面标题 ========== */
 .page-header {
   text-align: center;
-  padding: 40rpx 0 32rpx;
+  padding: 32rpx 0 28rpx;
 }
 
 .page-title {
   font-size: 40rpx;
-  font-weight: 700;
-  color: #1a5f4a;
+  font-weight: 800;
+  color: var(--color-primary);
   margin-bottom: 8rpx;
 }
 
 .page-subtitle {
   font-size: 26rpx;
-  color: #999;
+  color: var(--color-text-secondary);
 }
 
 /* ========== 区块标题 ========== */
 .section-title {
   font-size: 30rpx;
-  font-weight: 600;
-  color: #333;
+  font-weight: 700;
+  color: var(--color-text);
   margin-bottom: 16rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid var(--color-accent-teal);
 }
 
 /* ========== 列表项（icon + 文字 + 箭头） ========== */
@@ -94,12 +122,49 @@ page {
   padding: 24rpx;
   margin-bottom: 16rpx;
   box-shadow: var(--shadow-card);
+  border: 2rpx solid var(--color-border);
+  border-left: 8rpx solid var(--color-primary-light);
+  transition: transform 0.15s;
 }
 
 .list-item-icon {
   margin-right: 20rpx;
   flex-shrink: 0;
   font-size: 40rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  border: 3rpx solid;
+  box-shadow: 0 4rpx 0 rgba(0,0,0,0.08);
+  font-weight: 700;
+}
+
+/* 图标色板 */
+.ico-theory {
+  background: #EEF2FB;
+  border-color: #6190E8;
+  color: #6190E8;
+}
+
+.ico-vocal {
+  background: #E8F8F5;
+  border-color: #7DC4CC;
+  color: #5BAFB8;
+}
+
+.ico-person {
+  background: #F5F0F7;
+  border-color: #BC95C6;
+  color: #9B74A8;
+}
+
+.ico-assign {
+  background: #FFF8ED;
+  border-color: #FBBF24;
+  color: #D4A017;
 }
 
 .list-item-body {
@@ -108,44 +173,50 @@ page {
 
 .list-item-title {
   font-size: 30rpx;
-  font-weight: 600;
-  color: #333;
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .list-item-desc {
   font-size: 24rpx;
-  color: #999;
+  color: var(--color-text-secondary);
   margin-top: 4rpx;
 }
 
 .list-item-arrow {
   font-size: 36rpx;
-  color: #ccc;
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 
-/* ========== CTA 列表项（绿色渐变，如随机练习入口） ========== */
+/* ========== CTA 列表项 ========== */
 .list-item-cta {
-  background: linear-gradient(135deg, #1a5f4a, #2e8b6e);
+  background: linear-gradient(135deg, #BC95C6, #7DC4CC);
   color: #fff;
+  border: none;
+  border-left: 8rpx solid rgba(255,255,255,0.3);
+}
+
+.list-item-cta .list-item-icon {
+  background: rgba(255,255,255,0.2);
 }
 
 .list-item-cta .list-item-title { color: #fff; }
-.list-item-cta .list-item-desc { color: rgba(255,255,255,0.8); }
+.list-item-cta .list-item-desc { color: rgba(255,255,255,0.85); }
 .list-item-cta .list-item-arrow { color: rgba(255,255,255,0.7); }
 
 /* ========== 空态 / 加载态 ========== */
 .empty {
   text-align: center;
-  padding: 80rpx 0;
-  color: #999;
+  padding: 100rpx 0;
+  color: var(--color-text-muted);
   font-size: 28rpx;
 }
 
 .loading {
   text-align: center;
-  padding: 80rpx 0;
-  color: #999;
+  padding: 100rpx 0;
+  color: var(--color-text-muted);
   font-size: 28rpx;
 }
 
@@ -155,7 +226,7 @@ button {
   padding: 0;
   line-height: 1.4;
   font-size: 30rpx;
-  font-weight: 600;
+  font-weight: 700;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -171,13 +242,13 @@ button::after {
 navigator.btn-primary {
   min-height: var(--btn-height);
   padding: 0 40rpx;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, #BC95C6 0%, #7DC4CC 100%);
   color: #ffffff;
   border-radius: var(--radius-pill);
   border: none;
   box-shadow: var(--shadow-btn);
   font-size: 32rpx;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
 }
 
@@ -190,15 +261,15 @@ navigator.btn-primary {
 
 .btn-primary:active,
 navigator.btn-primary:active {
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
-  box-shadow: 0 4rpx 12rpx rgba(26, 95, 74, 0.18);
-  transform: scale(0.98);
+  background: linear-gradient(135deg, #9B74A8 0%, #BC95C6 100%);
+  box-shadow: 0 4rpx 16rpx rgba(188, 149, 198, 0.3);
+  transform: scale(0.97);
 }
 
 .btn-primary[disabled],
 .btn-primary.button-hover-disabled {
-  background: #a8c4b8 !important;
-  color: rgba(255, 255, 255, 0.9) !important;
+  background: #DDCFE3 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
   box-shadow: none !important;
   transform: none !important;
 }
@@ -209,10 +280,10 @@ navigator.btn-primary:active {
   padding: 0 40rpx;
   background: var(--color-surface);
   color: var(--color-primary);
-  border: 2rpx solid var(--color-primary) !important;
+  border: 3rpx solid var(--color-primary) !important;
   border-radius: var(--radius-pill);
   font-size: 30rpx;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn-outline:active {
@@ -224,58 +295,58 @@ navigator.btn-primary:active {
 .btn-nav {
   min-height: var(--btn-height-sm);
   padding: 0 32rpx;
-  background: #f0f2f1;
+  background: #F5F0F7;
   color: var(--color-text);
   border-radius: var(--radius-pill);
   border: none;
   font-size: 28rpx;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .btn-nav:active,
 .btn-secondary:active {
-  background: #e4e8e6;
+  background: #ECE2F0;
 }
 
 .btn-nav[disabled],
 .btn-secondary[disabled] {
   opacity: 0.45;
-  background: #f0f2f1 !important;
+  background: #F5F0F7 !important;
 }
 
-/* ========== 提交 / 强调（练习页、模考） ========== */
+/* ========== 提交 / 强调按钮 ========== */
 .btn-submit,
 .btn-final-submit {
   min-height: var(--btn-height);
   padding: 0 48rpx;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, #BC95C6 0%, #7DC4CC 100%);
   color: #ffffff;
   border-radius: var(--radius-pill);
   border: none;
   box-shadow: var(--shadow-btn);
   font-size: 30rpx;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn-submit:active,
 .btn-final-submit:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-submit[disabled],
 .btn-final-submit[disabled] {
-  background: #a8c4b8 !important;
+  background: #DDCFE3 !important;
   box-shadow: none !important;
 }
 
-/* ========== 小号 / 迷你 ========== */
+/* ========== 小号 / 迷你按钮 ========== */
 .btn-sm,
 .btn-submit-top,
 .btn-check-back {
   min-height: var(--btn-height-mini) !important;
   padding: 0 28rpx !important;
   font-size: 24rpx !important;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--radius-pill) !important;
   line-height: 1.2 !important;
 }
@@ -291,13 +362,13 @@ navigator.btn-primary:active {
   background: var(--color-primary) !important;
   color: #fff !important;
   border: none !important;
-  box-shadow: 0 4rpx 12rpx rgba(26, 95, 74, 0.2);
+  box-shadow: 0 4rpx 16rpx rgba(188, 149, 198, 0.3);
 }
 
 .btn-check-back {
   background: var(--color-surface) !important;
   color: var(--color-primary) !important;
-  border: 2rpx solid var(--color-primary) !important;
+  border: 3rpx solid var(--color-primary) !important;
 }
 
 .btn-sm.btn-danger,
@@ -313,10 +384,10 @@ navigator.btn-primary:active {
   background: var(--color-primary);
   color: #fff;
   font-size: 24rpx;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--radius-pill);
   border: none;
-  box-shadow: 0 4rpx 12rpx rgba(26, 95, 74, 0.18);
+  box-shadow: 0 4rpx 16rpx rgba(188, 149, 198, 0.25);
 }
 
 /* ========== 通栏 ========== */
@@ -333,8 +404,8 @@ navigator.btn-primary:active {
   padding: 16rpx 36rpx;
   color: var(--color-primary);
   background: transparent;
-  border: 2rpx solid var(--color-primary);
+  border: 3rpx solid var(--color-primary);
   border-radius: var(--radius-pill);
   font-size: 28rpx;
-  font-weight: 500;
+  font-weight: 600;
 }

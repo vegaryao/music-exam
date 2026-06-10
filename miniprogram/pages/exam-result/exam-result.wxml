@@ -1,3 +1,4 @@
+<nav-bar title="成绩" showBack="{{true}}"></nav-bar>
 <wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container" wx:if="{{!loading}}">
   <!-- 分数概览 -->

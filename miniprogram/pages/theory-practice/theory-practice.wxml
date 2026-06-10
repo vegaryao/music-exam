@@ -1,3 +1,4 @@
+<nav-bar title="乐理练习" showBack="{{true}}"></nav-bar>
 <wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container" wx:if="{{!loading && questions.length}}">
   <!-- 进度 -->

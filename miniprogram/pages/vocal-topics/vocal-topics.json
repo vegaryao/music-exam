@@ -1,1 +1,5 @@
-{ "navigationBarTitleText": "视唱练习" }
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar"
+  }
+}

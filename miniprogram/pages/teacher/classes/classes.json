@@ -1,1 +1,5 @@
-{ "navigationBarTitleText": "班级" }
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar"
+  }
+}

@@ -1,1 +1,5 @@
-{ "navigationBarTitleText": "布置作业" }
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar"
+  }
+}

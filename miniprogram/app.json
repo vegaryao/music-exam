@@ -16,14 +16,15 @@
     "pages/teacher/vocal-review/vocal-review"
   ],
   "window": {
+    "navigationStyle": "custom",
     "navigationBarTitleText": "音乐联考习题宝典",
-    "navigationBarBackgroundColor": "#1a5f4a",
+    "navigationBarBackgroundColor": "#9B74A8",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#f5f5f5"
+    "backgroundColor": "#F5F2F7"
   },
   "tabBar": {
     "color": "#666666",
-    "selectedColor": "#1a5f4a",
+    "selectedColor": "#BC95C6",
     "backgroundColor": "#ffffff",
     "list": [
       {

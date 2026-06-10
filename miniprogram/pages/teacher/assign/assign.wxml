@@ -1,3 +1,4 @@
+<nav-bar title="布置作业" showBack="{{true}}"></nav-bar>
 <view class="container" wx:if="{{!loading}}">
   <view class="title">布置新作业</view>
 

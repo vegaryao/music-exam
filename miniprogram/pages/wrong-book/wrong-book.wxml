@@ -1,3 +1,4 @@
+<nav-bar title="错题本" showBack="{{true}}"></nav-bar>
 <wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container">
   <view class="header" wx:if="{{!loading && total > 0}}">
@@ -46,7 +47,7 @@
 
   <!-- 空态 -->
   <view class="empty" wx:if="{{!loading && !list.length}}">
-    <view class="empty-icon">📖</view>
+    <view class="empty-icon">◈</view>
     <view class="empty-text">错题本为空</view>
     <view class="empty-desc">继续练习，答错的题目会自动加入</view>
     <navigator url="/pages/theory-topics/theory-topics" class="btn-primary">去练习</navigator>

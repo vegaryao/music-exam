@@ -1,1 +1,5 @@
-{ "navigationBarTitleText": "音乐联考习题宝典" }
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar"
+  }
+}

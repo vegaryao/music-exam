@@ -1,8 +1,9 @@
+<nav-bar title="我的" showBack="{{false}}"></nav-bar>
 <wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container">
   <!-- 用户信息 -->
   <view class="user-card card">
-    <view class="avatar">🙋</view>
+    <view class="avatar ico-person">♪</view>
     <view class="user-info">
       <view class="user-name">{{user.realName || '未设置姓名'}}</view>
       <view class="user-role">{{roleText}}</view>

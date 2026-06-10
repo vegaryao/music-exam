@@ -1,0 +1,10 @@
+<view class="nav-wrap" style="height: {{statusBarHeight + 44}}px;">
+  <view class="nav-fixed" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" wx:if="{{showBack}}" bindtap="onBack">
+        <text class="nav-back-icon">‹</text>
+      </view>
+      <view class="nav-title">{{title}}</view>
+    </view>
+  </view>
+</view>

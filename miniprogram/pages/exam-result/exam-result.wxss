@@ -19,7 +19,7 @@
 .score-main {
   font-size: 96rpx;
   font-weight: 800;
-  color: #1a5f4a;
+  color: #BC95C6;
   line-height: 1;
 }
 
@@ -63,7 +63,7 @@
 
 .review-num {
   font-weight: 600;
-  color: #1a5f4a;
+  color: #BC95C6;
   flex-shrink: 0;
 }
 

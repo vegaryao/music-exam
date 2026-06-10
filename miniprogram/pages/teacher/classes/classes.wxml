@@ -1,3 +1,4 @@
+<nav-bar title="班级" showBack="{{true}}"></nav-bar>
 <view class="container">
   <view class="title">所辖班级</view>
 

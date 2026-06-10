@@ -44,7 +44,7 @@
 
   <!-- 录制完成 -->
   <view class="recorder-done" wx:if="{{state === 'recorded' || state === 'playing'}}">
-    <view class="done-icon">{{state === 'playing' ? '🔊' : '✅'}}</view>
+    <view class="done-icon">{{state === 'playing' ? '◉' : '✓'}}</view>
     <view class="done-text">{{state === 'playing' ? '播放中…' : '录制完成'}}</view>
     <view class="done-time">时长 {{recordTimeText}}</view>
   </view>
@@ -58,7 +58,7 @@
       disabled="{{disabled}}"
       bindtap="startRecord"
     >
-      <text class="btn-icon">🎤</text>
+      <text class="btn-icon">●</text>
       <text>开始视唱</text>
     </button>
 
@@ -77,7 +77,7 @@
       class="btn-record btn-record-stop"
       bindtap="stopRecord"
     >
-      <text class="btn-icon">⏹</text>
+      <text class="btn-icon">■</text>
       <text>完成录制</text>
     </button>
 
@@ -88,7 +88,7 @@
         class="btn-record btn-record-play"
         bindtap="playRecord"
       >
-        <text class="btn-icon">▶</text>
+        <text class="btn-icon">►</text>
         <text>试听</text>
       </button>
       <button
@@ -96,11 +96,11 @@
         class="btn-record btn-record-stop-play"
         bindtap="stopPlay"
       >
-        <text class="btn-icon">⏸</text>
+        <text class="btn-icon">❚❚</text>
         <text>停止</text>
       </button>
       <button class="btn-record btn-record-retry" bindtap="resetRecord">
-        <text class="btn-icon">🔄</text>
+        <text class="btn-icon">⟳</text>
         <text>重录</text>
       </button>
     </view>

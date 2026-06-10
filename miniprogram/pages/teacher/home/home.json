@@ -1,1 +1,5 @@
-{ "navigationBarTitleText": "教师工作台" }
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar"
+  }
+}

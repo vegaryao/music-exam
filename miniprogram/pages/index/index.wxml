@@ -1,13 +1,16 @@
+<nav-bar title="音乐联考习题宝典" showBack="{{false}}"></nav-bar>
 <view class="container">
   <!-- 头部 -->
   <view class="hero-card">
+    <view class="hero-notes">♪ ♫ ♬ ♩</view>
     <view class="hero-title">音乐联考习题宝典</view>
     <view class="hero-subtitle">乐理 · 视唱 · 智能练习</view>
+    <view class="hero-sparkles">✦ ♪ ✦</view>
   </view>
 
   <!-- 待完成作业 -->
   <view class="card section" wx:if="{{assignments.length}}">
-    <view class="section-title">📋 待完成作业</view>
+    <view class="section-title">◆ 待完成作业</view>
     <navigator
       wx:for="{{assignments}}"
       wx:key="id"
@@ -26,7 +29,7 @@
     </view>
 
     <navigator url="/pages/theory-topics/theory-topics" class="list-item">
-      <view class="list-item-icon">📝</view>
+      <view class="list-item-icon ico-theory">♫</view>
       <view class="list-item-body">
         <view class="list-item-title">乐理练习</view>
         <view class="list-item-desc">选择考点，专项突破</view>
@@ -35,7 +38,7 @@
     </navigator>
 
     <navigator url="/pages/vocal-topics/vocal-topics" class="list-item">
-      <view class="list-item-icon">🎤</view>
+      <view class="list-item-icon ico-vocal">♪</view>
       <view class="list-item-body">
         <view class="list-item-title">视唱练习</view>
         <view class="list-item-desc">看谱录音，智能评分</view>

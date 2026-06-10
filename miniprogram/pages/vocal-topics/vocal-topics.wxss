@@ -6,7 +6,7 @@
 .title {
   font-size: 40rpx;
   font-weight: 700;
-  color: #1a5f4a;
+  color: #BC95C6;
   margin-bottom: 8rpx;
 }
 

@@ -1,3 +1,4 @@
+<nav-bar title="视唱练习" showBack="{{true}}"></nav-bar>
 <view class="container">
   <!-- 检查模式：全部题目图片状态清单 -->
   <block wx:if="{{checkMode}}">
@@ -49,7 +50,7 @@
     <view class="action-section">
       <!-- 标准音 -->
       <view class="ref-tone" bindtap="playReference">
-        <text class="ref-icon">🎵</text>
+        <text class="ref-icon">♪</text>
         <text>播放标准音 a¹</text>
       </view>
 
@@ -57,7 +58,7 @@
       <view class="metro-settings" wx:if="{{question}}">
         <view class="metro-row">
           <text class="metro-label">节拍器</text>
-          <switch checked="{{enableMetronome}}" bindchange="toggleMetronome" color="#1a5f4a" />
+          <switch checked="{{enableMetronome}}" bindchange="toggleMetronome" color="#BC95C6" />
         </view>
         <view class="metro-row">
           <text class="metro-label">速度</text>

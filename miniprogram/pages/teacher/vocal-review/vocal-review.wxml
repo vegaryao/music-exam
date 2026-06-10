@@ -1,3 +1,4 @@
+<nav-bar title="视唱回放" showBack="{{true}}"></nav-bar>
 <view class="container">
   <view class="header">
     <view class="title">视唱回放</view>

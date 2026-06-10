@@ -8,7 +8,7 @@
   display: flex;
   gap: 24rpx;
   padding: 16rpx 24rpx;
-  background: #1a5f4a;
+  background: #BC95C6;
 }
 
 .meta-item {
@@ -52,7 +52,7 @@
 .staff-icon {
   font-size: 120rpx;
   display: block;
-  color: #1a5f4a;
+  color: #BC95C6;
   margin-bottom: 16rpx;
 }
 

@@ -158,7 +158,7 @@ Component({
 
           let headX = leftMargin + 6;
           if (li === 0) {
-            ctx.fillStyle = '#1a5f4a';
+            ctx.fillStyle = '#BC95C6';
             ctx.font = `${Math.round(28 * scale + 8)}px serif`;
             ctx.fillText('𝄞', headX, lineBaseY + sLineSp * 2.3);
             headX += 26;
@@ -218,7 +218,7 @@ Component({
               }
 
               const headR = 3.8 * scale;
-              ctx.fillStyle = '#1a5f4a';
+              ctx.fillStyle = '#BC95C6';
               ctx.beginPath();
               ctx.arc(noteX, noteY, headR, 0, Math.PI * 2);
               ctx.fill();
@@ -226,7 +226,7 @@ Component({
               const stemUp = nStaffY < 4;
               const stemLen = sLineSp * 3.2;
               const stemX = stemUp ? noteX + headR - 0.8 : noteX - headR + 0.8;
-              ctx.strokeStyle = '#1a5f4a';
+              ctx.strokeStyle = '#BC95C6';
               ctx.lineWidth = Math.max(1, 1.3 * scale);
               ctx.beginPath();
               ctx.moveTo(stemX, stemUp ? noteY - stemLen : noteY);

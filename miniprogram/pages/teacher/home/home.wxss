@@ -28,8 +28,20 @@
 }
 
 .menu-icon {
-  font-size: 48rpx;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
   margin-bottom: 16rpx;
+  border-radius: 20rpx;
+  border: 3rpx solid;
+  box-shadow: 0 4rpx 0 rgba(0,0,0,0.08);
+  font-weight: 700;
+  background: #F5F0F7;
+  border-color: #BC95C6;
+  color: #9B74A8;
 }
 
 .menu-title {

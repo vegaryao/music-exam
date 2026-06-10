@@ -1,3 +1,4 @@
+<nav-bar title="乐理练习" showBack="{{true}}"></nav-bar>
 <view class="container">
   <view class="page-header">
     <view class="page-title">乐理练习</view>
@@ -6,7 +7,7 @@
 
   <!-- 随机练习入口 -->
   <view class="list-item list-item-cta" bindtap="goRandomPractice">
-    <view class="list-item-icon" style="font-size:48rpx">🎲</view>
+    <view class="list-item-icon" style="font-size:40rpx">⟳</view>
     <view class="list-item-body">
       <view class="list-item-title">随机练习</view>
       <view class="list-item-desc">从全部考点随机出题</view>
