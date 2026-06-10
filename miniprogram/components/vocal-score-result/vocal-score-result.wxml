@@ -34,7 +34,7 @@
 
   <!-- 操作按钮（可选） -->
   <view class="result-actions" wx:if="{{showActions}}">
-    <button class="btn-action btn-retry" wx:if="{{retriesLeft > 0}}" bindtap="onRetry">再练一次 ({{retriesLeft}})</button>
-    <button class="btn-action btn-next" bindtap="onNext">下一题</button>
+    <button class="btn-secondary btn-action" wx:if="{{retriesLeft > 0}}" bindtap="onRetry">再练一次 ({{retriesLeft}})</button>
+    <button class="btn-primary btn-action" bindtap="onNext">下一题</button>
   </view>
 </view>

@@ -129,22 +129,9 @@
   margin-top: 32rpx;
 }
 
-.btn-action {
+.result-actions .btn-action {
   flex: 1;
-  padding: 20rpx 0;
-  border-radius: 40rpx;
-  font-size: 28rpx;
-  border: none;
-}
-
-.btn-retry {
-  background: #eee;
-  color: #666;
-}
-
-.btn-next {
-  background: #1a5f4a;
-  color: #fff;
+  min-height: var(--btn-height-sm);
 }
 
 /* 紧凑模式（教师端） */

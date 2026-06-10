@@ -1,17 +1,17 @@
 <view class="container">
-  <view class="header">
-    <view class="title">考点练习</view>
-    <view class="subtitle">选择考点进行专项训练</view>
+  <view class="page-header">
+    <view class="page-title">乐理练习</view>
+    <view class="page-subtitle">选择考点进行专项训练</view>
   </view>
 
   <!-- 随机练习入口 -->
-  <view class="card random-card" bindtap="goRandomPractice">
-    <view class="random-icon">🎲</view>
-    <view class="random-info">
-      <view class="random-title">随机练习</view>
-      <view class="random-desc">从全部考点随机出题</view>
+  <view class="list-item list-item-cta" bindtap="goRandomPractice">
+    <view class="list-item-icon" style="font-size:48rpx">🎲</view>
+    <view class="list-item-body">
+      <view class="list-item-title">随机练习</view>
+      <view class="list-item-desc">从全部考点随机出题</view>
     </view>
-    <view class="arrow">›</view>
+    <view class="list-item-arrow">›</view>
   </view>
 
   <!-- 考点列表 -->
@@ -19,17 +19,17 @@
     <view
       wx:for="{{topics}}"
       wx:key="id"
-      class="card topic-item"
+      class="list-item"
       style="border-left: 6rpx solid {{item.meta.color}}"
       data-topic-id="{{item.id}}"
       bindtap="goTopicPractice"
     >
-      <view class="topic-icon" style="background: {{item.meta.color}}">{{item.meta.icon}}</view>
-      <view class="topic-info">
-        <view class="topic-name">{{item.name}}</view>
-        <view class="topic-desc">{{item.meta.desc}}</view>
+      <view class="topic-icon-box" style="background: {{item.meta.color}}">{{item.meta.icon}}</view>
+      <view class="list-item-body">
+        <view class="list-item-title">{{item.name}}</view>
+        <view class="list-item-desc">{{item.meta.desc}}</view>
       </view>
-      <view class="arrow">›</view>
+      <view class="list-item-arrow">›</view>
     </view>
   </view>
 </view>

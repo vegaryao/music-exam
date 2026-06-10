@@ -1,8 +1,8 @@
 <view class="container">
   <!-- 头部 -->
   <view class="hero-card">
-    <view class="hero-title">广东音乐高考</view>
-    <view class="hero-subtitle">乐理 · 视唱 · 机构版</view>
+    <view class="hero-title">音乐联考习题宝典</view>
+    <view class="hero-subtitle">乐理 · 视唱 · 智能练习</view>
   </view>
 
   <!-- 待完成作业 -->
@@ -11,7 +11,7 @@
     <navigator
       wx:for="{{assignments}}"
       wx:key="id"
-      url="{{item.subject === 'sight_singing' ? '/pages/vocal-practice/vocal-practice?paperId=' + item.paperId : '/pages/exam/exam?paperId=' + item.paperId}}"
+      url="/pages/vocal-practice/vocal-practice?paperId={{item.paperId}}"
       class="assignment-item"
     >
       <view class="assignment-title">{{item.title}}</view>
@@ -25,40 +25,23 @@
       <text class="section-title">开始练习</text>
     </view>
 
-    <navigator url="/pages/theory-topics/theory-topics" open-type="switchTab" class="card action-item">
-      <view class="action-icon">📝</view>
-      <view class="action-info">
-        <view class="action-title">按考点练习</view>
-        <view class="action-desc">选择考点，专项突破</view>
+    <navigator url="/pages/theory-topics/theory-topics" class="list-item">
+      <view class="list-item-icon">📝</view>
+      <view class="list-item-body">
+        <view class="list-item-title">乐理练习</view>
+        <view class="list-item-desc">选择考点，专项突破</view>
       </view>
-      <view class="arrow">›</view>
+      <view class="list-item-arrow">›</view>
     </navigator>
 
-    <navigator url="/pages/vocal-topics/vocal-topics" class="card action-item">
-      <view class="action-icon">🎤</view>
-      <view class="action-info">
-        <view class="action-title">视唱练习</view>
-        <view class="action-desc">看谱录音，智能评分</view>
+    <navigator url="/pages/vocal-topics/vocal-topics" class="list-item">
+      <view class="list-item-icon">🎤</view>
+      <view class="list-item-body">
+        <view class="list-item-title">视唱练习</view>
+        <view class="list-item-desc">看谱录音，智能评分</view>
       </view>
-      <view class="arrow">›</view>
+      <view class="list-item-arrow">›</view>
     </navigator>
 
-    <navigator url="/pages/exam/exam?paperId=PAPER-DEMO" class="card action-item">
-      <view class="action-icon">⏱</view>
-      <view class="action-info">
-        <view class="action-title">模拟考试</view>
-        <view class="action-desc">限时答题，检验水平</view>
-      </view>
-      <view class="arrow">›</view>
-    </navigator>
-
-    <navigator url="/pages/wrong-book/wrong-book" class="card action-item">
-      <view class="action-icon">📖</view>
-      <view class="action-info">
-        <view class="action-title">错题本</view>
-        <view class="action-desc">回顾错题，查漏补缺</view>
-      </view>
-      <view class="arrow">›</view>
-    </navigator>
   </view>
 </view>

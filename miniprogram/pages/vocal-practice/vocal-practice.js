@@ -32,8 +32,9 @@ Page({
   onLoad(options) {
     const topicId = options.topicId || '';
     const paperId = options.paperId || '';
+    const timeSignature = options.timeSignature || '';
     const checkMode = options.check === '1';
-    this.setData({ topicId, paperId, checkMode });
+    this.setData({ topicId, paperId, timeSignature, checkMode });
 
     if (checkMode) {
       this.loadCheckList();
@@ -99,13 +100,17 @@ Page({
       const result = await callCloud('question-list', {
         subject: 'sight_singing',
         topicId: this.data.topicId || undefined,
+        timeSignature: this.data.timeSignature || undefined,
         page: 1,
         pageSize: 100,
       });
       const list = result && result.list ? result.list : [];
       if (!list.length) {
         this.setData({ loading: false });
-        wx.showToast({ title: '该考点暂无视唱题', icon: 'none' });
+        const hint = this.data.timeSignature
+          ? `暂无 ${this.data.timeSignature} 拍视唱题`
+          : '该考点暂无视唱题';
+        wx.showToast({ title: hint, icon: 'none' });
         return;
       }
 

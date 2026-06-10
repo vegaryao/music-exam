@@ -16,7 +16,7 @@
     "pages/teacher/vocal-review/vocal-review"
   ],
   "window": {
-    "navigationBarTitleText": "乐理练习",
+    "navigationBarTitleText": "音乐联考习题宝典",
     "navigationBarBackgroundColor": "#1a5f4a",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f5f5f5"
@@ -31,12 +31,6 @@
         "text": "首页",
         "iconPath": "images/home.png",
         "selectedIconPath": "images/home-active.png"
-      },
-      {
-        "pagePath": "pages/theory-topics/theory-topics",
-        "text": "练习",
-        "iconPath": "images/practice.png",
-        "selectedIconPath": "images/practice-active.png"
       },
       {
         "pagePath": "pages/profile/profile",

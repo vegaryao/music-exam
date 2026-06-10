@@ -1,4 +1,5 @@
 const { callCloud } = require('../../utils/request');
+const { mockExam } = require('../../config/features');
 
 Page({
   data: {
@@ -25,7 +26,11 @@ Page({
   async loadAssignments() {
     try {
       const list = await callCloud('assignment-list', {});
-      this.setData({ assignments: list || [] });
+      const assignments = (list || []).filter((item) => {
+        if (mockExam) return true;
+        return item.subject === 'sight_singing';
+      });
+      this.setData({ assignments });
     } catch (e) {
       // 云函数未部署时静默
     }

@@ -13,7 +13,7 @@
   <view class="stats-grid" wx:if="{{stats}}">
     <view class="stat-item">
       <view class="stat-value">{{stats.totalAttempts}}</view>
-      <view class="stat-label">模考次数</view>
+      <view class="stat-label">练习次数</view>
     </view>
     <view class="stat-item">
       <view class="stat-value">{{stats.accuracy}}%</view>
@@ -90,6 +90,6 @@
 
   <!-- 底部信息 -->
   <view class="footer">
-    <text>广东音乐高考 · 乐理训练 v0.1</text>
+    <text>音乐联考习题宝典 v0.1</text>
   </view>
 </view>

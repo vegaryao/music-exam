@@ -14,6 +14,7 @@
         class="card topic-card"
         style="border-left: 6rpx solid {{topic.color}}"
         data-topic-id="{{topic.id}}"
+        data-topic-name="{{topic.name}}"
         bindtap="goTopicPractice"
       >
         <view class="topic-name">{{topic.name}}</view>

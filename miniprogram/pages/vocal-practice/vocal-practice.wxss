@@ -63,12 +63,6 @@
 .check-back-bar {
   padding: 12rpx 24rpx;
 }
-.btn-check-back {
-  font-size: 24rpx;
-  color: #1a5f4a;
-  border: 1px solid #1a5f4a;
-  background: #fff;
-}
 
 .loading-wrap {
   display: flex;
@@ -93,13 +87,6 @@
   display: flex;
   align-items: center;
   gap: 16rpx;
-}
-.btn-next {
-  font-size: 22rpx;
-  color: #1a5f4a;
-  border: 1px solid #1a5f4a;
-  background: #fff;
-  padding: 4rpx 16rpx;
 }
 
 .action-section {
@@ -208,19 +195,8 @@
   margin-top: 24rpx;
 }
 
-.btn-submit {
+.submit-area .btn-submit {
   width: 100%;
-  background: #1a5f4a;
-  color: #fff;
-  font-size: 32rpx;
-  font-weight: 600;
-  border-radius: 48rpx;
-  padding: 24rpx 0;
-  border: none;
-}
-
-.btn-submit[disabled] {
-  opacity: 0.7;
 }
 
 /* 评分结果组件外层间距 */

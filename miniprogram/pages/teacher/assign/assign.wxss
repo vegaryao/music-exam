@@ -31,21 +31,14 @@
   font-size: 28rpx;
 }
 
-.btn-primary {
+.assign-submit {
   width: 100%;
-  height: 88rpx;
-  line-height: 88rpx;
-  background: #1a5f4a;
-  color: #fff;
-  border-radius: 12rpx;
-  font-size: 32rpx;
-  font-weight: 600;
   margin-top: 24rpx;
-  border: none;
 }
 
-.btn-primary[disabled] {
-  opacity: 0.6;
+.picker-disabled {
+  color: #999;
+  background: #f5f5f5;
 }
 
 .loading {

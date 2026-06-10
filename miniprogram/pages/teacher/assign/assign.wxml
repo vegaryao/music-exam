@@ -12,9 +12,10 @@
   <!-- 选择试卷 -->
   <view class="form-group">
     <view class="label">试卷</view>
-    <picker mode="selector" range="{{papers}}" range-key="title" value="{{paperIndex}}" bindchange="onPaperChange">
+    <picker wx:if="{{papers.length}}" mode="selector" range="{{papers}}" range-key="title" value="{{paperIndex}}" bindchange="onPaperChange">
       <view class="picker">{{papers[paperIndex].title}}</view>
     </picker>
+    <view class="picker picker-disabled" wx:else>模拟考试卷暂未开放</view>
   </view>
 
   <!-- 截止日期 -->
@@ -31,7 +32,7 @@
     <input class="input" type="text" value="{{dueTime}}" bindinput="onTimeInput" placeholder="23:59" />
   </view>
 
-  <button class="btn-primary" bindtap="onSubmit" loading="{{submitting}}" disabled="{{classIndex < 0}}">创建作业</button>
+  <button class="btn-primary btn-block assign-submit" bindtap="onSubmit" loading="{{submitting}}" disabled="{{classIndex < 0 || paperIndex < 0}}">创建作业</button>
 </view>
 
 <view class="loading" wx:else>加载中…</view>

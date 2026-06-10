@@ -1,14 +1,17 @@
 const { callCloudWithToast } = require('../../../utils/request');
+const { mockExam } = require('../../../config/features');
+
+const ALL_PAPERS = [
+  { id: 'PAPER-DEMO', title: '乐理基础模考（Demo）', mock: true },
+  { id: 'PAPER-VOCAL-DEMO', title: '视唱基础模考（Demo）', mock: true },
+];
 
 Page({
   data: {
     classes: [],
     classIndex: -1,
-    papers: [
-      { id: 'PAPER-DEMO', title: '乐理基础模考（Demo）' },
-      { id: 'PAPER-VOCAL-DEMO', title: '视唱基础模考（Demo）' },
-    ],
-    paperIndex: 0,
+    papers: mockExam ? ALL_PAPERS : [],
+    paperIndex: mockExam ? 0 : -1,
     dueDate: '',
     dueTime: '23:59',
     submitting: false,

@@ -39,7 +39,7 @@
     </view>
 
     <button
-      class="btn-primary"
+      class="btn-primary btn-block bind-submit"
       bindtap="onSubmit"
       loading="{{loading}}"
       disabled="{{loading}}"
