@@ -1,0 +1,9 @@
+{
+  "name": "vocal-review-list",
+  "version": "1.0.0",
+  "description": "教师端查询班级视唱录音列表",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

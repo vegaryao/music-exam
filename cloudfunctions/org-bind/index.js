@@ -2,10 +2,6 @@ const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
-// 开发阶段硬编码兜底（数据库为空时）
-const TEST_ORG = { _id: 'org_demo', orgCode: 'DEMO001', name: '测试机构' };
-const TEST_CLASS = { _id: 'class_demo', classCode: 'CLASS01', name: '测试班', orgCode: 'DEMO001' };
-
 exports.main = async (event) => {
   try {
     const { orgCode, classCode, realName } = event;
@@ -16,27 +12,17 @@ exports.main = async (event) => {
     }
 
     // 1. 校验机构码
-    let org;
-    try {
-      const orgRes = await db.collection('orgs').where({ orgCode }).limit(1).get();
-      org = orgRes.data.length ? orgRes.data[0] : (TEST_ORG.orgCode === orgCode ? TEST_ORG : null);
-    } catch (_) {
-      org = TEST_ORG.orgCode === orgCode ? TEST_ORG : null;
-    }
-    if (!org) return { code: 400, message: '机构码无效' };
+    const orgRes = await db.collection('orgs').where({ orgCode }).limit(1).get();
+    if (!orgRes.data.length) return { code: 400, message: '机构码无效' };
+    const org = orgRes.data[0];
 
     // 2. 校验班级码（同机构下）
-    let cls;
-    try {
-      const classRes = await db.collection('classes')
-        .where({ classCode, orgCode: org.orgCode })
-        .limit(1)
-        .get();
-      cls = classRes.data.length ? classRes.data[0] : (TEST_CLASS.classCode === classCode && TEST_CLASS.orgCode === org.orgCode ? TEST_CLASS : null);
-    } catch (_) {
-      cls = TEST_CLASS.classCode === classCode && TEST_CLASS.orgCode === org.orgCode ? TEST_CLASS : null;
-    }
-    if (!cls) return { code: 400, message: '班级码无效' };
+    const classRes = await db.collection('classes')
+      .where({ classCode, orgCode: org.orgCode })
+      .limit(1)
+      .get();
+    if (!classRes.data.length) return { code: 400, message: '班级码无效' };
+    const cls = classRes.data[0];
 
     // 3. 创建或更新用户绑定
     const userData = {

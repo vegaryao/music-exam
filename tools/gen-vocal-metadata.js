@@ -56,8 +56,8 @@ for (let n = 1; n <= COUNT; n++) {
   );
   const beatsPerBar = parseInt(meter, 10) || 4;
   const bars = Math.ceil(beats / beatsPerBar);
-  const topicIdMap = { G: 'vocal_key_1sharp', F: 'vocal_key_1flat', C: 'vocal_key_natural' };
-  const topicId = topicIdMap[key] || 'vocal_key_natural';
+  const topicIdMap = { G: 'vocal_key_1sharp', F: 'vocal_key_1flat', C: 'vocal_key_c' };
+  const topicId = topicIdMap[key] || 'vocal_key_c';
   const maxRecordSeconds = bars >= 10 ? 75 : bars >= 9 ? 70 : 60;
 
   list.push({
