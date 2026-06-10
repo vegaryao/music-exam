@@ -1,0 +1,44 @@
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(80, 60, 100, 0.06);
+}
+
+.cardIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.cardValue {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.cardLabel {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.loading {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 80px 0;
+  font-size: 15px;
+}

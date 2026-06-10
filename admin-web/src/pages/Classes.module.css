@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.filter {
+  margin-bottom: 20px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 80px 0;
+  font-size: 15px;
+}

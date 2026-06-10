@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "cloudbase-d4gvlw35ua35b4430",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    { "name": "admin-web-check-auth", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-get-stats", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-list-orgs", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-create-org", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-update-org", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-delete-org", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-list-classes", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-create-class", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-update-class", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-delete-class", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-list-users", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-create-user", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-update-user", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-delete-user", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-reset-binding", "timeout": 30, "runtime": "Nodejs18.15" }
+  ]
+}

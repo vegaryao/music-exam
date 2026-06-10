@@ -1,0 +1,23 @@
+:root {
+  --color-primary: #BC95C6;
+  --color-primary-light: #CEAFD6;
+  --color-primary-dark: #9B74A8;
+  --color-primary-bg: rgba(188, 149, 198, 0.08);
+  --color-accent-teal: #7DC4CC;
+  --color-text: #3D3648;
+  --color-text-secondary: #7B6F88;
+  --color-text-muted: #B0A4BC;
+  --color-border: #E8E2ED;
+  --color-danger: #E74C3C;
+  --color-danger-bg: #FDECEA;
+  --color-success: #27AE60;
+  --color-surface: #FFFFFF;
+  --color-page-bg: #F2F0F5;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(80, 60, 100, 0.06);
+  --shadow-btn: 0 4px 14px rgba(188, 149, 198, 0.35);
+  --sidebar-width: 240px;
+}
