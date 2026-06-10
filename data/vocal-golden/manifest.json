@@ -1,0 +1,81 @@
+[
+  {
+    "id": "golden-perfect-g",
+    "description": "合成准唱 G大调上行旋律（7音），正弦波完美音准+节奏",
+    "generate": "perfect",
+    "scoreSpec": {
+      "tempo": 80,
+      "timeSignature": "4/4",
+      "notes": [
+        { "pitch": "G4", "startBeat": 0, "durationBeats": 1 },
+        { "pitch": "A4", "startBeat": 1, "durationBeats": 1 },
+        { "pitch": "B4", "startBeat": 2, "durationBeats": 1 },
+        { "pitch": "C5", "startBeat": 3, "durationBeats": 1 },
+        { "pitch": "D5", "startBeat": 4, "durationBeats": 2 },
+        { "pitch": "B4", "startBeat": 6, "durationBeats": 1 },
+        { "pitch": "G4", "startBeat": 7, "durationBeats": 1 }
+      ],
+      "scoring": { "pitchToleranceCents": 50, "rhythmOnsetToleranceMs": 120, "rhythmDurToleranceMs": 150 }
+    },
+    "expected": { "overallScore": [90, 100], "grade": ["S"] }
+  },
+  {
+    "id": "golden-offkey-g",
+    "description": "合成跑调 G大调，整体偏移 +200 音分",
+    "generate": "offkey",
+    "centShift": 200,
+    "scoreSpec": {
+      "tempo": 80,
+      "timeSignature": "4/4",
+      "notes": [
+        { "pitch": "G4", "startBeat": 0, "durationBeats": 1 },
+        { "pitch": "A4", "startBeat": 1, "durationBeats": 1 },
+        { "pitch": "B4", "startBeat": 2, "durationBeats": 1 },
+        { "pitch": "C5", "startBeat": 3, "durationBeats": 1 },
+        { "pitch": "D5", "startBeat": 4, "durationBeats": 2 },
+        { "pitch": "B4", "startBeat": 6, "durationBeats": 1 },
+        { "pitch": "G4", "startBeat": 7, "durationBeats": 1 }
+      ],
+      "scoring": { "pitchToleranceCents": 50, "rhythmOnsetToleranceMs": 120, "rhythmDurToleranceMs": 150 }
+    },
+    "expected": { "overallScore": [0, 60], "grade": ["B", "C", "D"] }
+  },
+  {
+    "id": "golden-silent",
+    "description": "静音录音 → coverage=0 → 综合分 0",
+    "generate": "silent",
+    "scoreSpec": {
+      "tempo": 80,
+      "timeSignature": "4/4",
+      "notes": [
+        { "pitch": "G4", "startBeat": 0, "durationBeats": 1 }
+      ],
+      "scoring": { "pitchToleranceCents": 50, "rhythmOnsetToleranceMs": 120, "rhythmDurToleranceMs": 150 }
+    },
+    "expected": { "overallScore": [0, 0], "grade": ["D"] }
+  },
+  {
+    "id": "golden-partial-g",
+    "description": "F大调完整旋律（31音），合成准唱",
+    "generate": "perfect",
+    "scoreSpec": {
+      "tempo": 60,
+      "timeSignature": "4/4",
+      "notes": [
+        { "pitch": "F4", "startBeat": 0, "durationBeats": 1 },
+        { "pitch": "G4", "startBeat": 1, "durationBeats": 0.5 },
+        { "pitch": "A4", "startBeat": 1.5, "durationBeats": 0.5 },
+        { "pitch": "Bb4", "startBeat": 2, "durationBeats": 0.75 },
+        { "pitch": "C5", "startBeat": 2.75, "durationBeats": 0.25 },
+        { "pitch": "D5", "startBeat": 3, "durationBeats": 1 },
+        { "pitch": "C5", "startBeat": 4, "durationBeats": 0.5 },
+        { "pitch": "Bb4", "startBeat": 4.5, "durationBeats": 0.5 },
+        { "pitch": "A4", "startBeat": 5, "durationBeats": 0.5 },
+        { "pitch": "G4", "startBeat": 5.5, "durationBeats": 0.5 },
+        { "pitch": "F4", "startBeat": 6, "durationBeats": 1 }
+      ],
+      "scoring": { "pitchToleranceCents": 50, "rhythmOnsetToleranceMs": 120, "rhythmDurToleranceMs": 150 }
+    },
+    "expected": { "overallScore": [85, 100], "grade": ["S", "A"] }
+  }
+]

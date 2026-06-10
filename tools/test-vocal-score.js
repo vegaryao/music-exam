@@ -45,7 +45,7 @@ function writeWavHeader(buf, numSamples, sampleRate) {
 }
 
 function generatePerfectWav(spec, sampleRate) {
-  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
+  const beatMs = 60000 / spec.tempo;
   const totalMs = spec.notes.reduce((max, n) =>
     Math.max(max, (n.startBeat + n.durationBeats) * beatMs), 0) + 500;
   const numSamples = Math.floor(totalMs / 1000 * sampleRate);
@@ -72,7 +72,7 @@ function generatePerfectWav(spec, sampleRate) {
 }
 
 function generateOffKeyWav(spec, sampleRate, centShift) {
-  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
+  const beatMs = 60000 / spec.tempo;
   const totalMs = spec.notes.reduce((max, n) =>
     Math.max(max, (n.startBeat + n.durationBeats) * beatMs), 0) + 500;
   const numSamples = Math.floor(totalMs / 1000 * sampleRate);
@@ -100,7 +100,7 @@ function generateOffKeyWav(spec, sampleRate, centShift) {
 }
 
 function scoreSpecToMs(spec) {
-  const beatMs = (60000 / spec.tempo) * (4 / parseInt(spec.timeSignature.split('/')[1]));
+  const beatMs = 60000 / spec.tempo;
   return spec.notes.map((n) => ({
     pitch: n.pitch,
     pitchMidi: pitchToMidi(n.pitch),

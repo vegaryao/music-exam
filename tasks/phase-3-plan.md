@@ -44,10 +44,10 @@
 - [x] **P3E.4** `data/vocal-golden/` 真人金标 + 扩展 `test-vocal-score.js`
 - [x] **P3E.5** F0 后处理（中值滤波 + 帧级八度纠错）
 - [x] **P3E.6** `scoreSpec.scoring` v2 + `scoringVersion`
-- [x] **P3E.7** `vocal-contour-chart` 连续 pitch 曲线（消费 contour）
-- [x] **P3E.8** 练习模式标准音高跟线
 - [x] **P3E.9** `vocal-score-result` 组件抽离 + 教师端复用
 - [x] **P3E.10** `npm run test:vocal-score`
+- [ ] ~~P3E.7 连续曲线~~（暂缓）
+- [ ] ~~P3E.8 标准音高跟线~~（暂缓）
 
 ---
 

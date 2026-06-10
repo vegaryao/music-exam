@@ -23,9 +23,8 @@ function pitchToMidi(pitch) {
  */
 function scoreSpecToRefNotes(scoreSpec) {
   if (!scoreSpec) return { notes: [], totalMs: 0 };
-  const { tempo, timeSignature, notes } = scoreSpec;
-  const denom = parseInt((timeSignature || '4/4').split('/')[1]);
-  const beatMs = (60000 / tempo) * (4 / denom);
+  const { tempo, notes } = scoreSpec;
+  const beatMs = 60000 / tempo;
 
   const refNotes = notes.map((n) => ({
     pitchMidi: pitchToMidi(n.pitch),

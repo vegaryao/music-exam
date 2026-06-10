@@ -83,11 +83,23 @@ exports.main = async (event) => {
       };
     }
 
-    // 7. 标准 Note 序列（用户变速练习时按调整后速度展开）
-    const effectiveScoreSpec = practiceTempo
-      ? { ...scoreSpec, tempo: practiceTempo }
-      : scoreSpec;
+    // 7. 标准 Note 序列（X/8 拍参考速度折半，用户音符等比缩放）
+    const displayTempo = practiceTempo || scoreSpec.tempo;
+    const [, denom] = (scoreSpec.timeSignature || '4/4').split('/').map(Number);
+    const refTempo = denom === 8 ? Math.round(displayTempo / 2) : displayTempo;
+    const effectiveScoreSpec = { ...scoreSpec, tempo: refTempo };
     refNotes = scoreSpecToMs(effectiveScoreSpec);
+
+    // X/8 拍：用户音符时间等比缩放到参考坐标系，保持 DTW/评分正确
+    const tempoScale = displayTempo / refTempo;
+    if (tempoScale !== 1) {
+      userNotes = userNotes.map(n => ({
+        ...n,
+        startMs: Math.round(n.startMs * tempoScale),
+        endMs: Math.round(n.endMs * tempoScale),
+        durationMs: Math.round((n.durationMs || 0) * tempoScale),
+      }));
+    }
     steps.ref = { notes: refNotes.length, ms: Date.now() - t0 };
 
     // 7.5 八度纠偏：检测用户音高是否整体低于标准一个八度
@@ -135,9 +147,8 @@ exports.main = async (event) => {
 };
 
 function scoreSpecToMs(scoreSpec) {
-  const { tempo, timeSignature, notes } = scoreSpec;
-  const [, denom] = (timeSignature || '4/4').split('/').map(Number);
-  const beatMs = (60000 / tempo) * (4 / denom);
+  const { tempo, notes } = scoreSpec;
+  const beatMs = 60000 / tempo;
 
   return notes.map((n) => ({
     pitch: n.pitch,

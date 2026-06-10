@@ -80,8 +80,7 @@ Component({
 
   observers: {
     'timeSignature': function (sig) {
-      const [, denom] = (sig || '4/4').split('/').map(Number);
-      this.setData({ beatsPerBar: denom || 4 });
+      this.setData({ beatsPerBar: this._parseBeatsPerBar(sig) });
     },
   },
 
@@ -192,8 +191,7 @@ Component({
 
     /** 预备拍倒计时 */
     _startCountIn(bars) {
-      const [, denom] = (this.data.timeSignature || '4/4').split('/').map(Number);
-      const beatsPerBar = denom || 4;
+      const beatsPerBar = this._parseBeatsPerBar(this.data.timeSignature);
       const totalBeats = bars * beatsPerBar;
 
       this.setData({
@@ -276,8 +274,7 @@ Component({
     _startMetronome() {
       if (!this.data.enableMetronome) return;
 
-      const [, denom] = (this.data.timeSignature || '4/4').split('/').map(Number);
-      const beatsPerBar = denom || 4;
+      const beatsPerBar = this._parseBeatsPerBar(this.data.timeSignature);
 
       if (!this._metro) this._metro = new Metronome();
 
@@ -342,6 +339,13 @@ Component({
         clearInterval(this._timer);
         this._timer = null;
       }
+    },
+
+    /** 从拍号字符串解析每小节拍数 */
+    _parseBeatsPerBar(sig) {
+      const parts = (sig || '4/4').split('/');
+      const numer = parseInt(parts[0], 10);
+      return (numer > 0 && numer <= 12) ? numer : 4;
     },
 
     _requestAuth() {

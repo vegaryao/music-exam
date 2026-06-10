@@ -136,10 +136,13 @@ function toScoreSpec(midiData, options = {}) {
 
   notes.sort((a, b) => a.startTick - b.startTick);
 
+  // 转为拍号分母音符单位：X/4 保持四分音符，X/8 转为八分音符
+  const [, denom] = timeSig.split('/').map(Number);
+  const beatScale = denom / 4;  // 4/4→1, 3/8→2, 6/8→2
   const scoreNotes = notes.map((n) => ({
     pitch: midiToPitch(n.pitch, keySig),
-    startBeat: Math.round((n.startTick / ppq) * 1000) / 1000,
-    durationBeats: Math.round(((n.endTick - n.startTick) / ppq) * 1000) / 1000,
+    startBeat: Math.round((n.startTick / ppq * beatScale) * 1000) / 1000,
+    durationBeats: Math.round(((n.endTick - n.startTick) / ppq * beatScale) * 1000) / 1000,
   }));
 
   return {

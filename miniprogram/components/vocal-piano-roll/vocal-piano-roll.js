@@ -13,7 +13,8 @@ const LEFT_W = 56;          // 左侧音名标签宽度
 const TOP_H = 28;           // 顶部时间标尺高度
 const PAD = 3;              // 音块上下留白
 const BLOCK_R = 3;          // 音块圆角
-const PX_PER_MS = 0.08;     // 时间轴缩放 (1ms = 0.08px, 1s = 80px)
+const BASE_PX_PER_MS = 0.08; // 基准时间轴缩放 (1ms = 0.08px, 1s = 80px)
+const MAX_CANVAS_W = 3500;   // Canvas 最大宽度（设备限制 ~4096px，留余量）
 const MIN_CANVAS_W = 300;
 const MIN_VISIBLE_MIDI = 53; // F3
 const MAX_VISIBLE_MIDI = 81; // A5
@@ -73,7 +74,15 @@ Component({
     /** 根据数据计算画布尺寸并更新 */
     _layout() {
       const details = this.properties.noteDetails || [];
-      const totalMs = this.properties.totalDurationMs || 30000;
+
+      // 从 noteDetails 推算实际最大时间，兜底用 totalDurationMs
+      let dataMaxMs = 0;
+      for (const n of details) {
+        if (n.refEndMs != null && n.refEndMs > dataMaxMs) dataMaxMs = n.refEndMs;
+        if (n.userEndMs != null && n.userEndMs > dataMaxMs) dataMaxMs = n.userEndMs;
+      }
+      const totalMs = dataMaxMs > 0 ? dataMaxMs + 2000 : (this.properties.totalDurationMs || 30000);
+      this._totalMs = totalMs;
 
       // 音高范围：固定可见 F3(53) ~ A5(81)，数据超出则扩展
       let dataMin = 127, dataMax = 0;
@@ -93,7 +102,14 @@ Component({
       const maxMidi = Math.max(dataMax, MAX_VISIBLE_MIDI);
       const semitones = maxMidi - minMidi + 1;
 
-      const w = Math.max(MIN_CANVAS_W, Math.ceil(totalMs * PX_PER_MS) + LEFT_W + 20);
+      // 动态时间轴缩放：Canvas 宽度不超过 MAX_CANVAS_W
+      const contentMaxW = MAX_CANVAS_W - LEFT_W - 20;
+      const pxPerMs = (totalMs * BASE_PX_PER_MS > contentMaxW)
+        ? contentMaxW / totalMs
+        : BASE_PX_PER_MS;
+      this._pxPerMs = pxPerMs;
+
+      const w = Math.max(MIN_CANVAS_W, Math.ceil(totalMs * pxPerMs) + LEFT_W + 20);
       const h = TOP_H + semitones * ROW_H + 18;
 
       this._minMidi = minMidi;
@@ -250,7 +266,7 @@ Component({
 
     /** 顶部时间标尺 */
     _drawTimeRuler(ctx, w) {
-      const totalMs = this.properties.totalDurationMs || 30000;
+      const totalMs = this._totalMs || this.properties.totalDurationMs || 30000;
       ctx.fillStyle = '#888';
       ctx.font = '9px sans-serif';
       ctx.textAlign = 'center';
@@ -259,7 +275,7 @@ Component({
       // 每秒一个刻度
       const stepMs = totalMs > 30 ? 2000 : 1000;
       for (let t = 0; t <= totalMs; t += stepMs) {
-        const x = LEFT_W + t * PX_PER_MS;
+        const x = LEFT_W + t * this._pxPerMs;
         if (x > w) break;
         ctx.fillText((t / 1000).toFixed(0) + 's', x, 4);
         ctx.strokeStyle = '#ccc';
@@ -282,7 +298,7 @@ Component({
         if (note.extra) {
           // 多余用户音
           if (note.userStartMs != null && note.detectedMidi != null) {
-            const x = LEFT_W + note.onsetMs * PX_PER_MS;
+            const x = LEFT_W + note.onsetMs * this._pxPerMs;
             const dur = 180; // 估算时长
             const y = this._midiToY(note.detectedMidi);
             this._drawBlock(ctx, x, y, dur, '#E74C3C', 0.4, true, '多余音');
@@ -292,8 +308,8 @@ Component({
 
         // 参考音块
         if (note.refStartMs != null && note.refMidi != null) {
-          const rx = LEFT_W + note.refStartMs * PX_PER_MS;
-          const rDur = Math.max(8, (note.refEndMs - note.refStartMs) * PX_PER_MS);
+          const rx = LEFT_W + note.refStartMs * this._pxPerMs;
+          const rDur = Math.max(8, (note.refEndMs - note.refStartMs) * this._pxPerMs);
           const ry = this._midiToY(note.refMidi);
 
           if (note.missed) {
@@ -307,8 +323,8 @@ Component({
 
         // 用户音块
         if (!note.missed && note.userStartMs != null && note.detectedMidi != null) {
-          const ux = LEFT_W + note.userStartMs * PX_PER_MS;
-          const uDur = Math.max(8, (note.userEndMs - note.userStartMs) * PX_PER_MS);
+          const ux = LEFT_W + note.userStartMs * this._pxPerMs;
+          const uDur = Math.max(8, (note.userEndMs - note.userStartMs) * this._pxPerMs);
           const uy = this._midiToY(note.detectedMidi);
 
           // 按偏差着色

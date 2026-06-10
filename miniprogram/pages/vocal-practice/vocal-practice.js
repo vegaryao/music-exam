@@ -125,6 +125,11 @@ Page({
 
       // 计算标准音符时间线和模式
       const origTempo = (q.scoreSpec && q.scoreSpec.tempo) || 60;
+      // X/8 拍（3/8、6/8）节拍器速度自动翻倍：scoreSpec.tempo=60 → 节拍器 120
+      const ts = (q.scoreSpec && q.scoreSpec.timeSignature) || '4/4';
+      const [, denom] = ts.split('/').map(Number);
+      const displayTempo = denom === 8 ? origTempo * 2 : origTempo;
+      // X/8 拍参考时长用原始速度，节拍器用 displayTempo（2x）
       const refData = q.scoreSpec
         ? scoreSpecToRefNotes(q.scoreSpec)
         : { notes: [], totalMs: 45000 };
@@ -141,8 +146,8 @@ Page({
         isExamMode,
         refNotesMs: refData.notes,
         totalMs: refData.totalMs,
-        practiceTempo: origTempo,
-        originalTempo: origTempo,
+        practiceTempo: displayTempo,
+        originalTempo: displayTempo,
       });
 
     } catch (err) {
@@ -285,7 +290,10 @@ Page({
     }
     const q = this.data.question;
     if (!q || !q.scoreSpec) return;
-    const adjustedSpec = { ...q.scoreSpec, tempo: val };
+    // X/8 拍参考速度折半：节拍器 120BPM → 参考按 60BPM 计算时长
+    const [, denom] = (q.scoreSpec.timeSignature || '4/4').split('/').map(Number);
+    const refTempo = denom === 8 ? Math.round(val / 2) : val;
+    const adjustedSpec = { ...q.scoreSpec, tempo: refTempo };
     const refData = scoreSpecToRefNotes(adjustedSpec);
     this.setData({
       practiceTempo: val,
