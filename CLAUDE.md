@@ -323,3 +323,32 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **现象**：升级付费版后，云函数不再受 3 秒硬超时约束。
 **优化**：录音采样率 11025→22050Hz，编码比特率 32000→64000，YIN hopSize 32→23ms。文件大一倍但云函数超时从 3s→60s 完全覆盖。22050Hz 是甜点——44100Hz 收益递减且文件偏大。下采样步骤实际被跳过（录音即目标采样率）。**教训：免费版的激进降采样策略在付费版可安全回退，优先提升采样率而非增加算法复杂度。**
 
+### 31. X/8 拍 MIDI tick 转 scoreSpec 需 beatScale
+
+**现象**：3/8、6/8 拍的 MIDI 转 scoreSpec 后，`startBeat` 数值仅为预期的一半，导致参考时长显示过短（如 16 小节 3/8 只显示 6s）。
+**根因**：MIDI 文件 tick 始终以四分音符为单位（与拍号无关），而 X/8 拍的"拍"是八分音符。`toScoreSpec` 中 `startBeat = n.startTick / ppq` 得到的是四分音符拍数，对 3/8 来说一个八分音符 = 0.5 个四分音符。
+**解决**：`beatScale = denom / 4`（3/8→2，6/8→2，4/4→1），`startBeat = (n.startTick / ppq) * beatScale`，使 `startBeat` 以拍号分母音符为单位。**教训：MIDI 的时间单位为四分音符 tick，与拍号无关——必须根据 denom 做单位换算。batch 数据变更后需重新导入数据库以覆盖旧 scoreSpec。**
+
+### 32. X/8 拍参考时长与节拍器速度分离
+
+**现象**：beatScale 修复后 3/8 拍参考时长翻倍（如 tempo=60 时 48s），但用户希望时长再翻一倍（48s→96s），而且节拍器速度要和参考时长使用不同的速度。
+**根因**：X/8 拍有"原始速度"和"节拍器速度"两个概念——scoreSpec.tempo=60 是八分音符速度，但节拍器显示 120 BPM（2x）。`beatMs = 60000 / tempo` 直接用哪个 tempo 决定时长。
+**解决**：参考时长用原始速度 `q.scoreSpec.tempo`（60）计算得到 48s；节拍器仍用 `displayTempo`（120）运行。客户端 `loadQuestionDetail` 直接用 `scoreSpecToRefNotes(q.scoreSpec)` 而非 effectiveSpec，`onTempoBlur` 中 X/8 拍 `refTempo = val / 2`。**教训：X/8 拍存在两套速度坐标系——显示速度（节拍器）和参考速度（时长计算），两者需明确分离，不能混用。**
+
+### 33. X/8 拍云函数评分的双坐标系对齐
+
+**现象**：云函数中 refNotes 用原始速度（60），userNotes 是用户按节拍器（120）演唱的实际时间，两者时间尺度差一倍，DTW 对齐和节奏评分全部错乱。
+**根因**：用户实际演唱速度 = 节拍器速度（120 BPM），但参考音符用原始速度（60 BPM）展开，时间轴差 2 倍。
+**解决**：云函数中 X/8 拍 `refTempo = displayTempo / 2` 计算参考，同时将 `userNotes` 的 `startMs/endMs/durationMs` 按 `tempoScale = displayTempo / refTempo` 等比缩放到参考坐标系。DTW 和 scorer 逻辑零改动。**教训：多坐标系场景下，让用户数据和参考数据通过等比缩放进入同一坐标系，比修改评分公式更简单可靠。**
+
+### 34. Canvas 最大宽度限制导致渲染失败
+
+**现象**：换慢速（如 60 BPM）后评分正常但钢琴卷帘（MIDI 视图）不显示，"加载对比图…" 一直转圈。默认速度（120 BPM）正常。
+**根因**：微信小程序 Canvas 2D 有隐式宽度上限约 4096px，超过后 Canvas 节点不渲染。参考时长翻倍后：96s × 0.08px/ms = 7,756px 远超限制。
+**解决**：`vocal-piano-roll` 组件中 `PX_PER_MS` 从固定常量改为动态缩放。当 `totalMs * 0.08 > 内容区最大宽度` 时，自动压缩时间轴比例：`pxPerMs = contentMaxW / totalMs`，Canvas 宽度始终 ≤ 3500px。**教训：Canvas 在不同设备上有尺寸上限（iOS ~4096px，Android 更低），长时长内容必须做动态缩放，不能硬编码 px/ms。**
+
+### 35. 回归测试脚手架的设计原则
+
+**现象**：X/8 拍和 4/4 拍共用同一套评分管线，但之前的回归测试只有 4/4 用例，X/8 变速问题未被覆盖。
+**设计**：创建 `data/vocal-golden/manifest.json` 回归测试清单，支持 `generate: perfect/offkey/silent` 或 `wavFile` 两种 WAV 来源，每个用例配置 `expected` 断言区间。`tools/test-vocal-score.js` 自动读取并逐项执行。**教训：评分算法变更后必须同时测试 4/4 和 X/8 两类拍号，尤其是变速场景——两类拍号的 tempoScale 逻辑路径不同，一个回归通过不代表另一个正确。**
+
