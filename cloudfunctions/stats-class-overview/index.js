@@ -13,35 +13,44 @@ exports.main = async (event) => {
       .where({ classCode, role: 'student' })
       .count();
 
-    // 提交统计（通过 attempts 关联）
+    // 获取班级学生 openid 列表
+    const { data: students } = await db.collection('users')
+      .where({ classCode, role: 'student' })
+      .field({ openid: true })
+      .limit(200)
+      .get();
+
+    const openids = students.map((s) => s.openid);
+
     let submittedCount = 0;
     const topicAccuracy = {};
     const topicCount = {};
 
-    try {
-      const { data: attempts } = await db.collection('attempts')
-        .limit(200)
-        .get();
+    if (openids.length > 0) {
+      // 分批查询 attempts（_.in 单批上限 100）
+      const BATCH_SIZE = 80;
+      for (let i = 0; i < openids.length; i += BATCH_SIZE) {
+        const batch = openids.slice(i, i + BATCH_SIZE);
+        const { data: attempts } = await db.collection('attempts')
+          .where({ openid: _.in(batch) })
+          .limit(500)
+          .get();
 
-      // 筛选本班学生的 attempts（通过 openid 查 users）
-      const { data: classUsers } = await db.collection('users')
-        .where({ classCode, role: 'student' })
-        .field({ openid: true })
-        .get();
-      const classOpenids = new Set(classUsers.map((u) => u.openid));
+        submittedCount += attempts.length;
 
-      const classAttempts = attempts.filter((a) => classOpenids.has(a.openid));
-      submittedCount = classAttempts.length;
-
-      classAttempts.forEach((a) => {
-        (a.details || []).forEach((d) => {
-          const tid = d.topicId || 'unknown';
-          if (!topicCount[tid]) { topicCount[tid] = 0; topicAccuracy[tid] = 0; }
-          topicCount[tid]++;
-          if (d.correct) topicAccuracy[tid]++;
+        attempts.forEach((a) => {
+          // 乐理答题：details 数组含 topicId + correct
+          if (a.details && a.details.length) {
+            a.details.forEach((d) => {
+              const tid = d.topicId || 'unknown';
+              if (!topicCount[tid]) { topicCount[tid] = 0; topicAccuracy[tid] = 0; }
+              topicCount[tid]++;
+              if (d.correct) topicAccuracy[tid]++;
+            });
+          }
         });
-      });
-    } catch (_err) { /* attempts 可能为空 */ }
+      }
+    }
 
     const topicStats = Object.keys(topicCount).map((tid) => ({
       topicId: tid,

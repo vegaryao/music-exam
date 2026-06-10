@@ -19,6 +19,18 @@ exports.main = async (event) => {
       return { code: 403, message: '仅限教师' };
     }
 
+    // 校验班级属于本机构
+    const userOrgCode = user.orgCode || '';
+    if (userOrgCode) {
+      const { data: classes } = await db.collection('classes')
+        .where({ classCode, orgCode: userOrgCode })
+        .limit(1)
+        .get();
+      if (!classes.length) {
+        return { code: 403, message: '无权操作该班级' };
+      }
+    }
+
     let paperTitle = title || '作业';
     try {
       const paperRes = await db.collection('papers').where({ id: paperId }).limit(1).get();

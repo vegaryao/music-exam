@@ -50,7 +50,7 @@
 
         <vocal-score-result
           autoScore="{{item.autoScore}}"
-          totalMs="{{item.durationMs}}"
+          totalMs="{{item.totalMs}}"
           showPianoRoll="{{true}}"
           showActions="{{false}}"
           compact="{{true}}"

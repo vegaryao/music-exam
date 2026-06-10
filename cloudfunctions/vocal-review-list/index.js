@@ -7,7 +7,7 @@ const _ = db.command;
  * 教师端：查询班级视唱录音 + autoScore
  *
  * 入参：{ classCode }
- * 返回：班级学生视唱 attempts 列表
+ * 返回：班级学生视唱 attempts 列表（含 totalMs）
  */
 exports.main = async (event) => {
   try {
@@ -37,37 +37,52 @@ exports.main = async (event) => {
       return { code: 0, data: { students: [], attempts: [] } };
     }
 
-    // 查询视唱 attempts
-    const { data: attempts } = await db.collection('attempts')
-      .where({
-        openid: _.in(openids),
-        subject: 'sight_singing',
-      })
-      .orderBy('createdAt', 'desc')
-      .limit(200)
-      .get();
+    // 分批查询视唱 attempts（_.in 单批上限 100，留安全余量）
+    const BATCH_SIZE = 80;
+    let allAttempts = [];
+    for (let i = 0; i < openids.length; i += BATCH_SIZE) {
+      const batch = openids.slice(i, i + BATCH_SIZE);
+      const { data } = await db.collection('attempts')
+        .where({
+          openid: _.in(batch),
+          subject: 'sight_singing',
+        })
+        .orderBy('createdAt', 'desc')
+        .limit(200)
+        .get();
+      allAttempts = allAttempts.concat(data);
+    }
 
-    // 关联题目信息（标题、topicId）
-    const questionIds = [...new Set(attempts.map((a) => a.questionId))];
+    // 关联题目信息
+    const questionIds = [...new Set(allAttempts.map((a) => a.questionId))];
     const qMap = {};
     if (questionIds.length) {
       const { data: questions } = await db.collection('questions')
         .where({ id: _.in(questionIds) })
-        .field({ id: true, stem: true, topicId: true, 'scoreSpec.keySignature': true, 'scoreSpec.timeSignature': true })
+        .field({
+          id: true, stem: true, topicId: true,
+          'scoreSpec.keySignature': true, 'scoreSpec.timeSignature': true,
+          'scoreSpec.tempo': true, 'scoreSpec.notes': true,
+        })
         .get();
       questions.forEach((q) => { qMap[q.id] = q; });
     }
 
-    const list = attempts.map((a) => ({
-      _id: a._id,
-      studentName: nameMap[a.openid] || '未知',
-      questionId: a.questionId,
-      questionStem: (qMap[a.questionId] && qMap[a.questionId].stem) || '',
-      recordFileId: a.recordFileId,
-      durationMs: a.durationMs || 0,
-      autoScore: a.autoScore || null,
-      createdAt: a.createdAt,
-    }));
+    const list = allAttempts.map((a) => {
+      const q = qMap[a.questionId];
+      const totalMs = computeTotalMs(q && q.scoreSpec);
+      return {
+        _id: a._id,
+        studentName: nameMap[a.openid] || '未知',
+        questionId: a.questionId,
+        questionStem: (q && q.stem) || '',
+        recordFileId: a.recordFileId,
+        durationMs: a.durationMs || 0,
+        totalMs,
+        autoScore: a.autoScore || null,
+        createdAt: a.createdAt,
+      };
+    });
 
     return { code: 0, data: { students, attempts: list } };
 
@@ -76,3 +91,18 @@ exports.main = async (event) => {
     return { code: 500, message: '查询失败' };
   }
 };
+
+/**
+ * 根据 scoreSpec 计算参考总时长（ms）
+ * X/8 拍参考速度折半，与 vocal-score 云函数逻辑一致
+ */
+function computeTotalMs(scoreSpec) {
+  if (!scoreSpec || !scoreSpec.notes || !scoreSpec.notes.length) return 45000;
+  const { tempo, notes, timeSignature } = scoreSpec;
+  const [, denom] = (timeSignature || '4/4').split('/').map(Number);
+  const refTempo = denom === 8 ? Math.round(tempo / 2) : tempo;
+  const beatMs = 60000 / refTempo;
+  const last = notes[notes.length - 1];
+  const endMs = Math.round((last.startBeat + last.durationBeats) * beatMs);
+  return endMs + 1000;
+}
