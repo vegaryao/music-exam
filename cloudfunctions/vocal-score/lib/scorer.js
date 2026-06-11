@@ -63,8 +63,8 @@ function scoreDimension(deviation, tolerance, penaltyPerUnit) {
 function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
   // 容差参数
   const pitchTol = scoring.pitchToleranceCents || 35;
-  const onsetTol = scoring.rhythmOnsetToleranceMs || 200;
-  const durTol = scoring.rhythmDurToleranceMs || 350;
+  const onsetTol = scoring.rhythmOnsetToleranceMs || 300;
+  const durTol = scoring.rhythmDurToleranceMs || 600;
 
   // 评分权重
   const onsetWeight = scoring.rhythmOnsetWeight || 0.5;    // 节奏内起音 vs 时值权重
@@ -111,8 +111,8 @@ function calculateScore(refNotes, userNotes, alignPath, scoring = {}) {
     const pitchPoints = scoreDimension(Math.abs(pitchCents), pitchTol, 2);
 
     // 节奏分：起音 + 时值加权
-    const onsetPoints = scoreDimension(onsetMs, onsetTol, 0.33);
-    const durPoints = scoreDimension(durMs, durTol, 0.33);
+    const onsetPoints = scoreDimension(onsetMs, onsetTol, 0.2);
+    const durPoints = scoreDimension(durMs, durTol, 0.2);
     const rhythmPoints = Math.round(onsetWeight * onsetPoints + (1 - onsetWeight) * durPoints);
 
     // 检测问题

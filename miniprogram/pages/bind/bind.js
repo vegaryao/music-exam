@@ -30,6 +30,10 @@ Page({
       wx.showToast({ title: '请输入班级码', icon: 'none' });
       return;
     }
+    if (!realName.trim()) {
+      wx.showToast({ title: '请输入你的名字', icon: 'none' });
+      return;
+    }
 
     this.setData({ loading: true });
     try {

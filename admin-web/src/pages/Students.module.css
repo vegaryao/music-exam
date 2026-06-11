@@ -1,24 +1,91 @@
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
+.countBadge {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  background: var(--color-primary-bg);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
 }
 
-.pageTitle {
-  font-size: 22px;
-  font-weight: 700;
+.statsRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.statCard {
+  flex: 1;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.statNumber {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.statWarn .statNumber {
+  color: var(--color-accent-teal);
+}
+
+.filterRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.studentName {
+  font-weight: 600;
   color: var(--color-text);
 }
 
-.filter {
-  margin-bottom: 20px;
-  display: flex;
+.studentMeta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-left: 8px;
 }
 
-.empty {
-  text-align: center;
+.unbound {
+  font-size: 12px;
   color: var(--color-text-muted);
-  padding: 80px 0;
-  font-size: 15px;
+  font-style: italic;
+}
+
+.dateCell {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+
+.emptyHint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+.memberExtra {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
 }

@@ -10,6 +10,9 @@ exports.main = async (event) => {
     if (!orgCode || !classCode) {
       return { code: 400, message: '请输入机构码和班级码' };
     }
+    if (!realName || !realName.trim()) {
+      return { code: 400, message: '请输入你的名字' };
+    }
 
     // 1. 校验机构码
     const orgRes = await db.collection('orgs').where({ orgCode }).limit(1).get();
@@ -39,8 +42,15 @@ exports.main = async (event) => {
     if (exist.data.length) {
       await db.collection('users').doc(exist.data[0]._id).update({ data: userData });
     } else {
+      // 新用户：默认试用会员
       await db.collection('users').add({
-        data: { ...userData, createdAt: db.serverDate() },
+        data: {
+          ...userData,
+          memberType: 'trial',
+          trialQuestions: 50,
+          memberExpireAt: null,
+          createdAt: db.serverDate(),
+        },
       });
     }
 

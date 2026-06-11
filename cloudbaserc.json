@@ -17,6 +17,9 @@
     { "name": "admin-web-create-user", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "admin-web-update-user", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "admin-web-delete-user", "timeout": 30, "runtime": "Nodejs18.15" },
-    { "name": "admin-web-reset-binding", "timeout": 30, "runtime": "Nodejs18.15" }
+    { "name": "admin-web-reset-binding", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "org-bind", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "auth-login", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "vocal-score", "timeout": 60, "runtime": "Nodejs18.15" }
   ]
 }
