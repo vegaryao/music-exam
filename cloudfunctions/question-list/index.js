@@ -10,8 +10,8 @@ exports.main = async (event) => {
   if (subject) where.subject = subject;
   if (timeSignature) where['scoreSpec.timeSignature'] = timeSignature;
 
-  // 视唱题需要额外字段（scoreSpec、谱面图等），但列表不返回完整 notes
   const isVocal = subject === 'sight_singing';
+  const isEar = subject === 'ear_training';
   const field = isVocal
     ? {
         id: true, type: true, topicId: true, subject: true,
@@ -19,9 +19,16 @@ exports.main = async (event) => {
         scoreImageUrl: true, maxRecordSeconds: true, practiceRetries: true,
         examMode: true
       }
+    : isEar
+    ? {
+        id: true, type: true, topicId: true, subject: true,
+        stem: true, options: true, score: true,
+        imageUrl: true, audioUrl: true
+      }
     : {
         id: true, type: true, topicId: true,
-        stem: true, options: true, score: true
+        stem: true, options: true, score: true,
+        answer: true, analysis: true
       };
 
   const coll = db.collection('questions');

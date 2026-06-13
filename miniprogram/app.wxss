@@ -149,6 +149,12 @@ page {
   color: #6190E8;
 }
 
+.ico-ear {
+  background: #FDF2E9;
+  border-color: #E67E22;
+  color: #D68910;
+}
+
 .ico-vocal {
   background: #E8F8F5;
   border-color: #7DC4CC;

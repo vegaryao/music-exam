@@ -1,0 +1,25 @@
+<nav-bar title="练耳听辨" showBack="{{true}}"></nav-bar>
+<view class="container">
+  <view class="header">
+    <view class="title">练耳听辨</view>
+    <view class="subtitle">听音练习 · 看图辨音</view>
+  </view>
+
+  <block wx:for="{{sections}}" wx:key="id">
+    <view class="section-title">{{item.name}}</view>
+    <view class="topic-grid">
+      <view
+        wx:for="{{item.children}}"
+        wx:for-item="topic"
+        wx:key="id"
+        class="card topic-card"
+        style="border-left: 6rpx solid {{topic.color}}"
+        data-topic-id="{{topic.id}}"
+        bindtap="goTopicPractice"
+      >
+        <view class="topic-name">{{topic.name}}</view>
+        <view class="topic-arrow">›</view>
+      </view>
+    </view>
+  </block>
+</view>

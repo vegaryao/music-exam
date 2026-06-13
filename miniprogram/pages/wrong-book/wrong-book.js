@@ -53,8 +53,12 @@ Page({
   },
 
   goPractice(e) {
-    const topicId = e.currentTarget.dataset.topicId;
-    wx.navigateTo({ url: `/pages/theory-practice/theory-practice?topicId=${topicId || ''}` });
+    const { id, subject, topicId } = e.currentTarget.dataset;
+    if (subject === 'ear_training') {
+      wx.navigateTo({ url: `/pages/ear-training-practice/ear-training-practice?topicId=${topicId || ''}` });
+    } else {
+      wx.navigateTo({ url: `/pages/theory-practice/theory-practice?topicId=${topicId || ''}` });
+    }
   },
 
   practiceAll() {
@@ -72,6 +76,12 @@ Page({
       }
     });
 
+    // 判断科目：如果大部分是练耳题则跳转练耳练习，否则乐理
+    const earCount = unique.filter(item => item.subject === 'ear_training').length;
+    const targetPage = earCount > unique.length / 2
+      ? '/pages/ear-training-practice/ear-training-practice'
+      : '/pages/theory-practice/theory-practice';
+
     getApp().globalData.wrongPracticeData = {
       questions: unique.map((item) => ({
         id: item.id,
@@ -81,8 +91,11 @@ Page({
         answer: item.answer,
         analysis: item.analysis,
         score: item.score || 2,
+        subject: item.subject,
+        imageUrl: item.imageUrl,
+        audioUrl: item.audioUrl,
       })),
     };
-    wx.navigateTo({ url: '/pages/exam/exam?source=wrongbook' });
+    wx.navigateTo({ url: `/pages/exam/exam?source=wrongbook` });
   },
 });

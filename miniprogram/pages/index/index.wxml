@@ -4,7 +4,7 @@
   <view class="hero-card">
     <view class="hero-notes">♪ ♫ ♬ ♩</view>
     <view class="hero-title">音乐联考习题宝典</view>
-    <view class="hero-subtitle">乐理 · 视唱 · 智能练习</view>
+    <view class="hero-subtitle">乐理 · 练耳 · 视唱 · 智能练习</view>
     <view class="hero-sparkles">✦ ♪ ✦</view>
   </view>
 
@@ -33,6 +33,15 @@
       <view class="list-item-body">
         <view class="list-item-title">乐理练习</view>
         <view class="list-item-desc">选择考点，专项突破</view>
+      </view>
+      <view class="list-item-arrow">›</view>
+    </navigator>
+
+    <navigator url="/pages/ear-training-topics/ear-training-topics" class="list-item">
+      <view class="list-item-icon ico-ear">♩</view>
+      <view class="list-item-body">
+        <view class="list-item-title">练耳听辨</view>
+        <view class="list-item-desc">听音练习，看图辨音</view>
       </view>
       <view class="list-item-arrow">›</view>
     </navigator>

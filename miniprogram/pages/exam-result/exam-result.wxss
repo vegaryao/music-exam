@@ -148,6 +148,45 @@
   color: #e74c3c;
 }
 
+/* 填空回顾 */
+.fill-review {
+  padding: 8rpx 0;
+}
+
+.fill-answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+  background: #f8f8f8;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+}
+
+.fill-answer-label {
+  font-weight: 600;
+  color: #666;
+}
+
+.fill-correct-ans {
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.fill-user-ans {
+  font-weight: 600;
+}
+
+.fill-user-ans.user-ok {
+  color: #27ae60;
+}
+
+.fill-user-ans.user-fail {
+  color: #e74c3c;
+}
+
 /* 解析 */
 .analysis-box {
   margin-top: 16rpx;

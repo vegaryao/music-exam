@@ -128,6 +128,38 @@
   margin-top: 20rpx;
 }
 
+.btn-practice {
+  background: #F5F0F7;
+  color: #BC95C6;
+  border: 2rpx solid #BC95C6;
+}
+
+/* 填空答案回顾 */
+.fill-review {
+  padding: 8rpx 0;
+}
+
+.fill-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 16rpx;
+  margin-bottom: 8rpx;
+  background: #f8f8f8;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.fill-answer-label {
+  font-weight: 600;
+  color: #666;
+}
+
+.fill-correct-ans {
+  color: #27ae60;
+  font-weight: 600;
+}
+
 .btn-outline-sm {
   background: var(--color-surface);
   color: var(--color-primary);

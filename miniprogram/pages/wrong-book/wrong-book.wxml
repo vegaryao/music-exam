@@ -12,26 +12,38 @@
     wx:key="_id"
     class="card wb-item"
     data-id="{{item.id}}"
+    data-subject="{{item.subject}}"
+    data-topic-id="{{item.topicId}}"
     bindtap="toggleExpand"
   >
     <view class="wb-header">
-      <text class="wb-tag">{{item.type === 'single_choice' ? '单选' : item.type === 'multiple_choice' ? '多选' : '判断'}}</text>
+      <text class="wb-tag">{{item.type === 'single_choice' ? '单选' : item.type === 'multiple_choice' ? '多选' : item.type === 'fill_blank' ? '填空' : '判断'}}</text>
       <text class="wb-stem">{{item.stem}}</text>
       <text class="expand-icon">{{expandedId === item.id ? '▲' : '▼'}}</text>
     </view>
 
-    <!-- 展开：选项 + 正确答案 + 解析 + 操作 -->
+    <!-- 展开：选项/填空答案 + 正确答案 + 解析 + 操作 -->
     <view class="wb-detail" wx:if="{{expandedId === item.id}}">
-      <!-- 选项 -->
-      <view
-        wx:for="{{item.options}}"
-        wx:key="key"
-        class="wb-option {{W.includes(item.answer, opt.key) ? 'opt-correct' : ''}}"
-        wx:for-item="opt"
-      >
-        <text class="opt-key">{{opt.key}}.</text>
-        <text class="opt-text">{{opt.text}}</text>
-        <text class="opt-tag" wx:if="{{W.includes(item.answer, opt.key)}}">✓ 正确答案</text>
+      <!-- 填空：显示正确答案 -->
+      <view wx:if="{{item.type === 'fill_blank'}}" class="fill-review">
+        <view wx:for="{{item.answer}}" wx:key="index" class="fill-answer-row">
+          <text class="fill-answer-label">第{{index + 1}}空</text>
+          <text class="fill-correct-ans">{{item.answer[index]}}</text>
+        </view>
+      </view>
+
+      <!-- 选择题：选项列表 -->
+      <view wx:else>
+        <view
+          wx:for="{{item.options}}"
+          wx:key="key"
+          class="wb-option {{W.includes(item.answer, opt.key) ? 'opt-correct' : ''}}"
+          wx:for-item="opt"
+        >
+          <text class="opt-key">{{opt.key}}.</text>
+          <text class="opt-text">{{opt.text}}</text>
+          <text class="opt-tag" wx:if="{{W.includes(item.answer, opt.key)}}">✓ 正确答案</text>
+        </view>
       </view>
 
       <view class="analysis-box" wx:if="{{item.analysis}}">
@@ -40,6 +52,7 @@
       </view>
 
       <view class="wb-actions">
+        <button class="btn-sm btn-practice" data-id="{{item.id}}" data-subject="{{item.subject}}" data-topic-id="{{item.topicId}}" catchtap="goPractice" size="mini">去练习</button>
         <button class="btn-sm btn-danger" data-id="{{item.id}}" data-_id="{{item._id}}" catchtap="onRemove" size="mini">移除</button>
       </view>
     </view>

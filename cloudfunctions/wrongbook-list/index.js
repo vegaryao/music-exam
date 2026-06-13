@@ -27,7 +27,7 @@ exports.main = async (event) => {
     const qids = entries.map((e) => e.questionId);
     const { data: questions } = await db.collection('questions')
       .where({ id: _.in(qids) })
-      .field({ id: true, type: true, topicId: true, stem: true, options: true, answer: true, analysis: true, score: true })
+      .field({ id: true, type: true, topicId: true, subject: true, stem: true, options: true, answer: true, analysis: true, score: true, imageUrl: true, audioUrl: true })
       .get();
 
     const qMap = {};

@@ -4,6 +4,8 @@
     "pages/bind/bind",
     "pages/theory-topics/theory-topics",
     "pages/theory-practice/theory-practice",
+    "pages/ear-training-topics/ear-training-topics",
+    "pages/ear-training-practice/ear-training-practice",
     "pages/vocal-topics/vocal-topics",
     "pages/vocal-practice/vocal-practice",
     "pages/exam/exam",

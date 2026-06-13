@@ -1,0 +1,96 @@
+<nav-bar title="练耳听辨" showBack="{{true}}"></nav-bar>
+<wxs module="W" src="/utils/wxs-helpers.wxs" />
+<view class="container" wx:if="{{!loading && questions.length}}">
+  <!-- 进度 + 答题卡 -->
+  <view class="progress">
+    <text>第 {{currentIndex + 1}} / {{questions.length}} 题</text>
+  </view>
+  <scroll-view class="answer-sheet" scroll-x>
+    <view
+      wx:for="{{questions}}"
+      wx:key="id"
+      class="sheet-dot {{index === currentIndex ? 'sheet-current' : ''}} {{answers[item.id].length ? 'sheet-done' : ''}}"
+      data-index="{{index}}"
+      bindtap="jumpTo"
+    >{{index + 1}}</view>
+  </scroll-view>
+
+  <!-- 题目卡片 -->
+  <view class="card question-card">
+    <view class="meta">
+      <text class="type-tag">{{questions[currentIndex].type === 'fill_blank' ? '填空' : questions[currentIndex].type === 'multiple_choice' ? '多选' : '单选'}}</text>
+      <text class="score">分值 {{questions[currentIndex].score || 2}} 分</text>
+    </view>
+
+    <!-- 谱面图片 -->
+    <image
+      wx:if="{{imageUrlMap[questions[currentIndex].imageUrl]}}"
+      class="question-image"
+      src="{{imageUrlMap[questions[currentIndex].imageUrl]}}"
+      mode="widthFix"
+      bindtap="previewImage"
+    />
+
+    <!-- 音频播放条 -->
+    <view class="audio-bar" bindtap="playAudio">
+      <text class="audio-icon">{{audioPlaying ? '⏸' : '▶'}}</text>
+      <view class="audio-progress-track">
+        <view class="audio-progress-fill" style="width: {{audioDuration ? audioCurrentTime/audioDuration*100 : 0}}%"></view>
+      </view>
+      <text class="audio-time">{{formatTime(audioCurrentTime)}} / {{formatTime(audioDuration)}}</text>
+    </view>
+
+    <!-- 题干 -->
+    <view class="stem">{{questions[currentIndex].stem}}</view>
+
+    <!-- 选择题区：单选/多选/判断 -->
+    <view wx:if="{{questions[currentIndex].type !== 'fill_blank'}}">
+      <view
+        wx:for="{{questions[currentIndex].options}}"
+        wx:key="key"
+        class="option {{W.includes(selected, item.key) ? 'selected' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTapOption"
+      >
+        <view class="option-key">{{W.includes(selected, item.key) ? '●' : '○'}} {{item.key}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <!-- 填空区 -->
+    <view class="fill-blank-area" wx:else>
+      <view wx:for="{{questions[currentIndex].answer}}" wx:key="index" class="blank-row">
+        <text class="blank-label">第{{index + 1}}空</text>
+        <input
+          class="blank-input"
+          maxlength="4"
+          placeholder="输入大写字母"
+          value="{{fillAnswers[index]}}"
+          data-index="{{index}}"
+          bindinput="onFillInput"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="actions">
+    <button class="btn-nav" bindtap="goPrev" disabled="{{currentIndex === 0}}">上一题</button>
+    <button class="btn-nav" bindtap="goNext" disabled="{{currentIndex >= questions.length - 1}}">下一题</button>
+  </view>
+
+  <view class="submit-area">
+    <button class="btn-submit-all" bindtap="submitAll" loading="{{submitting}}">交卷（已答 {{answeredCount}} / {{questions.length}}）</button>
+  </view>
+</view>
+
+<!-- 空态 -->
+<view class="empty" wx:elif="{{!loading}}">
+  <view class="empty-text">该考点暂无题目</view>
+  <navigator url="/pages/ear-training-topics/ear-training-topics" class="btn-back">返回考点列表</navigator>
+</view>
+
+<!-- 加载态 -->
+<view class="loading" wx:else>
+  <text>加载中…</text>
+</view>
