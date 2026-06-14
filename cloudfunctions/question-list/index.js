@@ -23,7 +23,8 @@ exports.main = async (event) => {
     ? {
         id: true, type: true, topicId: true, subject: true,
         stem: true, options: true, score: true,
-        imageUrl: true, audioUrl: true
+        imageUrl: true, audioUrl: true,
+        answer: true, analysis: true
       }
     : {
         id: true, type: true, topicId: true,

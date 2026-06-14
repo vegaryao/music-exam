@@ -20,6 +20,8 @@
     { "name": "admin-web-reset-binding", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "org-bind", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "auth-login", "timeout": 30, "runtime": "Nodejs18.15" },
-    { "name": "vocal-score", "timeout": 60, "runtime": "Nodejs18.15" }
+    { "name": "vocal-score", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "admin-clear-questions", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "admin-import-questions", "timeout": 60, "runtime": "Nodejs18.15" }
   ]
 }

@@ -10,7 +10,7 @@ const db = cloud.database();
  *   dryRun: boolean    仅统计不实际删除（默认 true，安全起见）
  */
 exports.main = async (event) => {
-  const { keepIds = [], keepPrefix = '', dryRun = false } = event;
+  const { keepIds = [], keepPrefix = '', keepPrefixes = [], dryRun = false } = event;
 
   try {
     // 查询所有题目（一次最多 1000 条）
@@ -28,9 +28,10 @@ exports.main = async (event) => {
     }
 
     // 过滤要删除的
+    const prefixes = keepPrefix ? [keepPrefix, ...keepPrefixes] : keepPrefixes;
     const toDelete = all.filter((q) => {
       if (keepIds.includes(q.id)) return false;
-      if (keepPrefix && q.id && q.id.startsWith(keepPrefix)) return false;
+      if (prefixes.some((p) => q.id && q.id.startsWith(p))) return false;
       return true;
     });
 

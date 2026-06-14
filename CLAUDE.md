@@ -1,6 +1,6 @@
 # 广东音乐高考 · 视唱练耳乐理答题小程序
 
-机构版微信小程序。Phase 1 **乐理**已内测；Phase 2 练耳**暂停**；当前开发 **Phase 3 视唱**（谱面 + 录音 + 自动评分已调通）。
+机构版微信小程序。Phase 1 **乐理**已内测；Phase 2 **练耳**开发中；Phase 3 **视唱**已上线。
 
 ## 技术栈
 
@@ -50,7 +50,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - `multiple_choice` 多选（部分得分可二期）
 - `true_false` 判断
 
-听辨、记谱题型属 Phase 2（暂停）。视唱自动评分见 `docs/phase-3-scoring.md`（音准+节奏，参考全民K歌）。
+听辨、记谱题型属 Phase 2（开发中）。视唱自动评分见 `docs/phase-3-scoring.md`（音准+节奏，参考全民K歌）。
 
 ## 环境与配置
 
@@ -60,8 +60,8 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 ## 协作方式
 
 1. Phase 1 已完成见 `tasks/phase-1-mvp.md`
-2. **Phase 3 视唱**按 `tasks/phase-3-plan.md` 执行
-3. Phase 2 练耳暂停，勿在主项目实现 `ear_training`
+2. **Phase 3 视唱**已上线，按 `tasks/phase-3-plan.md` 执行
+3. **Phase 2 练耳**开发中
 4. 大改前先读 `docs/PLAN.md` 与 `docs/api-contract.md`
 5. 乐理题库：Excel → `node tools/import-questions.js` → 云库 `questions`
 6. Cursor 负责架构与任务文档；Claude Code 负责实现；冲突时以 `docs/` 为准
@@ -129,7 +129,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 | 项目 | 内容 |
 |------|------|
-| 题目数 | 40 题（VOC-GD-0101 ~ 0140） |
+| 题目数 | 108 题（VOC-GD-0101 ~ 0208） |
 | 调性分布 | F大调 20 题 + G大调 20 题 |
 | 难度 | 全部 L1（基础），♩=60，8-10 小节 |
 | 素材 | 每题配 MIDI（scoreSpec.notes 来源）+ PNG 谱面图 |
@@ -351,4 +351,73 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 **现象**：X/8 拍和 4/4 拍共用同一套评分管线，但之前的回归测试只有 4/4 用例，X/8 变速问题未被覆盖。
 **设计**：创建 `data/vocal-golden/manifest.json` 回归测试清单，支持 `generate: perfect/offkey/silent` 或 `wavFile` 两种 WAV 来源，每个用例配置 `expected` 断言区间。`tools/test-vocal-score.js` 自动读取并逐项执行。**教训：评分算法变更后必须同时测试 4/4 和 X/8 两类拍号，尤其是变速场景——两类拍号的 tempoScale 逻辑路径不同，一个回归通过不代表另一个正确。**
+
+## 踩坑记录（Phase 1 题库维护实战）
+
+### 36. Excel 红色/黄色标记驱动批量修正
+
+**现象**：题库 Excel 中用户用红色标记要删除的行、黄色标记修改过的单元格，需批量处理 7 个工作表共 63 行红色删除 + 若干黄色修改保留。
+**方案**：用 openpyxl 遍历所有工作表的 `cell.fill.start_color.rgb` 检测填充色，`FFFF0000` 为红色行加入删除列表，`FFFFFF00` 为黄色行记录到 `_r.txt` 人工确认。**关键：`ws.iter_rows(min_row=2)` 必须遍历所有 sheet（`wb.worksheets`），不能只处理 `wb.active`。**
+**教训：openpyxl 的 fill 检测在不同 Excel 版本间可能不一致（有的返回索引色、有的返回 RGB），优先用 `start_color.rgb` 并做字符串包含判断（`'FF0000' in rgb`）。**
+
+### 37. ABCD 选项顺序批量修正
+
+**现象**：题库 Excel 中选项列顺序被打乱（如 A 列内容到了 C 列），需要把标签和内容整体移回正确位置，但标签内容保持跟随。
+**方案**：Python 读取 A~D 四列内容 → 检测标签前缀（A. / B. / C. / D.）→ 若位置不对（如 B 列内容以 "C." 开头）则按标签重排。非 ABCD 标签的文本（如题目 stem）所在行跳过。遍历所有 worksheet。
+**教训：选项标签是"身份"而非"位置"——重排逻辑应以标签内容匹配为主，而非假设列位置对应。**
+
+### 38. CloudBase CLI 部署交互确认无 `--yes` 标志
+
+**现象**：`npx cloudbase fn deploy --force` 仍弹出交互式确认"是否使用默认配置?"，无法在脚本中全自动。
+**解决**：用 `{ echo y; echo y; } | npx cloudbase fn deploy <name>` 管道应答两个确认提示。**教训：微信 CloudBase CLI 的 `--force` 只跳过部分确认，不是完整的非交互模式。**
+
+### 39. 云函数 timeout 需两处配置
+
+**现象**：`admin-clear-questions` 批量删除超时（15s），但 config.json 已设 timeout: 60。
+**根因**：`cloudbaserc.json` 中的 `functions[].timeout` 和 `config.json` 中的 `timeout` 是两层配置，CLI 部署时以 cloudbaserc.json 为准覆盖 config.json。漏改 cloudbaserc.json → 实际 timeout 仍为默认 15s。
+**解决**：两处都改为 60 秒。cloudbaserc.json 中给 `admin-clear-questions` 和 `admin-import-questions` 添加 `timeout: 60` 条目。
+**教训：云函数配置有两层——cloudbaserc.json（部署清单）和 config.json（函数本地配置），修改 timeout 必须两边同步。**
+
+### 40. 批量删除云函数设计：keepPrefixes 数组
+
+**现象**：乐理题（TY-GD-*）需全部删除，但要保留视唱（VOC-GD-*）和练耳（EAR-GD-*）。原 `keepPrefix` 只支持单个字符串。
+**解决**：扩展 `admin-clear-questions` 入参：`keepPrefixes: string[]`，与 `keepPrefix` 合并为 `prefixes` 数组做过滤。保留向下兼容（`keepPrefix` 单字符串仍可用）。
+**教训：删除类云函数的"保留条件"用数组而非单值——题库前缀种类会随 Phase 增加，单值设计必然返工。**
+
+### 41. 逐条删除 vs 批量删除的性能权衡
+
+**现象**：514 道乐理题逐条 `.doc(id).remove()`，每次调用一次数据库 API，15 秒内删不完。
+**根因**：微信云 SDK 没有 `where({ id: _.in([...]) }).remove()` 批量删除能力。
+**解决**：timeout 提升到 60 秒后足够逐条删除。另外分两次执行降低风险：先 dryRun 确认范围，再执行实际删除。
+**教训：云数据库批量操作受 SDK 能力限制，大批量时优先提升 timeout 而非寻找 SDK 不支持的功能。**
+
+### 42. 考点树 JSON/JS 双文件同步
+
+**现象**：前端乐理考点树存在两个文件——`topic-tree.json`（数据源）和 `topic-tree.js`（CommonJS 导出），修改需同步。
+**解决**：删除综合题后同时更新两个文件。**教训：同一数据的多份副本必须在每次修改后全量同步，最好有构建脚本统一生成。**
+
+### 43. Python 控制台中文乱码
+
+**现象**：Windows 下 Python `print()` 输出中文在终端显示乱码，影响 Excel 处理结果的即时查看。
+**解决**：将结果写入 UTF-8 文件（`_r.txt`），再用 Read 工具或编辑器查看。**教训：Windows + Python + 中文输出是不可靠组合，调试信息走文件输出更稳定。**
+
+## 当前项目进度（2026-06-14）
+
+### Phase 1 乐理
+- 题库：405 道（原1-300 + 新301-600 合并），5 个考点板块（音程识别/和弦识别/调式调性/节拍节奏/记谱法），综合题已废弃
+- 功能：练习/模考/错题本/统计 完整
+- 管理后台 Web：机构/班级/教师/学生管理完整
+- 最近操作：2026-06-14 全量题库清洗（红黄标记修正 + ABCD顺序修复 + 云库清空重导 405 题）
+
+### Phase 2 练耳
+- 开发中，数据保留（EAR-GD-* 前缀）
+
+### Phase 3 视唱
+- 已上线
+- 评分管道：22050Hz 付费版，YIN + F0后处理 + DTW + scorer v2.0 已调通
+- 108 题 VOC-GD-0101~0208
+- 前端：vocal-recorder + vocal-piano-roll + vocal-score-result 组件完备
+- 变速评分（practiceTempo）支持 4/4 和 X/8 拍
+- Canvas 动态缩放适配长时长内容
+- 回归测试脚手架就绪
 

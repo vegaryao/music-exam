@@ -153,10 +153,20 @@ Page({
       this.stopAudio();
       return;
     }
+
+    // 如果已有实例且 src 相同，直接 seek(0) 重播
+    if (this._audioCtx && this._audioSrc === url) {
+      this._audioCtx.seek(0);
+      this._audioCtx.play();
+      return;
+    }
+
     if (this._audioCtx) {
       this._audioCtx.destroy();
       this._audioCtx = null;
     }
+    this._audioSrc = url;
+
     const audio = wx.createInnerAudioContext();
     audio.src = url;
     audio.autoplay = true;
@@ -182,13 +192,15 @@ Page({
       this._audioCtx.destroy();
       this._audioCtx = null;
     }
+    this._audioSrc = null;
     this.setData({ audioPlaying: false, audioCurrentTime: 0, audioDuration: 0 });
   },
 
   formatTime(sec) {
     const s = Math.floor(sec || 0);
     const m = Math.floor(s / 60);
-    return m + ':' + String(s % 60).padStart(2, '0');
+    const secPart = s % 60;
+    return m + ':' + (secPart < 10 ? '0' : '') + secPart;
   },
 
   // === 图片预览 ===
@@ -272,6 +284,8 @@ Page({
         options: q.options,
         type: q.type,
         analysis: q.analysis || '',
+        imageUrl: q.imageUrl || '',
+        audioUrl: q.audioUrl || '',
       });
 
       if (!correct) {

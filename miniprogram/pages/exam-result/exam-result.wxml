@@ -28,12 +28,30 @@
 
     <!-- 展开详析 -->
     <view class="review-detail" wx:if="{{expandedIndex === index}}">
+      <!-- 原题图片（练耳谱面） -->
+      <image
+        wx:if="{{item.imageUrl}}"
+        class="review-image"
+        src="{{item.imageUrl}}"
+        mode="widthFix"
+        bindtap="previewImage"
+        data-url="{{item.imageUrl}}"
+      />
+      <!-- 音频回听 -->
+      <view wx:if="{{item.audioUrl}}" class="audio-bar" bindtap="toggleAudio" data-index="{{index}}" data-url="{{item.audioUrl}}">
+        <text class="audio-icon">{{audioPlayingIndex === index ? '⏸' : '▶'}}</text>
+        <view class="audio-progress-track">
+          <view class="audio-progress-fill" style="width: {{audioPlayingIndex === index && audioDuration ? audioCurrentTime/audioDuration*100 : 0}}%"></view>
+        </view>
+        <text class="audio-time" wx:if="{{audioPlayingIndex === index}}">{{formatTime(audioCurrentTime)}} / {{formatTime(audioDuration)}}</text>
+        <text class="audio-time" wx:else>点击播放</text>
+      </view>
       <!-- 填空：显示用户填写 vs 正确答案 -->
       <view wx:if="{{item.type === 'fill_blank'}}" class="fill-review">
-        <view wx:for="{{item.correctAnswer}}" wx:key="index" class="fill-answer-row">
+        <view wx:for="{{item.correctAnswer}}" wx:for-item="ans" wx:key="index" class="fill-answer-row">
           <text class="fill-answer-label">第{{index + 1}}空</text>
-          <text class="fill-correct-ans">正确答案：{{item.correctAnswer[index]}}</text>
-          <text class="fill-user-ans {{item.correctAnswer[index] === item.userAnswer[index] ? 'user-ok' : 'user-fail'}}">你的答案：{{item.userAnswer[index] || '（空）'}}</text>
+          <text class="fill-correct-ans">正确答案：{{ans}}</text>
+          <text class="fill-user-ans {{ans === item.userAnswer[index] ? 'user-ok' : 'user-fail'}}">你的答案：{{item.userAnswer[index] || '（空）'}}</text>
         </view>
       </view>
 
