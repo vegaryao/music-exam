@@ -41,7 +41,12 @@
       "Bash(mv data/vocal-papers-import.json data/_batch_backup/)",
       "Bash(mv data/_batch_backup/vocal-lite-batch-*.json data/)",
       "Bash(mv data/_batch_backup/vocal-asset-batch-*.json data/)",
-      "Bash(git status *)"
+      "Bash(git status *)",
+      "Bash(pandoc *)",
+      "Bash(grep \"\\\\.mid$\")",
+      "Bash(sort -t. -k1 -n)",
+      "Bash(grep \"\\\\.docx$\")",
+      "Bash(git commit *)"
     ]
   }
 }
