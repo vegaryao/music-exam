@@ -474,7 +474,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 ### Phase 3 视唱
 - 已上线
 - 评分管道：22050Hz 付费版，YIN + F0后处理 + DTW + scorer v2.0 已调通
-- 252 题 VOC-GD-0101~0352
+- 319 题 VOC-GD-0101~0419
 - 前端：vocal-recorder + vocal-piano-roll + vocal-score-result 组件完备
 - 变速评分（practiceTempo）支持 4/4 和 X/8 拍
 - Canvas 动态缩放适配长时长内容
@@ -494,7 +494,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 ### Phase 3 视唱
 - 已上线，180 题 VOC-GD-0101~0280
 - 素材齐全（252 对 MIDI + PNG），评分管道稳定
-- 2026-06-15: 第5批 72 题 (181-252) 导入中，全部 C大调
+- 2026-06-15: 第5批 72 题 (181-252) + 第6批 67 题 (253-319) 已导入，全部 C大调
 
 ## 下一步（优先级排序）
 
