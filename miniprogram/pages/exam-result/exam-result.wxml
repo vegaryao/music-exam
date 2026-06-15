@@ -21,7 +21,7 @@
     <!-- 题目标题 -->
     <view class="review-header" data-index="{{index}}" bindtap="toggleExpand">
       <text class="review-num">{{index + 1}}.</text>
-      <text class="review-stem">{{item.stem}}</text>
+      <text wx:if="{{item.subject !== 'ear_training'}}" class="review-stem">{{item.stem}}</text>
       <text class="review-badge {{item.correct ? 'badge-ok' : 'badge-fail'}}">{{item.correct ? '✓' : '✗'}}</text>
       <text class="expand-icon">{{expandedIndex === index ? '▲' : '▼'}}</text>
     </view>

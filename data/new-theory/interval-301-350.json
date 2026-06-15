@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "TY-GD-301",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "旋律音程与和声音程的区别在于？",
+    "options": [
+      {
+        "key": "B",
+        "text": "旋律音程两音先后发声，和声音程同时发声"
+      },
+      {
+        "key": "A",
+        "text": "旋律音程两音同时发声，和声音程先后发声"
+      },
+      {
+        "key": "C",
+        "text": "旋律音程度数更大"
+      },
+      {
+        "key": "D",
+        "text": "和声音程只存在于和弦中"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "旋律音程的两个音先后发声（横向），和声音程的两个音同时发声（纵向）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-302",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "音程中低的音称为冠音，高的音称为根音。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "音程中低的音称为根音，高的音称为冠音。题目说法正好相反。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-303",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "C-升G 是何种音程？",
+    "options": [
+      {
+        "key": "C",
+        "text": "减六度"
+      },
+      {
+        "key": "A",
+        "text": "纯五度"
+      },
+      {
+        "key": "B",
+        "text": "增五度"
+      },
+      {
+        "key": "D",
+        "text": "小六度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "C到G是纯五度（7个半音）。C到升G是8个半音，比纯五度多一个半音，为增五度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-304",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪些音程是小三度？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "D-F"
+      },
+      {
+        "key": "B",
+        "text": "E-G"
+      },
+      {
+        "key": "C",
+        "text": "C-降E"
+      },
+      {
+        "key": "D",
+        "text": "F-A"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "小三度=3个半音。D-F=3半音（小三度），E-G=3半音（小三度），C-降E=3半音（小三度）。F-A=4半音（大三度）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-305",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "大二度和小二度都是不协和音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "大小二度、大小七度及一切增减音程都属于不协和音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-306",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "增四度的转位是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "纯五度"
+      },
+      {
+        "key": "A",
+        "text": "减四度"
+      },
+      {
+        "key": "B",
+        "text": "减五度"
+      },
+      {
+        "key": "D",
+        "text": "增五度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "音程转位规则：增变减，度数=9-原度数。增四度转位=减五度（9-4=5，增变减）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-307",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪个是完全协和音程？",
+    "options": [
+      {
+        "key": "C",
+        "text": "小六度"
+      },
+      {
+        "key": "A",
+        "text": "大三度"
+      },
+      {
+        "key": "B",
+        "text": "纯四度"
+      },
+      {
+        "key": "D",
+        "text": "大二度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "完全协和音程：纯四度、纯五度。大三度和小六度属于不完全协和音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-308",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪些是自然音程？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "纯四度"
+      },
+      {
+        "key": "B",
+        "text": "增四度"
+      },
+      {
+        "key": "C",
+        "text": "大六度"
+      },
+      {
+        "key": "D",
+        "text": "减七度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "自然音程包括纯一四五八度、大小二三六七度、增四度和减五度。以上四个选项都是自然音程，增四度和减五度也属于自然音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-309",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "纯五度的转位是纯四度。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "纯音程转位仍为纯音程，度数=9-5=4。所以纯五度转位为纯四度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-310",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "复音程「大十度」的单音程形式是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "大三度"
+      },
+      {
+        "key": "B",
+        "text": "大十度无法化简"
+      },
+      {
+        "key": "C",
+        "text": "纯四度"
+      },
+      {
+        "key": "D",
+        "text": "大六度"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "复音程化单规则：度数减7，性质不变。大十度减7=大三度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-311",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪个音程的转位是小六度？",
+    "options": [
+      {
+        "key": "A",
+        "text": "大三度"
+      },
+      {
+        "key": "B",
+        "text": "小三度"
+      },
+      {
+        "key": "C",
+        "text": "纯四度"
+      },
+      {
+        "key": "D",
+        "text": "减五度"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "大→小，9-6=3。小六度转位为大三度。反过来大三度转位为小六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-313",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "减七度的半音数是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "11个"
+      },
+      {
+        "key": "B",
+        "text": "10个"
+      },
+      {
+        "key": "C",
+        "text": "8个"
+      },
+      {
+        "key": "A",
+        "text": "9个"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "减七度：比小七度（10半音）少一个半音 = 9个半音。例如D到重降B为减七度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-314",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "以下哪些音程的转位是正确的？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "大二度→小七度"
+      },
+      {
+        "key": "B",
+        "text": "增四度→减五度"
+      },
+      {
+        "key": "C",
+        "text": "小三度→大六度"
+      },
+      {
+        "key": "D",
+        "text": "纯一度→纯八度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "音程转位规则：大↔小、增↔减、纯↔纯，度数=9-原度数。以上全对：大二度(2)→小七度(7)、增四度(4)→减五度(5)、小三度(3)→大六度(6)、纯一度(1)→纯八度(8)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-315",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "以下哪种音程属于变化音程？",
+    "options": [
+      {
+        "key": "B",
+        "text": "大三度"
+      },
+      {
+        "key": "A",
+        "text": "增二度"
+      },
+      {
+        "key": "C",
+        "text": "纯五度"
+      },
+      {
+        "key": "D",
+        "text": "增四度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "增二度是变化音程（自然大调中没有）。增四度和减五度虽含变音但属于自然音程。大三度、纯五度都是自然音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-316",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "纯八度内包含12个半音。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "纯八度恰好是12个半音，频率比为2:1。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-317",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "音程「D-降B」是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "小六度"
+      },
+      {
+        "key": "B",
+        "text": "大六度"
+      },
+      {
+        "key": "C",
+        "text": "减六度"
+      },
+      {
+        "key": "D",
+        "text": "增五度"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "D到B是大六度（9半音）。D到降B是8个半音，比大六度少一个半音=小六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-318",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪些是不协和音程？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "小二度"
+      },
+      {
+        "key": "B",
+        "text": "大七度"
+      },
+      {
+        "key": "C",
+        "text": "增四度"
+      },
+      {
+        "key": "D",
+        "text": "纯五度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "不协和音程：大小二度、大小七度、一切增减音程（含增四度）。纯五度是完全协和音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-319",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "E-升C 是何种音程？",
+    "options": [
+      {
+        "key": "B",
+        "text": "小六度"
+      },
+      {
+        "key": "A",
+        "text": "大六度"
+      },
+      {
+        "key": "C",
+        "text": "增五度"
+      },
+      {
+        "key": "D",
+        "text": "减七度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "E到C是小六度（8半音）。E到升C是9个半音=大六度。线间：E→C是六度，升C增加半音变为大六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-320",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "大音程缩小一个半音变成小音程，再缩小一个半音变成减音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "音程性质变化规律：大→小→减，每次缩小一个半音。同理，小→大→增，每次扩大一个半音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-321",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "增六度的等音程是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "减七度"
+      },
+      {
+        "key": "B",
+        "text": "大六度"
+      },
+      {
+        "key": "A",
+        "text": "小七度"
+      },
+      {
+        "key": "D",
+        "text": "纯五度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "增六度=10个半音。小七度也是10个半音。两者是等音程（半音数相同，记谱不同）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-322",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪些音程包含6个半音？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "增四度"
+      },
+      {
+        "key": "B",
+        "text": "减五度"
+      },
+      {
+        "key": "C",
+        "text": "纯五度"
+      },
+      {
+        "key": "D",
+        "text": "纯四度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "增四度和减五度都是6个半音（三全音），互为等音程。纯五度=7半音，纯四度=5半音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-323",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "纯一度包含0个半音。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "纯一度是同度，两个相同的音，半音数为0。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-324",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "在大调音阶中，第I级到第VII级是什么音程？",
+    "options": [
+      {
+        "key": "B",
+        "text": "小七度"
+      },
+      {
+        "key": "A",
+        "text": "大七度"
+      },
+      {
+        "key": "C",
+        "text": "减七度"
+      },
+      {
+        "key": "D",
+        "text": "增六度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "在大调音阶中，I级（主音）到VII级（导音）是大七度（11个半音）。如C到B。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-325",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下哪个音程的度数最大？",
+    "options": [
+      {
+        "key": "C",
+        "text": "增一度"
+      },
+      {
+        "key": "B",
+        "text": "减三度"
+      },
+      {
+        "key": "D",
+        "text": "纯四度"
+      },
+      {
+        "key": "A",
+        "text": "大二度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "度数看线间距离：大二度=2度，减三度=3度，增一度=1度，纯四度=4度。纯四度度数最大。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-327",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "B-降E 是何种音程？",
+    "options": [
+      {
+        "key": "C",
+        "text": "大三度"
+      },
+      {
+        "key": "A",
+        "text": "纯四度"
+      },
+      {
+        "key": "B",
+        "text": "减四度"
+      },
+      {
+        "key": "D",
+        "text": "增三度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "C到E是纯四度（5半音）。C到降E是4个半音，比纯四度少一个半音=减四度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-328",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "大音程转位后变为小音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "音程转位性质变化规律：大↔小、增↔减、纯↔纯。所以大音程转位后变为小音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-329",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "增一度的半音数是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "1个"
+      },
+      {
+        "key": "B",
+        "text": "0个"
+      },
+      {
+        "key": "C",
+        "text": "2个"
+      },
+      {
+        "key": "D",
+        "text": "-1个"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "增一度：同度但其中一个音升高半音，如A-升A=1个半音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-330",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下音程中属于不完全协和音程的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "小三度"
+      },
+      {
+        "key": "B",
+        "text": "大六度"
+      },
+      {
+        "key": "C",
+        "text": "纯八度"
+      },
+      {
+        "key": "D",
+        "text": "增四度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "不完全协和音程仅包括大小三度和大小六度。纯八度是极完全协和，增四度是不协和。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-331",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "两个音程半音数相同但记谱不同，称为？",
+    "options": [
+      {
+        "key": "C",
+        "text": "复音程"
+      },
+      {
+        "key": "A",
+        "text": "转位音程"
+      },
+      {
+        "key": "B",
+        "text": "等音程"
+      },
+      {
+        "key": "D",
+        "text": "旋律音程"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "等音程指半音数（实际音高距离）相同但记谱（度数和名称）不同的两个音程。如增四度=减五度（都是6半音）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-332",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "超过纯八度的音程统称为复音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "超过八度的音程称为复音程。不超过八度的称为单音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-333",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "小音程扩大一个半音变成什么音程？",
+    "options": [
+      {
+        "key": "D",
+        "text": "减音程"
+      },
+      {
+        "key": "B",
+        "text": "增音程"
+      },
+      {
+        "key": "C",
+        "text": "纯音程"
+      },
+      {
+        "key": "A",
+        "text": "大音程"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "小音程扩大一个半音变成大音程。再扩大变为增音程。规律：减→小→大→增。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-334",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "升F-降B 是何种音程？",
+    "options": [
+      {
+        "key": "B",
+        "text": "大三度"
+      },
+      {
+        "key": "A",
+        "text": "减四度"
+      },
+      {
+        "key": "C",
+        "text": "小三度"
+      },
+      {
+        "key": "D",
+        "text": "增三度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "F到B是增四度（6半音）。升F到降B：升F比F高半音，降B比B低半音，总共缩了2半音。增四度(6半音)-2=4半音，即减四度。或者看成升F到降B=4半音=减四度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-335",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "小六度扩大两个半音变成？",
+    "options": [
+      {
+        "key": "C",
+        "text": "增五度"
+      },
+      {
+        "key": "B",
+        "text": "大六度"
+      },
+      {
+        "key": "A",
+        "text": "增六度"
+      },
+      {
+        "key": "D",
+        "text": "减七度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "小六度(8半音)→扩大1半音→大六度(9半音)→再扩大1半音→增六度(10半音)。所以扩大两个半音为增六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-336",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "增音程转位后变为减音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "音程转位时，增变减、减变增。增音程转位后一定变为减音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-337",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "在自然小调中，第I级到第III级是什么音程？",
+    "options": [
+      {
+        "key": "D",
+        "text": "减三度"
+      },
+      {
+        "key": "B",
+        "text": "大三度"
+      },
+      {
+        "key": "C",
+        "text": "纯四度"
+      },
+      {
+        "key": "A",
+        "text": "小三度"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "自然小调I-III级是小三度（3半音）。如a小调：A-C为小三度。这是大小调的核心区别之一。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-338",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "减五度解决时通常进行到？",
+    "options": [
+      {
+        "key": "B",
+        "text": "向内收缩到大三度"
+      },
+      {
+        "key": "A",
+        "text": "向外扩张到纯五度"
+      },
+      {
+        "key": "C",
+        "text": "向外扩张到大三度"
+      },
+      {
+        "key": "D",
+        "text": "保持不动"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "减五度（三全音）听觉倾向向内收缩解决，通常进行到大三度或小三度。增四度则向外扩张到小六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-339",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "以下音程中半音数等于7的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "纯五度"
+      },
+      {
+        "key": "B",
+        "text": "减六度"
+      },
+      {
+        "key": "C",
+        "text": "增四度"
+      },
+      {
+        "key": "D",
+        "text": "小六度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "纯五度=7半音。减六度=7半音（大六度9半音-2）。两者是等音程。增四度=6半音，小六度=8半音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-340",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "纯音程既可以扩大也可以缩小。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "纯音程扩大变为增音程（如纯四度→增四度），缩小变为减音程（如纯五度→减五度）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-341",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "音程「A-升D」是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "纯四度"
+      },
+      {
+        "key": "A",
+        "text": "增四度"
+      },
+      {
+        "key": "C",
+        "text": "减五度"
+      },
+      {
+        "key": "D",
+        "text": "大三度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "A到D是纯四度（5半音）。A到升D是6个半音=增四度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-342",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "以下哪些音程的转位是正确的？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "减三度→增六度"
+      },
+      {
+        "key": "B",
+        "text": "纯五度→纯四度"
+      },
+      {
+        "key": "C",
+        "text": "大七度→小二度"
+      },
+      {
+        "key": "D",
+        "text": "增一度→减八度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "全对。减三度(3)→增六度(6)、纯五度(5)→纯四度(4)、大七度(7)→小二度(2)、增一度(1)→减八度(8)。规则：9-原度数=转位度数，性质大↔小、增↔减、纯↔纯。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-343",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "八度以内最大的自然音程是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "大七度"
+      },
+      {
+        "key": "A",
+        "text": "纯八度"
+      },
+      {
+        "key": "C",
+        "text": "减八度"
+      },
+      {
+        "key": "D",
+        "text": "增七度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "八度以内的自然音程中，纯八度度数最大（8度）。大七度虽度数仅次于八度，但八度是八度以内最大的音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-344",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "倍增四度和减五度半音数相等，是等音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "倍增四度=7半音（纯四度5+2）。减五度=6半音（纯五度7-1）。两者不相等。增四度=减五度=6半音才是等音程。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-345",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "复音程「小十三度」化简为单音程是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "大六度"
+      },
+      {
+        "key": "A",
+        "text": "小六度"
+      },
+      {
+        "key": "C",
+        "text": "减七度"
+      },
+      {
+        "key": "D",
+        "text": "纯五度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "复音程化单：度数-7，性质不变。小十三度-7=小六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-346",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "关于音程的度数，以下说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "度数由两音在线谱上的位置决定"
+      },
+      {
+        "key": "B",
+        "text": "C-E和C-降E度数相同"
+      },
+      {
+        "key": "C",
+        "text": "度数相同半音数一定相同"
+      },
+      {
+        "key": "D",
+        "text": "增减音程度数仍按线间计算"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "度数由两音在线谱上包含的线间数决定。C-E和C-降E都是三度，但半音数不同（大三度4半音vs小三度3半音）。所以C错误。增减音程的度数仍按记谱线间计算。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-347",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "G-降A 是何种音程？",
+    "options": [
+      {
+        "key": "C",
+        "text": "减二度"
+      },
+      {
+        "key": "B",
+        "text": "增一度"
+      },
+      {
+        "key": "A",
+        "text": "小二度"
+      },
+      {
+        "key": "D",
+        "text": "大二度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "G到A是大二度（2半音）。G到降A是1个半音=小二度。线间距离为二度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-348",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 1,
+    "stem": "小三度和大六度互为转位音程。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "小三度转位：9-3=6度，小变大=大六度。反过来大六度转位也是小三度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-349",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 3,
+    "stem": "以下关于增四度和减五度的说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "两者半音数相同（6半音）"
+      },
+      {
+        "key": "B",
+        "text": "两者互为转位"
+      },
+      {
+        "key": "C",
+        "text": "两者属于自然音程"
+      },
+      {
+        "key": "D",
+        "text": "两者都是协和音程"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "增四度和减五度都是6半音（A对），互为转位（B对），属于自然音程（C对）。但它们是不协和音程（D错），合称「三全音」。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-350",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "interval",
+    "topicLabel": "音程识别",
+    "difficulty": 2,
+    "stem": "在C大调中，E到C是什么音程？",
+    "options": [
+      {
+        "key": "C",
+        "text": "增五度"
+      },
+      {
+        "key": "B",
+        "text": "大六度"
+      },
+      {
+        "key": "A",
+        "text": "小六度"
+      },
+      {
+        "key": "D",
+        "text": "减七度"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "E到C：E-F-G-A-B-C为六度。半音数=E→F(1)+F→G(2)+G→A(2)+A→B(2)+C→C(1)=8半音。8半音=小六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  }
+]

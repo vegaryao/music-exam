@@ -1,13 +1,23 @@
 <nav-bar title="乐理练习" showBack="{{true}}"></nav-bar>
 <wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container" wx:if="{{!loading && questions.length}}">
-  <!-- 进度 -->
+  <!-- 进度条 -->
   <view class="progress">
     <text>第 {{currentIndex + 1}} / {{questions.length}} 题</text>
-    <text class="answered">已答 {{answeredCount}} 题</text>
   </view>
 
-  <!-- 题目卡片（内联，避免组件编译缓存问题） -->
+  <!-- 答题卡 -->
+  <scroll-view class="answer-sheet" scroll-x>
+    <view
+      wx:for="{{questions}}"
+      wx:key="id"
+      class="sheet-dot {{index === currentIndex ? 'sheet-current' : ''}} {{answers[item.id].length ? 'sheet-done' : ''}}"
+      data-index="{{index}}"
+      bindtap="jumpTo"
+    >{{index + 1}}</view>
+  </scroll-view>
+
+  <!-- 题目卡片 -->
   <view class="card question-card">
     <view class="meta">
       <text class="type-tag">{{questions[currentIndex].type === 'single_choice' ? '单选' : questions[currentIndex].type === 'multiple_choice' ? '多选' : '判断'}}</text>
@@ -19,43 +29,23 @@
     <view
       wx:for="{{questions[currentIndex].options}}"
       wx:key="key"
-      class="option {{W.includes(selected, item.key) ? 'selected' : ''}} {{mode === 'review' ? (W.includes(questions[currentIndex].answer, item.key) ? 'option-correct' : W.includes(selected, item.key) ? 'option-wrong' : '') : ''}}"
+      class="option {{W.includes(selected, item.key) ? 'selected' : ''}}"
       data-key="{{item.key}}"
       bindtap="onTapOption"
     >
       <view class="option-key">{{W.includes(selected, item.key) ? '●' : '○'}} {{item.key}}</view>
       <view class="option-text">{{item.text}}</view>
-      <view class="option-icon" wx:if="{{mode === 'review'}}">
-        <text wx:if="{{W.includes(questions[currentIndex].answer, item.key)}}">✓</text>
-        <text wx:elif="{{W.includes(selected, item.key)}}">✗</text>
-      </view>
-    </view>
-
-    <view class="analysis" wx:if="{{mode === 'review' && answerMap[questions[currentIndex].id].analysis}}">
-      <view class="analysis-title">解析</view>
-      <view class="analysis-text">{{answerMap[questions[currentIndex].id].analysis}}</view>
-    </view>
-  </view>
-
-  <!-- 作答结果 -->
-  <view class="result" wx:if="{{answerMap[questions[currentIndex].id]}}">
-    <view class="result-badge {{answerMap[questions[currentIndex].id].correct ? 'ok' : 'fail'}}">
-      {{answerMap[questions[currentIndex].id].correct ? '✓ 回答正确' : '✗ 回答错误'}}
     </view>
   </view>
 
   <!-- 操作区 -->
   <view class="actions">
     <button class="btn-nav" bindtap="goPrev" disabled="{{currentIndex === 0}}">上一题</button>
-
-    <button
-      wx:if="{{!answerMap[questions[currentIndex].id]}}"
-      class="btn-submit"
-      bindtap="onSubmit"
-      loading="{{submitting}}"
-    >提交</button>
-
     <button class="btn-nav" bindtap="goNext" disabled="{{currentIndex >= questions.length - 1}}">下一题</button>
+  </view>
+
+  <view class="submit-area">
+    <button class="btn-submit-all" bindtap="submitAll" loading="{{submitting}}">交卷（已答 {{answeredCount}} / {{questions.length}}）</button>
   </view>
 </view>
 

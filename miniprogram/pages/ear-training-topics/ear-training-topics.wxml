@@ -5,6 +5,17 @@
     <view class="subtitle">听音练习 · 看图辨音</view>
   </view>
 
+  <!-- 随机练习入口 -->
+  <view class="list-item list-item-cta" style="background: linear-gradient(135deg, #BC95C6, #9b59b6)" bindtap="goRandomPractice">
+    <view class="topic-icon-box" style="background: rgba(255,255,255,0.25)">⟳</view>
+    <view class="list-item-body">
+      <view class="list-item-title">随机练习</view>
+      <view class="list-item-desc">从全部考点随机出题</view>
+    </view>
+    <view class="list-item-arrow">›</view>
+  </view>
+
+  <!-- 考点列表 -->
   <block wx:for="{{sections}}" wx:key="id">
     <view class="section-title">{{item.name}}</view>
     <view class="topic-grid">
@@ -12,7 +23,7 @@
         wx:for="{{item.children}}"
         wx:for-item="topic"
         wx:key="id"
-        class="card topic-card"
+        class="card list-item"
         style="border-left: 6rpx solid {{topic.color}}"
         data-topic-id="{{topic.id}}"
         bindtap="goTopicPractice"

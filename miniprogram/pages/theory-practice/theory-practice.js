@@ -6,8 +6,7 @@ Page({
     questions: [],
     currentIndex: 0,
     selected: [],
-    answerMap: {},
-    mode: 'answer',
+    answers: {},
     answeredCount: 0,
     loading: true,
     submitting: false,
@@ -24,14 +23,11 @@ Page({
     }
   },
 
-  /** 同步计算属性到 data */
-  syncComputed() {
+  /** 从 answers 恢复当前题已选 */
+  syncSelected() {
     const q = this.data.questions[this.data.currentIndex];
-    const state = q ? this.data.answerMap[q.id] : null;
-    this.setData({
-      mode: state ? 'review' : 'answer',
-      answeredCount: Object.keys(this.data.answerMap).length,
-    });
+    const cur = q ? (this.data.answers[q.id] || []) : [];
+    this.setData({ selected: cur });
   },
 
   async loadWrongQuestions() {
@@ -47,7 +43,6 @@ Page({
         return;
       }
 
-      // 逐个获取题目，单个失败不影响整体
       const questions = [];
       for (const id of ids) {
         try {
@@ -62,13 +57,11 @@ Page({
         return;
       }
 
-      this.setData({
-        questions,
-        currentIndex: 0,
-        selected: [],
-        loading: false,
-      });
-      this.syncComputed();
+      const answers = {};
+      questions.forEach((q) => { answers[q.id] = []; });
+
+      this.setData({ questions, currentIndex: 0, answers, loading: false });
+      this.syncSelected();
       wx.showToast({ title: `共 ${questions.length} 道错题`, icon: 'none' });
     } catch (err) {
       this.setData({ loading: false });
@@ -78,19 +71,29 @@ Page({
   async loadQuestions() {
     this.setData({ loading: true });
     try {
-      const list = await callCloudWithToast('question-list', {
-        topicId: this.data.topicId || undefined,
+      const params = {
         page: 1,
-        pageSize: 20,
-      });
-      const questions = this.shuffle(list && list.list || []);
+        pageSize: 200,
+      };
+      // 限定乐理科目，避免混入视唱题
+      params.subject = 'theory';
+      if (this.data.topicId) {
+        params.topicId = this.data.topicId;
+      }
+      const list = await callCloudWithToast('question-list', params);
+      // 打乱后取 20 题，确保每次打开的题不同
+      const all = this.shuffle(list && list.list || []);
+      const questions = all.slice(0, 20);
+      const answers = {};
+      questions.forEach((q) => { answers[q.id] = []; });
+
       this.setData({
         questions,
+        answers,
         currentIndex: 0,
-        selected: [],
         loading: false,
       });
-      this.syncComputed();
+      this.syncSelected();
       if (!questions.length) {
         wx.showToast({ title: '该考点暂无题目', icon: 'none' });
       }
@@ -108,82 +111,146 @@ Page({
     return a;
   },
 
-  onSelect(e) {
-    this.setData({ selected: e.detail.selected });
-  },
-
   onTapOption(e) {
-    if (this.data.mode === 'review') return;
     const key = e.currentTarget.dataset.key;
     const q = this.data.questions[this.data.currentIndex];
-    const selected = this.data.selected;
     if (!q) return;
 
+    let cur = this.data.answers[q.id] || [];
     let next = [];
     if (q.type === 'multiple_choice') {
-      const set = new Set(selected);
+      const set = new Set(cur);
       if (set.has(key)) set.delete(key);
       else set.add(key);
       next = [...set];
     } else {
       next = [key];
     }
-    this.setData({ selected: next });
+    const update = {};
+    update[`answers.${q.id}`] = next;
+    update.selected = next;
+    this.setData(update);
+    this.updateAnsweredCount();
   },
 
   goPrev() {
     if (this.data.currentIndex <= 0) return;
-    const idx = this.data.currentIndex - 1;
-    const prevQ = this.data.questions[idx];
-    const state = this.data.answerMap[prevQ.id];
-    this.setData({
-      currentIndex: idx,
-      selected: state ? state.selected : [],
-    });
-    this.syncComputed();
+    this.setData({ currentIndex: this.data.currentIndex - 1 });
+    this.syncSelected();
   },
 
   goNext() {
     if (this.data.currentIndex >= this.data.questions.length - 1) return;
-    const idx = this.data.currentIndex + 1;
-    const nextQ = this.data.questions[idx];
-    const state = this.data.answerMap[nextQ.id];
-    this.setData({
-      currentIndex: idx,
-      selected: state ? state.selected : [],
-    });
-    this.syncComputed();
+    this.setData({ currentIndex: this.data.currentIndex + 1 });
+    this.syncSelected();
   },
 
-  async onSubmit() {
-    const q = this.data.questions[this.data.currentIndex];
-    const { selected } = this.data;
-    if (!q) return;
-    if (!selected.length) {
-      wx.showToast({ title: '请选择答案', icon: 'none' });
-      return;
+  jumpTo(e) {
+    const idx = e.currentTarget.dataset.index;
+    this.setData({ currentIndex: idx });
+    this.syncSelected();
+  },
+
+  updateAnsweredCount() {
+    let n = 0;
+    Object.values(this.data.answers).forEach((a) => {
+      if (a && a.length) n++;
+    });
+    this.setData({ answeredCount: n });
+  },
+
+  /** 交卷：全部做完一次性判分 + 看答案 */
+  async submitAll() {
+    if (this.data.submitting) return;
+    const questions = this.data.questions;
+    if (!questions.length) return;
+
+    const unanswered = questions.filter(
+      (q) => !this.data.answers[q.id] || !this.data.answers[q.id].length
+    ).length;
+
+    if (unanswered > 0) {
+      const res = await new Promise((r) =>
+        wx.showModal({
+          title: '确认交卷',
+          content: `还有 ${unanswered} 题未作答，确定交卷吗？`,
+          success: (s) => r(s.confirm),
+        })
+      );
+      if (!res) return;
     }
 
     this.setData({ submitting: true });
-    try {
-      const result = await callCloudWithToast('practice-submit', {
+    wx.showLoading({ title: '提交中…', mask: true });
+
+    const isWrongBook = this.data.source === 'wrongbook';
+    let score = 0;
+    let totalScore = 0;
+    const details = [];
+
+    // 防御：如果所有题目都无 answer 字段，说明 question-list 云函数未部署
+    const hasAnswers = questions.some((q) => q.answer && q.answer.length);
+    if (!hasAnswers) {
+      wx.hideLoading();
+      this.setData({ submitting: false });
+      wx.showModal({
+        title: '数据异常',
+        content: '题目答案数据缺失，请联系管理员部署 question-list 云函数。',
+        showCancel: false,
+      });
+      return;
+    }
+
+    questions.forEach((q) => {
+      const userAnswer = this.data.answers[q.id] || [];
+      // answer 字段依赖 question-list 云函数返回，未部署时为空数组导致全部判错
+      if (!q.answer || !q.answer.length) {
+        console.warn(`[theory-practice] q.answer 为空: ${q.id}，请确认 question-list 云函数已部署`);
+      }
+      const correct = [...(q.answer || [])].sort().join(',') === [...userAnswer].sort().join(',');
+      const qScore = q.score || 2;
+      totalScore += qScore;
+      if (correct) score += qScore;
+
+      details.push({
         questionId: q.id,
-        userAnswer: selected,
+        userAnswer,
+        correct,
+        correctAnswer: q.answer,
+        score: correct ? qScore : 0,
+        maxScore: qScore,
+        stem: q.stem,
+        options: q.options,
+        type: q.type,
+        analysis: q.analysis || '',
       });
 
-      this.setData({
-        [`answerMap.${q.id}`]: {
-          selected: [...selected],
-          correct: result.correct,
-          correctAnswer: result.correctAnswer,
-          analysis: result.analysis,
-        },
-      });
-      this.syncComputed();
-    } catch (err) {
-      // toast 已展示
-    } finally {
-      this.setData({ submitting: false });
-    }
+      // 错题管理：错题模式答对移除；普通模式答错加入错题本
+      if (isWrongBook && correct) {
+        wx.cloud.callFunction({
+          name: 'wrongbook-remove',
+          data: { questionId: q.id },
+        }).catch(() => {});
+      } else if (!isWrongBook && !correct) {
+        wx.cloud.callFunction({
+          name: 'practice-submit',
+          data: { questionId: q.id, userAnswer },
+        }).catch(() => {});
+      }
+    });
+
+    wx.hideLoading();
+
+    const app = getApp();
+    app.globalData.examReview = {
+      paperId: isWrongBook ? 'wrongbook' : 'theory-practice',
+      paperTitle: isWrongBook ? '错题练习' : '乐理练习',
+      score,
+      totalScore,
+      details,
+    };
+    wx.redirectTo({
+      url: `/pages/exam-result/exam-result?paperId=${isWrongBook ? 'wrongbook' : 'theory-practice'}&score=${score}&totalScore=${totalScore}`,
+    });
   },
 });

@@ -14,12 +14,6 @@ Page({
     this.setData({ [field]: e.detail.value });
   },
 
-  onSkip() {
-    const app = getApp();
-    app.globalData.needBind = false;
-    wx.switchTab({ url: '/pages/index/index' });
-  },
-
   async onSubmit() {
     const { orgCode, classCode, realName } = this.data;
     if (!orgCode.trim()) {
@@ -45,6 +39,7 @@ Page({
       const app = getApp();
       app.globalData.user = user;
       app.globalData.needBind = false;
+      wx.setStorageSync('userBind', user);
       wx.showToast({ title: '绑定成功', icon: 'success' });
       setTimeout(() => wx.switchTab({ url: '/pages/index/index' }), 800);
     } catch (err) {

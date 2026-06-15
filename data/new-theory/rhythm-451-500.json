@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "TY-GD-451",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "2/4拍属于什么类型的拍子？",
+    "options": [
+      {
+        "key": "A",
+        "text": "单拍子"
+      },
+      {
+        "key": "B",
+        "text": "复拍子"
+      },
+      {
+        "key": "C",
+        "text": "混合拍子"
+      },
+      {
+        "key": "D",
+        "text": "变换拍子"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "2/4拍每小节有2拍（二拍子），以四分音符为一拍，属于单拍子。单拍子=每小节2或3拍。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-452",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "6/8拍是复拍子。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "6/8拍由两个3/8拍组成（每小节6个八分音符，分为两组，每组3个），是复二拍子。复拍子=由同类单拍子复合而成。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-453",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "全音符的时值等于几个四分音符？",
+    "options": [
+      {
+        "key": "B",
+        "text": "4个"
+      },
+      {
+        "key": "A",
+        "text": "2个"
+      },
+      {
+        "key": "C",
+        "text": "8个"
+      },
+      {
+        "key": "D",
+        "text": "1个"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "全音符=4个四分音符。音符时值关系：全音符=2个二分音符=4个四分音符=8个八分音符。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-454",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "附点四分音符的时值等于？",
+    "options": [
+      {
+        "key": "B",
+        "text": "一个四分音符加一个十六分音符"
+      },
+      {
+        "key": "A",
+        "text": "一个四分音符加一个八分音符"
+      },
+      {
+        "key": "C",
+        "text": "两个四分音符"
+      },
+      {
+        "key": "D",
+        "text": "一个二分音符"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "附点延长原音符时值的一半。附点四分音符=四分音符（1拍）+八分音符（半拍）=1.5拍。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-455",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "三连音是将一个音符的时值均分为三份来代替原来的两份。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "三连音是「三代二」——将音符均分为三部分，演奏时值等于原来正常的两部分。如八分音符三连音=一个四分音符的时值。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-456",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "下列哪种拍子属于混合拍子？",
+    "options": [
+      {
+        "key": "D",
+        "text": "2/2拍"
+      },
+      {
+        "key": "B",
+        "text": "6/8拍"
+      },
+      {
+        "key": "A",
+        "text": "3/4拍"
+      },
+      {
+        "key": "C",
+        "text": "5/4拍"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "5/4拍由2/4+3/4或3/4+2/4混合而成，属于混合拍子。3/4是单拍子，6/8是复拍子，2/2是单拍子。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-457",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "以下哪些拍子是复拍子？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "4/4拍"
+      },
+      {
+        "key": "B",
+        "text": "9/8拍"
+      },
+      {
+        "key": "C",
+        "text": "6/4拍"
+      },
+      {
+        "key": "D",
+        "text": "3/8拍"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "4/4由两个2/4复合、9/8由三个3/8复合、6/4由两个3/4复合，均为复拍子。3/8是单拍子（每小节1个强拍，3拍）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-458",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "四分休止符对应的时值是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "休止半拍"
+      },
+      {
+        "key": "B",
+        "text": "休止二拍"
+      },
+      {
+        "key": "A",
+        "text": "休止一拍"
+      },
+      {
+        "key": "D",
+        "text": "休止四拍"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "四分休止符休止一拍，与四分音符时值对应。休止符时值体系与音符一一对应。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-460",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "弱起小节（不完全小节）的第一拍是强拍。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "弱起小节（不完全小节/anacrusis）从弱拍开始，第一拍不是强拍。乐曲首尾两个不完全小节合起来通常为一个完整小节。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-461",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "3/8拍的强弱规律是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "强-弱-弱"
+      },
+      {
+        "key": "B",
+        "text": "强-弱-次强-弱"
+      },
+      {
+        "key": "C",
+        "text": "强-弱"
+      },
+      {
+        "key": "D",
+        "text": "强-强-弱"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "3/8拍每小节3拍（以八分音符为一拍），强弱规律为强-弱-弱，与3/4拍相同（单拍子）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-462",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 3,
+    "stem": "7/8拍最常见的组合方式是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "5+2"
+      },
+      {
+        "key": "B",
+        "text": "3+4"
+      },
+      {
+        "key": "C",
+        "text": "1+6"
+      },
+      {
+        "key": "A",
+        "text": "2+2+3"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "7/8是混合拍子，常见组合为2+2+3或3+2+2或2+3+2，内部含两个二拍单元和一个三拍单元。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-463",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "二分音符的时值等于几个八分音符？",
+    "options": [
+      {
+        "key": "C",
+        "text": "8个"
+      },
+      {
+        "key": "A",
+        "text": "2个"
+      },
+      {
+        "key": "B",
+        "text": "4个"
+      },
+      {
+        "key": "D",
+        "text": "6个"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "二分音符=2个四分音符=4个八分音符。每级翻倍：全→二分(×2)→四分(×2)→八分(×2)→十六分(×2)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-464",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "延音线（tie）连接的两个音必须演奏两次。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "延音线连接两个相同音高的音符，表示只演奏一次但时值为两音之和。连接不同音高的弧线是连音线（slur），表示连贯演奏。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-465",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "以四分音符为一拍，附点二分音符有几拍？",
+    "options": [
+      {
+        "key": "D",
+        "text": "1.5拍"
+      },
+      {
+        "key": "A",
+        "text": "2拍"
+      },
+      {
+        "key": "C",
+        "text": "4拍"
+      },
+      {
+        "key": "B",
+        "text": "3拍"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "附点二分音符=二分音符（2拍）+附点（1拍）=3拍。附点为原音符时值的一半。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-466",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "以下哪些属于单拍子？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "2/2拍"
+      },
+      {
+        "key": "B",
+        "text": "3/4拍"
+      },
+      {
+        "key": "C",
+        "text": "3/8拍"
+      },
+      {
+        "key": "D",
+        "text": "12/8拍"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "单拍子=每小节2拍或3拍。2/2（二拍子）、3/4（三拍子）、3/8（三拍子）都是单拍子。12/8由四个3/8复合，是复拍子。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-467",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "在4/4拍中，复附点二分音符的时值为？",
+    "options": [
+      {
+        "key": "B",
+        "text": "3.5拍"
+      },
+      {
+        "key": "A",
+        "text": "3拍"
+      },
+      {
+        "key": "C",
+        "text": "2.5拍"
+      },
+      {
+        "key": "D",
+        "text": "4拍"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "复附点=原音符+第一个附点(一半)+第二个附点(第一个附点的一半)。复附点二分音符=2+1+0.5=3.5拍。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-468",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "拍号中分母的含义是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "每小节的拍数"
+      },
+      {
+        "key": "B",
+        "text": "以何种音符为一拍"
+      },
+      {
+        "key": "C",
+        "text": "乐曲的速度"
+      },
+      {
+        "key": "D",
+        "text": "调号"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "拍号中分子=每小节拍数，分母=以何种音符为一拍（4=四分音符，8=八分音符，2=二分音符）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-469",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "4/4拍的强弱规律是强-弱-弱-弱。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "4/4拍的强弱规律是强-弱-次强-弱。第三拍是次强拍（比第一拍弱但比第二、四拍强），不是弱拍。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-470",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "下列哪个不是连音符的种类？",
+    "options": [
+      {
+        "key": "B",
+        "text": "五连音"
+      },
+      {
+        "key": "D",
+        "text": "等分音"
+      },
+      {
+        "key": "C",
+        "text": "七连音"
+      },
+      {
+        "key": "A",
+        "text": "三连音"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "连音符包括二连音、三连音、五连音、六连音、七连音等，用非等分数替代原来的等分数。「等分音」不是连音符术语。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-471",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 3,
+    "stem": "在3/4拍中，一小节内最多能写几个十六分音符（不含连音）？",
+    "options": [
+      {
+        "key": "B",
+        "text": "16个"
+      },
+      {
+        "key": "A",
+        "text": "12个"
+      },
+      {
+        "key": "C",
+        "text": "8个"
+      },
+      {
+        "key": "D",
+        "text": "6个"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "3/4拍=3个四分音符=6个八分音符=12个十六分音符。每四分音符含4个十六分音符。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-472",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "变换拍子是指？",
+    "options": [
+      {
+        "key": "A",
+        "text": "乐曲中两种或以上拍号交替出现"
+      },
+      {
+        "key": "B",
+        "text": "每小节拍数相同但音符不同"
+      },
+      {
+        "key": "C",
+        "text": "一种特殊的单拍子"
+      },
+      {
+        "key": "D",
+        "text": "速度自由变化"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "变换拍子=乐曲中先后出现不同拍号（如4/4变3/4再变回4/4）。拍号在乐曲中交替或变换。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-473",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "二连音是用两个音符演奏三个音符的时值。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "二连音是「二代三」——两个音符代替三个等值音符的时值（通常出现在复拍子中）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-475",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "小节线的作用是什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "划分小节，强拍在小节线之后"
+      },
+      {
+        "key": "B",
+        "text": "标注换气位置"
+      },
+      {
+        "key": "C",
+        "text": "区分乐句"
+      },
+      {
+        "key": "D",
+        "text": "标记速度变化"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "小节线将乐谱划分为小节，小节线后的第一拍为强拍。终止线（双纵线）标记乐曲结束。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-476",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 3,
+    "stem": "在3/8拍中，一小节全部写八分音符三连音（三代二），共有几个音？",
+    "options": [
+      {
+        "key": "B",
+        "text": "6个"
+      },
+      {
+        "key": "C",
+        "text": "9个"
+      },
+      {
+        "key": "A",
+        "text": "3个"
+      },
+      {
+        "key": "D",
+        "text": "4.5个"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "3/8拍=3个八分音符。每个八分音符位置用三连音（3个音代替2个），不是标准情况。正确理解：3/8拍有三拍，每拍一个八分音符可替换为三连音，共3×3=9个音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-477",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "以下哪些音符时值总和等于一个全音符？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "四个四分音符"
+      },
+      {
+        "key": "B",
+        "text": "两个二分音符"
+      },
+      {
+        "key": "C",
+        "text": "八个八分音符"
+      },
+      {
+        "key": "D",
+        "text": "一个附点二分音符加一个四分音符"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "全音符=4拍。A四个四分=4拍，B两个二分=4拍，C八个八分=4拍，D附点二分(3拍)+四分(1拍)=4拍。全部相等。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-478",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "以八分音符为一拍，附点四分音符是几拍？",
+    "options": [
+      {
+        "key": "C",
+        "text": "1.5拍"
+      },
+      {
+        "key": "A",
+        "text": "2拍"
+      },
+      {
+        "key": "B",
+        "text": "3拍"
+      },
+      {
+        "key": "D",
+        "text": "4拍"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "以八分音符为一拍时，四分音符=2拍。附点四分音符=2拍+1拍（附点=原音符的一半）=3拍。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-479",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "C 是哪种拍号的简写？",
+    "options": [
+      {
+        "key": "D",
+        "text": "6/8拍"
+      },
+      {
+        "key": "B",
+        "text": "2/2拍"
+      },
+      {
+        "key": "C",
+        "text": "3/4拍"
+      },
+      {
+        "key": "A",
+        "text": "4/4拍"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "D（Common Time）=4/4拍。￠（Cut Time/Clla breve）=2/2拍，D中间加一竖。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-481",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "下列哪个速度术语表示最慢？",
+    "options": [
+      {
+        "key": "C",
+        "text": "Andante"
+      },
+      {
+        "key": "B",
+        "text": "Adagio"
+      },
+      {
+        "key": "A",
+        "text": "Lento"
+      },
+      {
+        "key": "D",
+        "text": "Allegro"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "从慢到快：Lento(慢板/约52-68) < Bdagio(柔板/约66-76) < Bndante(行板/约76-108) < Bllegro(快板/约120-168)。Lento最慢。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-482",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 3,
+    "stem": "5/4拍的组合方式通常有几类？",
+    "options": [
+      {
+        "key": "D",
+        "text": "不确定"
+      },
+      {
+        "key": "B",
+        "text": "1类（5拍均匀）"
+      },
+      {
+        "key": "C",
+        "text": "3类"
+      },
+      {
+        "key": "A",
+        "text": "2类（2+3或3+2）"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "5/4由2+3或3+2两种基本方式组合而成，因内部的二拍和三拍组合顺序不同（2/4+3/4或3/4+2/4）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-483",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "八个三十二分音符的总时值等于？",
+    "options": [
+      {
+        "key": "B",
+        "text": "一个二分音符"
+      },
+      {
+        "key": "A",
+        "text": "一个四分音符"
+      },
+      {
+        "key": "C",
+        "text": "一个八分音符"
+      },
+      {
+        "key": "D",
+        "text": "一个全音符"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "1个四分音符=4个十六分音符=8个三十二分音符。所以8个三十二分音符=1个四分音符。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-484",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "全休止符和二分休止符都写在第四线下方。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "全休止符挂在第四线下方（悬挂在线上），二分休止符放在第三线上方（放在线上）。两者位置不同。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-485",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "Tempo rubato 的意思是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "弹性速度（自由节奏）"
+      },
+      {
+        "key": "B",
+        "text": "严格按拍子演奏"
+      },
+      {
+        "key": "C",
+        "text": "加速"
+      },
+      {
+        "key": "D",
+        "text": "回到原速"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "Rubato意为「被偷走的」——演奏中允许适度伸缩速度，在总体速度不变的前提下某些音稍快或稍慢，表达自由度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-487",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 3,
+    "stem": "以下哪些属于自由延长记号（fermata）的用法？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "延长该音符或休止符的时值"
+      },
+      {
+        "key": "B",
+        "text": "标记在小节线上表示短暂停顿"
+      },
+      {
+        "key": "C",
+        "text": "标记在终止线上表示乐曲结束"
+      },
+      {
+        "key": "D",
+        "text": "表示该音需要加强力度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "自由延长记号（⌒）在音符/休止符上表示延长时值，在小节线上表示短暂停顿。终止线用双纵线，加强力度用重音记号(>)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-488",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "a tempo 的含义是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "保持速度"
+      },
+      {
+        "key": "B",
+        "text": "渐快"
+      },
+      {
+        "key": "C",
+        "text": "自由速度"
+      },
+      {
+        "key": "A",
+        "text": "回原速"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "a tempo=回原速，在变速（如rit./accel.）之后回到变化前的速度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-489",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "以四分音符为一拍，八分音符三连音的总时值是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "三拍"
+      },
+      {
+        "key": "B",
+        "text": "两拍"
+      },
+      {
+        "key": "C",
+        "text": "一拍半"
+      },
+      {
+        "key": "A",
+        "text": "一拍"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "八分音符三连音=三个八分音符替代两个八分音符（=一拍）。三连音是「三代二」，总时值等于原两个音的时值。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-490",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "2/2拍（Alla breve）与4/4拍每小节的音符时值总和相同。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "2/2=每小节2个二分音符=4个四分音符。4/4=每小节4个四分音符。总时值相同（都是4拍），但强弱规律不同（2/2是强-弱，4/4是强-弱-次强-弱）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-491",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 3,
+    "stem": "下列哪种节奏型属于切分节奏？",
+    "options": [
+      {
+        "key": "A",
+        "text": "八分-四分-八分（中间的四分音符跨过拍点）"
+      },
+      {
+        "key": "B",
+        "text": "四个均匀的八分音符"
+      },
+      {
+        "key": "C",
+        "text": "附点八分-十六分"
+      },
+      {
+        "key": "D",
+        "text": "前八后十六"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "切分节奏=弱拍/弱位音延续到强拍/强位，造成重音移位。八分-四分-八分中四分音符从弱位跨过拍点，典型切分。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-492",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "M.M. ♩=120 的含义是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "每分钟120个八分音符"
+      },
+      {
+        "key": "B",
+        "text": "每分钟120小节"
+      },
+      {
+        "key": "A",
+        "text": "每分钟120个四分音符"
+      },
+      {
+        "key": "D",
+        "text": "每秒钟120拍"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "M.M.(Maelzel's Metronome 梅尔策尔节拍器标记) ♩=120表示每分钟120个四分音符，即120 BPM。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-494",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 2,
+    "stem": "accel. 表示渐慢。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "accel.(accelerando)=渐快。渐慢是rit.(ritardando)或rall.(rallentando)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-496",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "下列哪些拍号表示以四分音符为一拍？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "3/4"
+      },
+      {
+        "key": "B",
+        "text": "4/4"
+      },
+      {
+        "key": "C",
+        "text": "6/4"
+      },
+      {
+        "key": "D",
+        "text": "2/4"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "拍号分母4=以四分音符为一拍。3/4、4/4、6/4、2/4都以四分音符为一拍，仅分子（每小节拍数）不同。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-497",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "八分休止符对应的时值是什么？",
+    "options": [
+      {
+        "key": "D",
+        "text": "休止两拍"
+      },
+      {
+        "key": "B",
+        "text": "休止一拍"
+      },
+      {
+        "key": "C",
+        "text": "休止四分之一拍"
+      },
+      {
+        "key": "A",
+        "text": "休止半拍"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "八分休止符=休止半拍（以四分音符为一拍）。八分音符时值=半拍，对应休止符时值相等。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-499",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "rhythm",
+    "topicLabel": "节拍节奏",
+    "difficulty": 1,
+    "stem": "二拍子和三拍子都是单拍子。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "单拍子的定义：每小节有2拍或3拍的拍子。二拍子(如2/4、2/2)和三拍子(如3/4、3/8)都是单拍子。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  }
+]

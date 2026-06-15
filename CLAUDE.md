@@ -401,6 +401,35 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **现象**：Windows 下 Python `print()` 输出中文在终端显示乱码，影响 Excel 处理结果的即时查看。
 **解决**：将结果写入 UTF-8 文件（`_r.txt`），再用 Read 工具或编辑器查看。**教训：Windows + Python + 中文输出是不可靠组合，调试信息走文件输出更稳定。**
 
+### 44. storage-get-url 云函数 API 变更需同步所有调用方
+
+**现象**：`storage-get-url` 云函数从 `{ fileID }` 单文件改为同时支持 `{ fileList }` 数组后，响应格式从 `{ data: { tempFileURL } }` 变为 `{ data: { files: [{ fileID, tempFileURL }] } }`。`score-view.js` 和 `ear-training-practice.js` 仍用旧格式解析，导致 `body.data.tempFileURL` 为 undefined，图片加载失败。
+**解决**：所有调用方统一做新旧兼容——优先取 `files[0].tempFileURL`，降级取 `tempFileURL`。`callCloud` 工具函数返回 `body.data`（即 `{ files: [...] }`），调用方需感知这一层包装。
+**教训：云函数 API 响应格式变更时，必须全局搜索所有调用方同步更新——`score-view`、`ear-training-practice`、`exam-result` 三个调用方可能用不同的方式解析响应（直接 `wx.cloud.callFunction` vs `callCloud` 封装），逐一套件验证。**
+
+### 45. 练耳图片已含题目无需重复显示 stem
+
+**现象**：练耳题的谱面图片（PNG）已经包含了完整的题目文字，练习页和答案页却还显示了 `stem` 文本，造成信息重复。
+**解决**：练习页和答案页对所有练耳题隐藏 `stem`，用 `subject` 而非 `type` 判断：`wx:if="{{item.subject !== 'ear_training'}}"`。因为练耳有两种题型（`fill_blank` 和 `single_choice`），按 `type` 过滤会遗漏。乐理题不受影响。
+**教训：练耳题的信息载体是谱面图片+音频，不需要文字题干。过滤条件应基于 `subject`（学科）而非 `type`（题型），因为同一学科可能有多种题型。**
+
+### 46. 练耳填空/选择答题模式约定
+
+**现象**：练耳填空题误将答案拆成逐字母数组（如 `["M","T","R","J","L"]`），导致 WXML 渲染出 5 个独立输入框，与用户预期的一个空填多个字母的模式不符。
+**正确模式**：
+- **填空题 (`fill_blank`)**：整个答案为一个输入框，用户在一个空里连续输入所有字母。answer 格式：`["MTRJL"]`（单元素数组）。
+- **选择题 (`single_choice`)**：标准 A/B/C/D 选项，用户点击选择。answer 格式：`["A"]`。
+**教训：练耳题型的信息输入模式与乐理不同——填空题不是逐空拆分，而是一个空填完整音名序列。导入题库时 answer 数组始终为单元素。**
+
+### 47. iOS 静音模式导致音频无声
+
+**现象**：真机调试时，手机静音开关打开后，练耳音频播放和视唱标准音（WebAudio 合成）均无声。
+**根因**：微信默认遵守系统静音开关，`InnerAudioContext` 和 `WebAudioContext` 在静音模式下不发声。
+**解决**：
+- `app.js` 启动时全局设置 `wx.setInnerAudioOption({ obeyMuteSwitch: false, mixWithOther: true })`，影响所有 `InnerAudioContext`
+- `wx.createWebAudioContext({ obeyMuteSwitch: false })` 用于节拍器（`metronome.js`）和标准音（`vocal-practice.js`）
+**教训：音频类功能必须显式设置 `obeyMuteSwitch: false`，否则 iOS 静音模式会导致全部音频播放失效。此设置要求基础库 ≥2.3.0（InnerAudio）/ ≥3.0.0（WebAudio），低版本优雅忽略。**
+
 ## 当前项目进度（2026-06-14）
 
 ### Phase 1 乐理
@@ -410,12 +439,42 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - 最近操作：2026-06-14 全量题库清洗（红黄标记修正 + ABCD顺序修复 + 云库清空重导 405 题）
 
 ### Phase 2 练耳
-- 开发中，数据保留（EAR-GD-* 前缀）
+- 开发中
+- 考点树：8 大板块 19 个子考点 + 随机练习
+- 题型：`fill_blank`（一个空填连续音名如 MTRJL）/ `single_choice`（A/B/C/D）
+- 前端功能完备：谱面图片 + 音频播放（可重复/忽略静音）+ 填空/选择作答 + 交卷 + 答案回看
+- 云存储：`storage-get-url` 云函数代理获取临时链接，fileID 格式 `cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/路径`
+- 音频：`seek(0)` + `play()` 回放模式，`obeyMuteSwitch: false` 适配静音
+
+#### 题库导入进度
+
+题目 ID 格式：`EAR-GD-{考点编号}{序号}`，编号来源 `c:\Users\vegaryao\Desktop\考点树.xlsx`。
+
+| 板块 | 考点 | 编号 | topicId | 题型 | ID 范围 | 数量 | 状态 |
+|------|------|------|---------|------|---------|------|------|
+| 单音听辨 | 音高 | AA | `ear_pitch_pitch` | fill_blank | EAR-GD-AA01~AA10 | 10 | ✅ |
+| 单音听辨 | 对比 | AB | `ear_pitch_compare` | single_choice | EAR-GD-AB01~AB10 | 10 | ✅ |
+| 音程 | 音高 | BA | `ear_interval_pitch` | fill_blank | EAR-GD-BA01~BA10 | 10 | ✅ |
+| 音程 | 性质 | BB | `ear_interval_quality` | — | — | — | ⬜ |
+| 和弦 | 音高 | CA | `ear_chord_pitch` | — | — | — | ⬜ |
+| 和弦 | 性质 | CB | `ear_chord_quality` | — | — | — | ⬜ |
+| 节奏 | 4拍子 | DA | `ear_rhythm_4` | — | — | — | ⬜ |
+| 节奏 | 8拍子 | DB | `ear_rhythm_8` | — | — | — | ⬜ |
+| 旋律 | 单声部 | EA | `ear_melody_single` | — | — | — | ⬜ |
+| 旋律 | 双声部 | EB | `ear_melody_double` | — | — | — | ⬜ |
+| 旋律 | 对比 | EC | `ear_melody_compare` | — | — | — | ⬜ |
+| 音阶 | 大小调 | FA | `ear_scale_major_minor` | — | — | — | ⬜ |
+| 音阶 | 民族调 | FB | `ear_scale_national` | — | — | — | ⬜ |
+| 音阶 | 中古调 | FC | `ear_scale_medieval` | — | — | — | ⬜ |
+| 调式 | 旋律 | GA | `ear_mode_melody` | — | — | — | ⬜ |
+| 调式 | 音程 | GB | `ear_mode_interval` | — | — | — | ⬜ |
+| 调式 | 变音 | GC | `ear_mode_alteration` | — | — | — | ⬜ |
+| 常识 | 常识 | H | `ear_general_basic` | — | — | — | ⬜ |
 
 ### Phase 3 视唱
 - 已上线
 - 评分管道：22050Hz 付费版，YIN + F0后处理 + DTW + scorer v2.0 已调通
-- 108 题 VOC-GD-0101~0208
+- 180 题 VOC-GD-0101~0280
 - 前端：vocal-recorder + vocal-piano-roll + vocal-score-result 组件完备
 - 变速评分（practiceTempo）支持 4/4 和 X/8 拍
 - Canvas 动态缩放适配长时长内容

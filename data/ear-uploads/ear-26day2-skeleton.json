@@ -1,0 +1,636 @@
+{
+  "upsert": true,
+  "uploadAssets": false,
+  "source": "ear-26day2",
+  "questions": [
+    {
+      "id": "EAR-GD-0001",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_white",
+      "difficulty": 2,
+      "stem": "请听辨以下单音",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/1&2.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/1.mp3",
+      "options": [],
+      "answer": [
+        "KQN"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0002",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_white",
+      "difficulty": 2,
+      "stem": "请听辨以下单音",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/1&2.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/2.mp3",
+      "options": [],
+      "answer": [
+        "JEMPK"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0003",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_white",
+      "difficulty": 2,
+      "stem": "请听辨以下单音",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/3.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/3.mp3",
+      "options": [],
+      "answer": [
+        "JRN"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0004",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_melodic",
+      "difficulty": 2,
+      "stem": "请听辨以下音程",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/4&5.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/4.mp3",
+      "options": [],
+      "answer": [
+        "DM"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0005",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_melodic",
+      "difficulty": 2,
+      "stem": "请听辨以下音程",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/4&5.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/5.mp3",
+      "options": [],
+      "answer": [
+        "JO"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0006",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_interval_melodic",
+      "difficulty": 2,
+      "stem": "请听辨以下音程",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/6.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/6.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0007",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_chord_triad",
+      "difficulty": 2,
+      "stem": "请听辨以下和弦",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/7&8.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/7.mp3",
+      "options": [],
+      "answer": [
+        "KOT"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0008",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_chord_triad",
+      "difficulty": 2,
+      "stem": "请听辨以下和弦",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/7&8.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/8.mp3",
+      "options": [],
+      "answer": [
+        "HKP"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0009",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_interval_melodic",
+      "difficulty": 2,
+      "stem": "请听辨以下音程",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/9.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/9.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0010",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_chord_triad",
+      "difficulty": 2,
+      "stem": "请听辨以下和弦",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/10.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/10.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0011",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_chord_triad",
+      "difficulty": 2,
+      "stem": "请听辨以下和弦",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/11.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/11.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0012",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_chord_triad",
+      "difficulty": 2,
+      "stem": "请听辨以下和弦",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/12.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/12.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0013",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_chord_triad",
+      "difficulty": 2,
+      "stem": "请听辨以下和弦",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/13.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/13.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0014",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_melody_short",
+      "difficulty": 2,
+      "stem": "请听辨以下旋律",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/14.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/14.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0015",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_melody_short",
+      "difficulty": 2,
+      "stem": "请听辨以下旋律",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/15.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/15.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0016",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_mode_basic",
+      "difficulty": 2,
+      "stem": "请听辨以下调式",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/16.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/16.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0017",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_scale_basic",
+      "difficulty": 2,
+      "stem": "请听辨以下音阶",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/17.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/17.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0018",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_melody_short",
+      "difficulty": 2,
+      "stem": "请听辨以下旋律",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/18.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/18.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0019",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_rhythm_2_4",
+      "difficulty": 2,
+      "stem": "请听辨以下节奏",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/19.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/19.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0020",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_general_basic",
+      "difficulty": 2,
+      "stem": "请回答以下问题",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/20.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/20.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0021",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "",
+      "difficulty": 2,
+      "stem": "",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/21.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/21.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        ""
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "draft"
+    },
+    {
+      "id": "EAR-GD-0022",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "",
+      "difficulty": 2,
+      "stem": "",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/22.png",
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear/26day2/22.mp3",
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        }
+      ],
+      "answer": [
+        ""
+      ],
+      "analysis": "",
+      "score": 2,
+      "status": "draft"
+    }
+  ]
+}

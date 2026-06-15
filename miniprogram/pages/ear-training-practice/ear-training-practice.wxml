@@ -40,8 +40,8 @@
       <text class="audio-time">{{formatTime(audioCurrentTime)}} / {{formatTime(audioDuration)}}</text>
     </view>
 
-    <!-- 题干 -->
-    <view class="stem">{{questions[currentIndex].stem}}</view>
+    <!-- 练耳题图片已含题目，不重复显示文字题干 -->
+    <view wx:if="{{questions[currentIndex].subject !== 'ear_training'}}" class="stem">{{questions[currentIndex].stem}}</view>
 
     <!-- 选择题区：单选/多选/判断 -->
     <view wx:if="{{questions[currentIndex].type !== 'fill_blank'}}">
@@ -63,7 +63,7 @@
         <text class="blank-label">第{{index + 1}}空</text>
         <input
           class="blank-input"
-          maxlength="4"
+          maxlength="10"
           placeholder="输入大写字母"
           value="{{fillAnswers[index]}}"
           data-index="{{index}}"

@@ -1,0 +1,357 @@
+{
+  "source": "ear-pitch-compare",
+  "upsert": true,
+  "uploadAssets": false,
+  "questions": [
+    {
+      "id": "EAR-GD-0201",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第1题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0202",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第2题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB2.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0203",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第3题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB3.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0204",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第4题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB4.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0205",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第5题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB5.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0206",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第6题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB6.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0207",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第7题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB7.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0208",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第8题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB8.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0209",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第9题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB9.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0210",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第10题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "score": 2,
+      "difficulty": 1,
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB10.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    }
+  ]
+}

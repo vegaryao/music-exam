@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "TY-GD-351",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 1,
+    "stem": "大三和弦的构成是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "根音 + 小三度 + 小三度"
+      },
+      {
+        "key": "B",
+        "text": "根音 + 小三度 + 大三度"
+      },
+      {
+        "key": "C",
+        "text": "根音 + 大三度 + 大三度"
+      },
+      {
+        "key": "A",
+        "text": "根音 + 大三度 + 小三度"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "大三和弦=大三度（根到三音）+ 小三度（三音到五音）。如C-E-G：C-E大三度，E-G小三度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-352",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 1,
+    "stem": "小三和弦的根音到五音是减五度。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "小三和弦根音到五音是纯五度（小三度+大三度=7半音）。如A-C-E：A-E是纯五度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-353",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "和弦 D-F-A 是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "D增三和弦"
+      },
+      {
+        "key": "A",
+        "text": "D大三和弦"
+      },
+      {
+        "key": "C",
+        "text": "D减三和弦"
+      },
+      {
+        "key": "B",
+        "text": "D小三和弦"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "D-F是小三度（3半音），F-A是大三度（4半音）。小三度+大三度=小三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-354",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "以下哪些是大三和弦？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "C-E-G"
+      },
+      {
+        "key": "B",
+        "text": "F-A-C"
+      },
+      {
+        "key": "C",
+        "text": "D-F-A"
+      },
+      {
+        "key": "D",
+        "text": "G-B-D"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "C-E-G=C大三和弦，F-A-C=F大三和弦，G-B-D=G大三和弦。D-F-A是小三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-355",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "增三和弦的结构特点是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "大三度 + 大三度"
+      },
+      {
+        "key": "B",
+        "text": "小三度 + 小三度"
+      },
+      {
+        "key": "C",
+        "text": "大三度 + 小三度"
+      },
+      {
+        "key": "D",
+        "text": "小三度 + 大三度"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "增三和弦=大三度+大三度。如C-E-升G：C-E大三度(4半音)，E-升G大三度(4半音)。根到五音为增五度(8半音)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-356",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "减三和弦的根音到五音是减五度。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "减三和弦=小三度+小三度。根音到五音=小三度+小三度=6半音=减五度。如B-D-F，B-F是减五度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-357",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "大小七和弦（属七和弦）的内部结构是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "大三和弦 + 小七度"
+      },
+      {
+        "key": "B",
+        "text": "小三和弦 + 小七度"
+      },
+      {
+        "key": "C",
+        "text": "大三和弦 + 大七度"
+      },
+      {
+        "key": "D",
+        "text": "减三和弦 + 小七度"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "大小七和弦=大三和弦+小七度（根到七音）。如G-B-D-F=G大三和弦+G-F小七度。因常用于属音上，又称属七和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-358",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "以下哪些是属七和弦？（在C大调中）",
+    "options": [
+      {
+        "key": "B",
+        "text": "C-E-G-B"
+      },
+      {
+        "key": "A",
+        "text": "G-B-D-F"
+      },
+      {
+        "key": "C",
+        "text": "D-F-A-C"
+      },
+      {
+        "key": "D",
+        "text": "G-B-D-降E"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "C大调的属七和弦是G-B-D-F（V7）。C-E-G-B是C大调的主音大七和弦。D-F-A-C是D上的小七和弦(ii7)。G-B-D-降E不属于C大调自然音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-359",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "减七和弦的内部结构是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "减三和弦 + 小七度"
+      },
+      {
+        "key": "A",
+        "text": "减三和弦 + 减七度"
+      },
+      {
+        "key": "C",
+        "text": "小三和弦 + 小七度"
+      },
+      {
+        "key": "D",
+        "text": "减三和弦 + 大七度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "减七和弦=减三和弦+减七度。如B-D-F-降A：B-D-F减三和弦，B-降A减七度（9半音）。所有相邻音都是小三度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-360",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "半减七和弦=减三和弦+小七度。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "半减七和弦（又称减小七和弦）=减三和弦+小七度。如B-D-F-A：B-D-F减三和弦，B-A小七度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-361",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "和弦 E-G-B 是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "E减三和弦"
+      },
+      {
+        "key": "A",
+        "text": "E大三和弦"
+      },
+      {
+        "key": "B",
+        "text": "E小三和弦"
+      },
+      {
+        "key": "D",
+        "text": "E增三和弦"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "E-G是小三度（3半音），G-B是大三度（4半音）。小三度+大三度=小三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-362",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "C和声大调中导七和弦（vii°7）的和弦音是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "B-D-F-A"
+      },
+      {
+        "key": "B",
+        "text": "B-D-F-降A"
+      },
+      {
+        "key": "C",
+        "text": "B-D-升F-A"
+      },
+      {
+        "key": "D",
+        "text": "B-升D-升F-A"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "C和声大调的导七和弦是B-D-F-降A（减七和弦）。注意：和声大调中导七是减七和弦，自然大调中导七是半减七和弦B-D-F-A。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-364",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "大三和弦的第一转位叫大六和弦。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "三和弦第一转位（三音在低音部）叫六和弦。大三和弦第一转位即大六和弦。如C/E。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-365",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "C-E-G 的第二转位（G在低音部）是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "C五六和弦"
+      },
+      {
+        "key": "B",
+        "text": "C六和弦"
+      },
+      {
+        "key": "A",
+        "text": "C四六和弦"
+      },
+      {
+        "key": "D",
+        "text": "C二和弦"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "三和弦第二转位（五音在低音部）叫四六和弦。C/G即C大四六和弦。低音G到根音C为四度，到三音E为六度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-366",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "以下哪个和弦是减三和弦？",
+    "options": [
+      {
+        "key": "C",
+        "text": "A-C-E"
+      },
+      {
+        "key": "B",
+        "text": "C-E-G"
+      },
+      {
+        "key": "A",
+        "text": "B-D-F"
+      },
+      {
+        "key": "D",
+        "text": "F-A-C"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "B-D-F：B-D小三度(3半音)，D-F小三度(3半音)=减三和弦。C-E-G大三，A-C-E小三，F-A-C大三。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-367",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "以下哪些七和弦是自然大调中天然存在的？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "大小七和弦（属七）"
+      },
+      {
+        "key": "B",
+        "text": "减小七和弦（半减七）"
+      },
+      {
+        "key": "C",
+        "text": "减七和弦"
+      },
+      {
+        "key": "D",
+        "text": "小七和弦"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "自然大调的七和弦：I大七、ii小七、iii小七、IV大七、V大小七（属七）、vi小七、vii减小七（半减七）。减七和弦不出现在自然大调中（只出现在和声大小调）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-369",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "a和声小调的属七和弦是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "E-升G-B-D"
+      },
+      {
+        "key": "B",
+        "text": "E-G-B-D"
+      },
+      {
+        "key": "C",
+        "text": "A-C-E-G"
+      },
+      {
+        "key": "D",
+        "text": "G-B-D-F"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "a和声小调的V7=E-升G-B-D（属七和弦）。升G来自和声小调的升VII级（导音）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-370",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "七和弦的第三转位叫做？",
+    "options": [
+      {
+        "key": "C",
+        "text": "五六和弦"
+      },
+      {
+        "key": "B",
+        "text": "六和弦"
+      },
+      {
+        "key": "A",
+        "text": "二和弦"
+      },
+      {
+        "key": "D",
+        "text": "三四和弦"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "七和弦转位：原位(7)、一转五六(5/6)、二转三四(3/4)、三转二(2)。第三转位七音在低音部，低音与根音为二度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-371",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "以下关于三和弦转位的说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "第一转位称为六和弦"
+      },
+      {
+        "key": "B",
+        "text": "第二转位称为四六和弦"
+      },
+      {
+        "key": "C",
+        "text": "转位后和弦性质改变"
+      },
+      {
+        "key": "D",
+        "text": "转位只改变低音位置，不改变和弦性质"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "三和弦一转=六和弦，二转=四六和弦。转位只改变低音，和弦性质（大/小/增/减）不变。C错。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-372",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "减七和弦的四个音之间均为小三度关系。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "减七和弦每相邻两音之间都是小三度（3半音），四个音三等分了八度。如B-D-F-降A。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-373",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "和弦 降B-D-F 是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "降B小三和弦"
+      },
+      {
+        "key": "A",
+        "text": "降B大三和弦"
+      },
+      {
+        "key": "C",
+        "text": "降B减三和弦"
+      },
+      {
+        "key": "D",
+        "text": "降B增三和弦"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "降B-D=大三度(4半音)，D-F=小三度(3半音)。大三度+小三度=大三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-374",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "小七和弦的结构是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "大三和弦 + 小七度"
+      },
+      {
+        "key": "A",
+        "text": "小三和弦 + 小七度"
+      },
+      {
+        "key": "C",
+        "text": "小三和弦 + 大七度"
+      },
+      {
+        "key": "D",
+        "text": "减三和弦 + 减七度"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "小七和弦=小三和弦+小七度。如A-C-E-G：A-C-E小三和弦，A-G小七度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-376",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "大七和弦=大三和弦+大七度。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "大七和弦=大三和弦+大七度（根到七音）。如C-E-G-B：C-E-G大三和弦，C-B大七度(11半音)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-377",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "和弦 升C-E-G 是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "升C减三和弦"
+      },
+      {
+        "key": "B",
+        "text": "升C小三和弦"
+      },
+      {
+        "key": "C",
+        "text": "升C增三和弦"
+      },
+      {
+        "key": "D",
+        "text": "升C大三和弦"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "升C-E=小三度(3半音)，E-G=小三度(3半音)。小三度+小三度=减三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-380",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 1,
+    "stem": "增三和弦的根音到五音是增五度。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "增三和弦=大三度+大三度=8半音（增五度）。如C-E-升G：C-升G是增五度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-381",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "大七和弦中最常见的是建立在？",
+    "options": [
+      {
+        "key": "B",
+        "text": "II级和V级上"
+      },
+      {
+        "key": "A",
+        "text": "I级和IV级上"
+      },
+      {
+        "key": "C",
+        "text": "III级和VI级上"
+      },
+      {
+        "key": "D",
+        "text": "所有音级都可以"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "自然大调中，大七和弦分别建立在I级（主音）和IV级（下属音）上。V级上是大小七和弦（属七）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-382",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "和弦 E-G-降B 是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "降E大三和弦"
+      },
+      {
+        "key": "B",
+        "text": "E小三和弦"
+      },
+      {
+        "key": "A",
+        "text": "E减三和弦"
+      },
+      {
+        "key": "D",
+        "text": "E增三和弦"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "E-G=小三度(3半音)，G-降B=小三度(3半音)。小三度+小三度=减三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-383",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "以下哪些是七和弦的常见转位名称？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "五六和弦"
+      },
+      {
+        "key": "B",
+        "text": "三四和弦"
+      },
+      {
+        "key": "C",
+        "text": "四六和弦"
+      },
+      {
+        "key": "D",
+        "text": "二和弦"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "七和弦转位：第一转位五六(5/6)和弦、第二转位三四(3/4)和弦、第三转位二(2)和弦。四六和弦是三和弦的第二转位名称。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-385",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "和弦 F-A-C-降E 是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "F半减七和弦"
+      },
+      {
+        "key": "B",
+        "text": "F大七和弦"
+      },
+      {
+        "key": "C",
+        "text": "F小七和弦"
+      },
+      {
+        "key": "A",
+        "text": "F大小七和弦（属七）"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "F-A-C=F大三和弦，F-降E=小七度。大三和弦+小七度=大小七和弦（属七）。F是降B大调的V7。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-386",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "G-B-D-F的第二转位（D在低音部）名称是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "G五六和弦"
+      },
+      {
+        "key": "A",
+        "text": "G三四和弦"
+      },
+      {
+        "key": "C",
+        "text": "G二和弦"
+      },
+      {
+        "key": "D",
+        "text": "G四六和弦"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "七和弦第二转位=五音在低音部=三四和弦。低音D到根音G=四度，到七音F=三度（近似），称为三四和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-387",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "以下和弦中属于小三和弦的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "D-F-A"
+      },
+      {
+        "key": "B",
+        "text": "升F-A-升C"
+      },
+      {
+        "key": "C",
+        "text": "降B-降D-F"
+      },
+      {
+        "key": "D",
+        "text": "E-升G-B"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "D-F-A：小三+大三=小三和弦。升F-A-升C：A-升C大三但升F-A小三=小三和弦。降B-降D-F：小三+大三=小三和弦。E-升G-B：大三+小三=大三和弦（D错）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-389",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "和弦 D-F-降A 是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "D增三和弦"
+      },
+      {
+        "key": "B",
+        "text": "D小三和弦"
+      },
+      {
+        "key": "A",
+        "text": "D减三和弦"
+      },
+      {
+        "key": "D",
+        "text": "D大三和弦"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "D-F=小三度(3半音)，F-降A=小三度(3半音)。小三度+小三度=减三和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-390",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "以下哪种和弦不包含纯五度？",
+    "options": [
+      {
+        "key": "A",
+        "text": "大三和弦"
+      },
+      {
+        "key": "B",
+        "text": "小三和弦"
+      },
+      {
+        "key": "C",
+        "text": "增三和弦"
+      },
+      {
+        "key": "D",
+        "text": "减三和弦"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "analysis": "增三和弦的根音到五音是增五度(8半音)，减三和弦是减五度(6半音)。大三和小三和弦的根到五音是纯五度(7半音)。问题问「不包含纯五度」，增三和减三都不含纯五度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-391",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "关于和弦低音与根音，以下说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "原位和弦低音就是根音"
+      },
+      {
+        "key": "B",
+        "text": "转位和弦低音不是根音"
+      },
+      {
+        "key": "C",
+        "text": "低音和根音永远相同"
+      },
+      {
+        "key": "D",
+        "text": "和弦性质取决于根音上的音程结构"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "原位和弦的最低音=根音。转位后低音不是根音（是三音、五音或七音）。和弦性质（大/小/增/减）取决于根音上的音程结构，与低音位置无关。C错误。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-392",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "小七和弦的第二转位称为小小三四和弦。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "小七和弦二转=小三四和弦。七和弦第二转位统称三四和弦，前缀标明和弦性质：大小三四、小小三四、减小三四、减三四。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-393",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "D-升F-A-C是哪个调的属七和弦？",
+    "options": [
+      {
+        "key": "B",
+        "text": "D大调"
+      },
+      {
+        "key": "A",
+        "text": "G大调"
+      },
+      {
+        "key": "C",
+        "text": "A大调"
+      },
+      {
+        "key": "D",
+        "text": "e小调"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "D-升F-A-C = D大三和弦+小七度 = D大小七和弦（属七）。D是G大调的V级，所以这是G大调的V7。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-394",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "半减七和弦B-D-F-A的第几转位使A成为低音？",
+    "options": [
+      {
+        "key": "C",
+        "text": "第一转位"
+      },
+      {
+        "key": "B",
+        "text": "第二转位"
+      },
+      {
+        "key": "A",
+        "text": "第三转位"
+      },
+      {
+        "key": "D",
+        "text": "原转位"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "B-D-F-A中A是七音。七和弦各音转位：根音原位→三音一转→五音二转→七音三转。七音在底部=第三转位=二和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-395",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "以下哪些和弦中根音到五音是纯五度？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "大三和弦"
+      },
+      {
+        "key": "B",
+        "text": "小三和弦"
+      },
+      {
+        "key": "C",
+        "text": "减三和弦"
+      },
+      {
+        "key": "D",
+        "text": "增三和弦"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "大三(大三+小三=7半音纯五)和小三(小三+大三=7半音纯五)。减三是小三+小三=6半音减五。增三是大三+大三=8半音增五。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-396",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "减七和弦由于对称性，其四个转位的音响完全相同。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "减七和弦每相邻音均为小三度，各音之间完全对称。任何转位听起来都是同样的减七音响（只是记谱不同），这是减七和弦的独特特性。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-397",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 3,
+    "stem": "降E-G-降B-降D是哪个调的属七和弦？",
+    "options": [
+      {
+        "key": "B",
+        "text": "降E大调"
+      },
+      {
+        "key": "A",
+        "text": "降A大调"
+      },
+      {
+        "key": "C",
+        "text": "降B大调"
+      },
+      {
+        "key": "D",
+        "text": "f小调"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "降E-G-降B=降E大三和弦，降E-降D=小七度。这是降E大小七和弦。降E是降B大调的V级（属音），所以是降B大调的属七。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-398",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 2,
+    "stem": "A-C-E-G 的和弦性质是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "半减七和弦"
+      },
+      {
+        "key": "B",
+        "text": "大七和弦"
+      },
+      {
+        "key": "C",
+        "text": "大小七和弦"
+      },
+      {
+        "key": "A",
+        "text": "小七和弦"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "A-C-E=D小三和弦，A-G=小七度(10半音)。小三和弦+小七度=小七和弦。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-400",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "chord",
+    "topicLabel": "和弦识别",
+    "difficulty": 1,
+    "stem": "C大调的正三和弦包括C大三和弦、F大三和弦和G大三和弦。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "大调的正三和弦=I级（主）、IV级（下属）、V级（属），都是大三和弦。C大调：C大三(I)、F大三(IV)、G大三(V)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  }
+]

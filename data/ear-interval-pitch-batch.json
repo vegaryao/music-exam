@@ -1,0 +1,187 @@
+{
+  "source": "音程/音高-fix",
+  "upsert": true,
+  "uploadAssets": false,
+  "questions": [
+    {
+      "id": "EAR-GD-0101",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第1题）",
+      "answer": [
+        "HQ"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0102",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第2题）",
+      "answer": [
+        "JT"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/2.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0103",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第3题）",
+      "answer": [
+        "EK"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/3.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0104",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第4题）",
+      "answer": [
+        "FM"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/4.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0105",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第5题）",
+      "answer": [
+        "KV"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/5.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0106",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第6题）",
+      "answer": [
+        "JN"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/6.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0107",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第7题）",
+      "answer": [
+        "KP"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/7.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0108",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第8题）",
+      "answer": [
+        "EM"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/8.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0109",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第9题）",
+      "answer": [
+        "HT"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/9.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-0110",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第10题）",
+      "answer": [
+        "MO"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/10.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    }
+  ]
+}

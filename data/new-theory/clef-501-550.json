@@ -1,0 +1,1396 @@
+[
+  {
+    "id": "TY-GD-501",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "高音谱号又称为什么？",
+    "options": [
+      {
+        "key": "D",
+        "text": "中音谱号"
+      },
+      {
+        "key": "B",
+        "text": "F谱号"
+      },
+      {
+        "key": "C",
+        "text": "C谱号"
+      },
+      {
+        "key": "A",
+        "text": "G谱号"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "高音谱号=G谱号（谱号起笔围绕第二线=G音）。低音谱号=F谱号，中音谱号和次中音谱号=C谱号。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-502",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "五线谱有五条线和四个间。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "五线谱由五条平行横线和四个间组成，自下而上计数（第一线到第五线，第一间到第四间）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-503",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "高音谱号第二线是什么音？",
+    "options": [
+      {
+        "key": "C",
+        "text": "F（fa）"
+      },
+      {
+        "key": "B",
+        "text": "C（do）"
+      },
+      {
+        "key": "A",
+        "text": "G（sol）"
+      },
+      {
+        "key": "D",
+        "text": "E（mi）"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "高音谱号（G谱号）的起笔中心在第二线，表示该线音高为g¹。因此第二线=G(sol)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-504",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "低音谱号第四线是什么音？",
+    "options": [
+      {
+        "key": "A",
+        "text": "F（fa）"
+      },
+      {
+        "key": "B",
+        "text": "C（do）"
+      },
+      {
+        "key": "C",
+        "text": "D（re）"
+      },
+      {
+        "key": "D",
+        "text": "G（sol）"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "低音谱号（F谱号）两个圆点夹住第四线，表示该线音高为f（小字组f）。第四线=F(fa)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-505",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "中音谱号的中心（箭头）指向哪一线时为c¹？",
+    "options": [
+      {
+        "key": "A",
+        "text": "第三线"
+      },
+      {
+        "key": "B",
+        "text": "第二线"
+      },
+      {
+        "key": "C",
+        "text": "第四线"
+      },
+      {
+        "key": "D",
+        "text": "第一线"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "中音谱号（C谱号的一种）缺口夹住第三线，表示该线为c¹（中央C）。C谱号可移动（次中音谱号夹第四线）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-506",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "升记号（♯）的作用是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "取消之前的升降"
+      },
+      {
+        "key": "B",
+        "text": "将音降低半音"
+      },
+      {
+        "key": "C",
+        "text": "将音升高全音"
+      },
+      {
+        "key": "A",
+        "text": "将音升高半音"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "升号(♯)=升高半音。降号(♭)=降低半音。还原号(♮)=取消之前的升降。重升(×)=升高全音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-507",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "重升号（×）表示将音升高两个半音（一个全音）。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "重升号(×/double sharp)将音升高两个半音=一个全音。重降号(♭♭)将音降低两个半音=一个全音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-508",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "高音谱号下加一线是什么音？",
+    "options": [
+      {
+        "key": "A",
+        "text": "c¹（中央C）"
+      },
+      {
+        "key": "B",
+        "text": "d¹"
+      },
+      {
+        "key": "C",
+        "text": "b"
+      },
+      {
+        "key": "D",
+        "text": "a"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "高音谱号下加一线=中央A(c¹)。低音谱号上加一线=中央A。两条加线互相对称。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-509",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "升F的等音（同音异名）是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "降A"
+      },
+      {
+        "key": "A",
+        "text": "降G"
+      },
+      {
+        "key": "C",
+        "text": "升E"
+      },
+      {
+        "key": "D",
+        "text": "还原G"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "升F和降G在钢琴上是同一个键，互为等音。升F=降G；升C=降B；升G=降B等。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-511",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "加线的作用是什么？",
+    "options": [
+      {
+        "key": "D",
+        "text": "表示速度"
+      },
+      {
+        "key": "B",
+        "text": "装饰乐谱"
+      },
+      {
+        "key": "C",
+        "text": "划分乐句"
+      },
+      {
+        "key": "A",
+        "text": "在五线谱上下方补充音高位置"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "加线（ledger lines）在五线谱的上下方增加短线，用来记录超出五线谱范围的音高。下加一线=中央C。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-512",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 3,
+    "stem": "中音谱号中，上加二线是什么音？",
+    "options": [
+      {
+        "key": "C",
+        "text": "c²"
+      },
+      {
+        "key": "B",
+        "text": "e²"
+      },
+      {
+        "key": "A",
+        "text": "d²"
+      },
+      {
+        "key": "D",
+        "text": "b¹"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "中音谱号第三线=c¹。往上：三间=d¹、四线=e¹、四间=f¹、五线=g¹、上加一间=a¹、上加一线=b¹、上加二间=c²、上加二线=d²。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-513",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "临时变音记号的作用范围是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "只对紧接着的一个音有效"
+      },
+      {
+        "key": "B",
+        "text": "全曲有效"
+      },
+      {
+        "key": "C",
+        "text": "对所有音位都有效"
+      },
+      {
+        "key": "A",
+        "text": "从该记号起至本小节结束，只对本音位有效"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "临时变音记号作用范围：从出现位置到本小节结束，只对同一线/间的同音高音有效（不同八度的同名音不受影响）。跨小节后自动失效。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-514",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "调号中的变音记号对全曲所有八度的同名音都有效。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "调号写在谱号之后、拍号之前，对全曲所有八度的同名音有效。临时变音记号只对本小节有效。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-516",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "D.C. 的含义是什么？",
+    "options": [
+      {
+        "key": "C",
+        "text": "跳到Coda"
+      },
+      {
+        "key": "B",
+        "text": "从此处反复"
+      },
+      {
+        "key": "A",
+        "text": "从头反复"
+      },
+      {
+        "key": "D",
+        "text": "结束"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "D.C.(Da Capo)=从头反复。D.S.(Dal Segno)=从记号(𝄋)处反复。Fine=结束。Coda=尾声（跳尾标记）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-517",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "D.S. al Fine 表示？",
+    "options": [
+      {
+        "key": "B",
+        "text": "从头反复至Fine"
+      },
+      {
+        "key": "A",
+        "text": "从记号处反复，奏至Fine结束"
+      },
+      {
+        "key": "C",
+        "text": "跳到Coda"
+      },
+      {
+        "key": "D",
+        "text": "即兴演奏"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "D.S.(Dal Segno)=从记号(𝄋)处开始反复，al Fine=奏至Fine处结束。D.C. al Fine=从头反复至Fine。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-518",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "还原号（♮）只能取消升号，不能取消降号。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "还原号(♮)取消之前的所有变音记号（无论升号还是降号），恢复为自然音。它既取消升也取消降。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-519",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "pp 表示什么力度？",
+    "options": [
+      {
+        "key": "D",
+        "text": "很弱很弱"
+      },
+      {
+        "key": "B",
+        "text": "弱"
+      },
+      {
+        "key": "C",
+        "text": "中弱"
+      },
+      {
+        "key": "A",
+        "text": "很弱"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "力度标记：pp(pianissimo)=很弱，p(piano)=弱，mp=中弱，mf=中强，f(forte)=强，ff=很强。ppp=极弱。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-520",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "cresc. 的含义是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "渐强"
+      },
+      {
+        "key": "B",
+        "text": "渐弱"
+      },
+      {
+        "key": "C",
+        "text": "突强"
+      },
+      {
+        "key": "D",
+        "text": "保持力度"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "cresc.(crescendo)=渐强。dim.(diminuendo)或decr.(decrescendo)=渐弱。sfz(sforzando)=突强。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-521",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "以下哪些记号表示断奏/跳音？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "staccato（圆点）"
+      },
+      {
+        "key": "B",
+        "text": "staccatissimo（楔形）"
+      },
+      {
+        "key": "C",
+        "text": "legato（连线）"
+      },
+      {
+        "key": "D",
+        "text": "tenuto（横线）"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "staccato(·/圆点跳音)=音符时值缩短约一半。staccatissimo(▼/楔形跳音)=更短促。legato=连奏，tenuto=保持。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-522",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "tr~~~~ 这个记号表示什么？",
+    "options": [
+      {
+        "key": "C",
+        "text": "回音"
+      },
+      {
+        "key": "B",
+        "text": "波音"
+      },
+      {
+        "key": "A",
+        "text": "颤音"
+      },
+      {
+        "key": "D",
+        "text": "滑音"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "tr(trill)=颤音，本音与上方二度音快速交替。波音(mordent)是~~~，回音(turn)是~，各记号不同。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-523",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "低音谱号中，第一间是什么音？",
+    "options": [
+      {
+        "key": "B",
+        "text": "F（fa）"
+      },
+      {
+        "key": "A",
+        "text": "A（la）"
+      },
+      {
+        "key": "C",
+        "text": "G（sol）"
+      },
+      {
+        "key": "D",
+        "text": "C（do）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "低音谱号各线间音名（从下往上）：第一线=G、第一间=A、第二线=B、第二间=c、第三线=d、第三间=e、第四线=F、第四间=G。第一间=A(la)。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-524",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "重降号（♭♭）的作用是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "降低半音"
+      },
+      {
+        "key": "A",
+        "text": "降低全音"
+      },
+      {
+        "key": "C",
+        "text": "降低两个八度"
+      },
+      {
+        "key": "D",
+        "text": "回到自然音"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "重降号(double flat)=降低两个半音=降低一个全音。如重降B=在钢琴上等于B音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-525",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "高音谱号第三间是c²（小字二组c）。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "高音谱号第二线=g¹，往上第二间=a¹，第三线=b¹，第三间=c²。正确。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-529",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "fp 力度记号的含义是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "加强"
+      },
+      {
+        "key": "B",
+        "text": "先弱后强"
+      },
+      {
+        "key": "C",
+        "text": "中强"
+      },
+      {
+        "key": "A",
+        "text": "强后突弱"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "fp(forte-piano)=强后立即弱。sfz(sforzando)=突强/特强。fp是一种突变的力度对比效果。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-530",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "乐谱中「8va」记号标注在音符上方表示？",
+    "options": [
+      {
+        "key": "D",
+        "text": "升高半音"
+      },
+      {
+        "key": "B",
+        "text": "低八度演奏"
+      },
+      {
+        "key": "C",
+        "text": "原音演奏"
+      },
+      {
+        "key": "A",
+        "text": "高八度演奏"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "8va(ottava alta)上方=高八度演奏。8va或8vb(ottava bassa)下方=低八度演奏。loc0=恢复原位。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-531",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "以下哪些属于装饰音？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "倚音"
+      },
+      {
+        "key": "B",
+        "text": "波音"
+      },
+      {
+        "key": "C",
+        "text": "回音"
+      },
+      {
+        "key": "D",
+        "text": "颤音"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "装饰音=倚音(appoggiatura/acciaccatura)、波音(mordent)、回音(turn)、颤音(trill)，四种都属于装饰音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-532",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "短倚音（碎音/acciaccatura）和长倚音（appoggiatura）的区别是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "长倚音有一条斜线"
+      },
+      {
+        "key": "B",
+        "text": "两者完全一样"
+      },
+      {
+        "key": "A",
+        "text": "短倚音有一条斜线穿过符尾，演奏时值极短"
+      },
+      {
+        "key": "D",
+        "text": "短倚音占主要音符一半的时值"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "短倚音(acciaccatura)符干上有一条斜线，演奏极短促。长倚音(appoggiatura)无斜线，通常占主音一半时值（二分性）或三分之二（三分性）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-534",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "渐弱也可以用 > 记号表示。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "渐强记号 <（开口向右变宽），渐弱记号 >（开口向左变窄）。也可用cresc.和dim.文字标记。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-535",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "大谱表由哪两个谱号组成？",
+    "options": [
+      {
+        "key": "C",
+        "text": "两个高音谱号"
+      },
+      {
+        "key": "B",
+        "text": "高音谱号+中音谱号"
+      },
+      {
+        "key": "A",
+        "text": "高音谱号+低音谱号（用花括号连接）"
+      },
+      {
+        "key": "D",
+        "text": "低音谱号+次中音谱号"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "大谱表=高音谱号+低音谱号用花括号{连接。钢琴谱、合唱谱使用。中央C在两者之间（高音谱下加一线=低音谱上加一线）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-536",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 3,
+    "stem": "两个声部共用一行谱表时，符干朝上表示哪个声部？",
+    "options": [
+      {
+        "key": "A",
+        "text": "高声部"
+      },
+      {
+        "key": "B",
+        "text": "低声部"
+      },
+      {
+        "key": "C",
+        "text": "主旋律"
+      },
+      {
+        "key": "D",
+        "text": "伴奏"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "两声部同记一行谱时：符干朝上=高声部，符干朝下=低声部。休止符的位置也对应高低声部。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-537",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "还原号（♮）在乐谱中什么时候需要使用？",
+    "options": [
+      {
+        "key": "D",
+        "text": "表示重复"
+      },
+      {
+        "key": "B",
+        "text": "表示升高半音"
+      },
+      {
+        "key": "C",
+        "text": "标记乐曲结束"
+      },
+      {
+        "key": "A",
+        "text": "取消之前的升降号，回到自然音"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "还原号(♮/natural)用于取消调号或临时变音记号，将音恢复到自然音高状态。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-538",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "重复记号（𝄆  𝄇）表示？",
+    "options": [
+      {
+        "key": "B",
+        "text": "从头反复"
+      },
+      {
+        "key": "A",
+        "text": "将括号内的段落反复一次"
+      },
+      {
+        "key": "C",
+        "text": "跳到结尾"
+      },
+      {
+        "key": "D",
+        "text": "即兴演奏"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "反复记号（||:  :||）将中间段落演奏两次。若需要不同结尾，用第一结尾（1.）和第二结尾（2.）/volta brackets。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-539",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "sfz（sforzando）表示该音需要特别强调、力度突强。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "sfz(sforzando)/sf/sfz=突强、特别强调某一个音或和弦，力度骤然加大然后自然衰减。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-541",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 1,
+    "stem": "调号应写在乐谱的什么位置？",
+    "options": [
+      {
+        "key": "A",
+        "text": "谱号之后、拍号之前"
+      },
+      {
+        "key": "B",
+        "text": "拍号之后"
+      },
+      {
+        "key": "C",
+        "text": "谱号之前"
+      },
+      {
+        "key": "D",
+        "text": "乐谱末尾"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "乐谱元素排列顺序：谱号→调号→拍号→音符。调号在谱号之后、拍号之前。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-542",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "以下哪些力度记号表示「强」？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "f"
+      },
+      {
+        "key": "B",
+        "text": "ff"
+      },
+      {
+        "key": "C",
+        "text": "mf"
+      },
+      {
+        "key": "D",
+        "text": "fff"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "f(forte)=强、ff=很强、mf(mezzo-forte)=中强（中等偏强）、fff=极强。这些都含「强」的成分。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-543",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 2,
+    "stem": "琶音记号（波浪线纵贯和弦）表示什么？",
+    "options": [
+      {
+        "key": "B",
+        "text": "同时弹奏所有音"
+      },
+      {
+        "key": "A",
+        "text": "和弦音由低到高快速依次奏出"
+      },
+      {
+        "key": "C",
+        "text": "只弹最高音"
+      },
+      {
+        "key": "D",
+        "text": "颤音演奏"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "琶音记号(arpeggio)=和弦音由低到高依次快速弹出（如竖琴效果）。带向下箭头的琶音记号=从高到低。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-545",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 3,
+    "stem": "次中音谱号中，中央C在什么位置？",
+    "options": [
+      {
+        "key": "C",
+        "text": "第二线"
+      },
+      {
+        "key": "B",
+        "text": "第三线"
+      },
+      {
+        "key": "A",
+        "text": "第四线"
+      },
+      {
+        "key": "D",
+        "text": "第一线"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "次中音谱号=C谱号夹第四线，该线=c¹（中央C）。中音谱号夹第三线=c¹。同是C谱号，位置不同。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-547",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 3,
+    "stem": "现代记谱中，等音 enharmonic 指的是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "音高相同但记谱不同的两个音"
+      },
+      {
+        "key": "B",
+        "text": "音高不同的两个音"
+      },
+      {
+        "key": "C",
+        "text": "八度相同的两个音"
+      },
+      {
+        "key": "D",
+        "text": "力度相同的两个音"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "等音(enharmonic equivalents)=音高相同（在十二平均律中）但名称和记谱不同的音，如升C=降D，升F=降G，E=降F。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-550",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "clef",
+    "topicLabel": "记谱法",
+    "difficulty": 3,
+    "stem": "移动do唱名法（Movable-do）与固定do唱名法（Fixed-do）的主要区别是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "固定do只用于器乐"
+      },
+      {
+        "key": "B",
+        "text": "两者完全相同"
+      },
+      {
+        "key": "C",
+        "text": "移动do只用于声乐"
+      },
+      {
+        "key": "A",
+        "text": "移动do中do随调性改变，固定do中do永远=C"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "移动do(movable-do)：do=主音，随调而变（D大调中D=do）。固定do(fixed-do)：do永远=C。中国常用固定do，柯达伊体系常用移动do。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  }
+]

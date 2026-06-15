@@ -26,7 +26,7 @@ class Metronome {
   _ensureCtx() {
     if (this._ctx) return true;
     try {
-      this._ctx = wx.createWebAudioContext();
+      this._ctx = wx.createWebAudioContext({ obeyMuteSwitch: false });
       return true;
     } catch (_) {
       return false;

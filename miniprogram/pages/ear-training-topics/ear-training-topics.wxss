@@ -45,3 +45,16 @@
   font-size: 36rpx;
   color: #ccc;
 }
+
+/* 考点图标色块 */
+.topic-icon-box {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 32rpx;
+  flex-shrink: 0;
+}

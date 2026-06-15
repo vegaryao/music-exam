@@ -86,10 +86,12 @@ Component({
       wx.cloud.callFunction({ name: 'storage-get-url', data: { fileID } })
         .then((res) => {
           const body = res.result || {};
-          if (body.code === 0 && body.data && body.data.tempFileURL) {
-            this.setData({ displayImageUrl: body.data.tempFileURL, imageLoading: false });
+          const files = body.data?.files || (body.data?.tempFileURL ? [{ tempFileURL: body.data.tempFileURL }] : []);
+          const file = files[0] || {};
+          if (body.code === 0 && file.tempFileURL) {
+            this.setData({ displayImageUrl: file.tempFileURL, imageLoading: false });
           } else {
-            console.error('[score-view] storage-get-url 失败:', body.message);
+            console.error('[score-view] storage-get-url 失败:', body.message || file.errMsg);
             this._fallbackToCanvas(hasScoreSpec);
           }
         })

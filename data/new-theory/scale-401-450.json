@@ -1,0 +1,1672 @@
+[
+  {
+    "id": "TY-GD-401",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 1,
+    "stem": "大调音阶中半音出现在哪些音级之间？",
+    "options": [
+      {
+        "key": "D",
+        "text": "VI-VII 和 III-IV"
+      },
+      {
+        "key": "B",
+        "text": "II-III 和 V-VI"
+      },
+      {
+        "key": "C",
+        "text": "I-II 和 IV-V"
+      },
+      {
+        "key": "A",
+        "text": "III-IV 和 VII-I"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "大调音阶结构：全全半全全全半。半音在III-IV级和VII-I级之间。以D大调为例：E-F(III-IV)和B-D(VII-I)为半音。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-402",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 1,
+    "stem": "G大调的调号是一个降号。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "G大调的调号是一个升号（升F）。一个降号是F大调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-403",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "四个升号的调号对应的调是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "E大调"
+      },
+      {
+        "key": "B",
+        "text": "A大调"
+      },
+      {
+        "key": "C",
+        "text": "D大调"
+      },
+      {
+        "key": "D",
+        "text": "B大调"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "升号调号对应规律：1升=G、2升=D、3升=A、4升=E、5升=A、6升=升F、7升=升C。四个升号是E大调（升F/C/G/D）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-404",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "a小调的关系大调是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "C大调"
+      },
+      {
+        "key": "B",
+        "text": "G大调"
+      },
+      {
+        "key": "C",
+        "text": "F大调"
+      },
+      {
+        "key": "D",
+        "text": "D大调"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "关系大小调共享同一调号。a小调无升降号（自然小调），关系大调为C大调（小三度关系：主音上方小三度）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-405",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下哪些调有3个降号？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "降E大调"
+      },
+      {
+        "key": "B",
+        "text": "c小调"
+      },
+      {
+        "key": "C",
+        "text": "降A大调"
+      },
+      {
+        "key": "D",
+        "text": "f小调"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "3个降号：降E大调和c小调（关系大小调）。降A大调=4降，f小调=4降。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-406",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "和声小调的第七级音需要升高半音。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "和声小调将自然小调的VII级升高半音，形成导音（与主音为小二度关系），同时产生增二度（VI-VII之间）。如a和声小调：A-B-C-D-E-F-升G-A。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-407",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "五声调式中，宫调式的音阶结构是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "全-半-全-全-小三"
+      },
+      {
+        "key": "A",
+        "text": "全-全-小三-全-小三（与大调结构相同）"
+      },
+      {
+        "key": "C",
+        "text": "小三-全-全-小三-全"
+      },
+      {
+        "key": "D",
+        "text": "全-全-半-全-全"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "宫调式（五声）：宫-商(全)-角(全)-徵(小三)-羽(小三+全回宫)。如C宫调式：C-B-E-G-B-C，即do-re-mi-sol-la，结构与大调相同（缺fa和si）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-408",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "旋律小调上行和下行有何区别？",
+    "options": [
+      {
+        "key": "D",
+        "text": "上下行完全相同"
+      },
+      {
+        "key": "B",
+        "text": "上行升VII级，下行还原"
+      },
+      {
+        "key": "C",
+        "text": "上行降VI/VII级，下行还原"
+      },
+      {
+        "key": "A",
+        "text": "上行升VI/VII级，下行还原"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "旋律小调上行升高VI和VII级（消除增二度），下行恢复自然小调（还原）。如a旋律小调上行：D-B-C-D-E-升F-升G-D，下行：D-G-F-E-D-C-B-D。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-409",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "以下关于五声调式的说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "五声调式由宫商角徵羽五个音构成"
+      },
+      {
+        "key": "B",
+        "text": "五声调式中没有小二度音程"
+      },
+      {
+        "key": "C",
+        "text": "宫调式和徵调式都是大调性色彩"
+      },
+      {
+        "key": "D",
+        "text": "羽调式具有小调色彩"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "五声调式使用宫商角徵羽五音（A对）。相邻音级为全音或小三度，没有小二度（B对）。宫/徵调式主音上方有大三度，属大调色彩（C对）。羽调式主音上方小三度，小调色彩（D对）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-410",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "5个升号的大调是B大调。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "升号顺序：F-C-G-D-A-E-B。5个升号=升F/C/G/D/A，对应B大调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-411",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "降A大调有几个降号？",
+    "options": [
+      {
+        "key": "C",
+        "text": "5个"
+      },
+      {
+        "key": "B",
+        "text": "3个"
+      },
+      {
+        "key": "A",
+        "text": "4个"
+      },
+      {
+        "key": "D",
+        "text": "2个"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "降号顺序：B-E-A-D-G-C-F。降C大调=降B/E/A/D=4个降号。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-412",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "F大调的近关系调不包括？",
+    "options": [
+      {
+        "key": "A",
+        "text": "C大调"
+      },
+      {
+        "key": "B",
+        "text": "d小调"
+      },
+      {
+        "key": "C",
+        "text": "降B大调"
+      },
+      {
+        "key": "D",
+        "text": "G大调"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "F大调（1降）的近关系调=调号相差不超过1个升降号。包括：C大调(0)、d小调(0)、降B大调(2降)、g小调(2降)、a小调(0)、F大调自身。G大调是1升，和F大调调号相差2个=远关系调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-413",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下哪些是e小调的关系大调？",
+    "options": [
+      {
+        "key": "C",
+        "text": "C大调"
+      },
+      {
+        "key": "B",
+        "text": "E大调"
+      },
+      {
+        "key": "A",
+        "text": "G大调"
+      },
+      {
+        "key": "D",
+        "text": "D大调"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "e小调（1升）的关系大调是G大调（1升，共用同一调号）。关系大小调的主音相距小三度：e上方小三度=G。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-414",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "自然小调音阶结构为：全-半-全-全-半-全-全。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "自然小调=a小调：A(全)B(半)C(全)D(全)E(半)F(全)G(全)A。半音在II-III和V-VI之间。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-415",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "D商调式属于哪个宫系统？",
+    "options": [
+      {
+        "key": "D",
+        "text": "F宫系统"
+      },
+      {
+        "key": "B",
+        "text": "D宫系统"
+      },
+      {
+        "key": "C",
+        "text": "G宫系统"
+      },
+      {
+        "key": "A",
+        "text": "C宫系统"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "D商调式=D-E-G-A-C-D。其中宫音为C（D→下方大二度），所以属于C宫系统（无升降号）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-416",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "将E大调的旋律移高大二度，新调是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "升F大调"
+      },
+      {
+        "key": "B",
+        "text": "F大调"
+      },
+      {
+        "key": "C",
+        "text": "G大调"
+      },
+      {
+        "key": "D",
+        "text": "A大调"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "E大调移高大二度：E→升F。每个音都移高大二度后，新调主音为升F，即升F大调（6升号）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-417",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "关于中古调式，以下说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "多利亚调式与自然小调相似，但VI级升高半音"
+      },
+      {
+        "key": "B",
+        "text": "利底亚调式与大调相似，但IV级升高半音"
+      },
+      {
+        "key": "C",
+        "text": "混合利底亚调式与大调相似，但VII级降低半音"
+      },
+      {
+        "key": "D",
+        "text": "弗里几亚调式与自然小调相似，但II级降低半音"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "全对。多利亚=升VI自然小调，利底亚=升IV大调，混合利底亚=降VII大调，弗里几亚=降II自然小调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-418",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "调号相同的调互为近关系调。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "调号相同的是关系大小调，它们当然是近关系调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-419",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下哪个是A宫调式的音阶？",
+    "options": [
+      {
+        "key": "D",
+        "text": "A-B-D-E-G"
+      },
+      {
+        "key": "B",
+        "text": "A-B-C-E-F"
+      },
+      {
+        "key": "C",
+        "text": "A-降B-C-E-F"
+      },
+      {
+        "key": "A",
+        "text": "A-B-升C-E-升F"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "A宫=以A为宫音。D宫系统的五声音阶=宫(A)-商(B)-角(升C)-徵(E)-羽(升F)=A-B-升C-E-升F。与大调音阶结构一致。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-420",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "判断调式：A-B-C-D-E-F-升G-A 是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "A大调"
+      },
+      {
+        "key": "B",
+        "text": "a自然小调"
+      },
+      {
+        "key": "C",
+        "text": "a旋律小调"
+      },
+      {
+        "key": "A",
+        "text": "a和声小调"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "D开始和结束，为主音a。升G（VII级升高）=和声小调特征。VI级F未升高=不是旋律小调。这是a和声小调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-421",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下哪些调有2个升降号？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "D大调"
+      },
+      {
+        "key": "B",
+        "text": "b小调"
+      },
+      {
+        "key": "C",
+        "text": "降B大调"
+      },
+      {
+        "key": "D",
+        "text": "g小调"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "2个升号：D大调和b小调。2个降号：降B大调和g小调。所以4个选项都是2个升降号的调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-423",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "6个降号的大调是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "降C大调"
+      },
+      {
+        "key": "A",
+        "text": "降G大调"
+      },
+      {
+        "key": "C",
+        "text": "降D大调"
+      },
+      {
+        "key": "D",
+        "text": "降A大调"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "降号顺序B-E-B-B-G-C-F。6个降号=降G大调（降B/E/B/B/G/C）。6降=6升（升F大调）是等音调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-424",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "b小调的平行大调是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "A大调"
+      },
+      {
+        "key": "B",
+        "text": "D大调"
+      },
+      {
+        "key": "C",
+        "text": "G大调"
+      },
+      {
+        "key": "A",
+        "text": "B大调"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "b小调的平行大调是A大调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-425",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "以下哪些是G大调的近关系调？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "D大调"
+      },
+      {
+        "key": "B",
+        "text": "e小调"
+      },
+      {
+        "key": "C",
+        "text": "C大调"
+      },
+      {
+        "key": "D",
+        "text": "a小调"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "G大调（1升）的近关系调包括：C大调(0)、a小调(0)、G大调自身、e小调(1升)、D大调(2升)、b小调(2升)。以上全是。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-426",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 1,
+    "stem": "C大调和a小调是关系大小调。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "C大调和a小调共用同一调号（无升降号），主音相距小三度",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-427",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "和声大调的特征是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "降低II级半音"
+      },
+      {
+        "key": "B",
+        "text": "升高VII级半音"
+      },
+      {
+        "key": "C",
+        "text": "升高IV级半音"
+      },
+      {
+        "key": "A",
+        "text": "降低VI级半音"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "和声大调=自然大调降低VI级半音。如C和声大调：C-D-E-F-G-降D-D-C（降D=降VI级）。VI-VII之间形成增二度。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-428",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "判断：B-C-D-E-升F-G-A-B 是何种调式？",
+    "options": [
+      {
+        "key": "A",
+        "text": "B自然大调"
+      },
+      {
+        "key": "B",
+        "text": "B多利亚调式"
+      },
+      {
+        "key": "C",
+        "text": "B弗里几亚调式"
+      },
+      {
+        "key": "D",
+        "text": "b自然小调"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "B多利亚=B-升C-D-E-升F-升G-A-B（自然小调升VI）。B弗里几亚=B-C-D-E-升F-G-A-B（自然小调降II，即B-C为小二度已存在）。B-升C-D-E-升F-G-A-B实际为B自然小调（B爱奥尼亚，2升=D大调）。弗里几亚。正确：B弗里几亚=B C D E F# G A B。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-429",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "五声调式中，以下哪些调式具有大调色彩？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "宫调式"
+      },
+      {
+        "key": "B",
+        "text": "徵调式"
+      },
+      {
+        "key": "C",
+        "text": "商调式"
+      },
+      {
+        "key": "D",
+        "text": "角调式"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "analysis": "主音上方大三度具有大调色彩。宫调式(宫→角=大三度)和徵调式(徵→变宫=大三度)具有大调色彩。商/角/羽调式主音上方为小三度或不存在三度，具有小调色彩。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-430",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "升f小调的关系大调是A大调。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "共享同一调号（3升：F/C/G）。升f小调主音上方小三度=A，即A大调。正确。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-431",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "d小调的第VII级音在和声小调中是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "升C"
+      },
+      {
+        "key": "B",
+        "text": "C"
+      },
+      {
+        "key": "C",
+        "text": "降D"
+      },
+      {
+        "key": "D",
+        "text": "D"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "d自然小调(1降)：D-E-F-G-A-降B-C-D。VII级=A。和声小调升高VII级半音=A→升A。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-432",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "F大调中B音的角色是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "V级音（属音）"
+      },
+      {
+        "key": "D",
+        "text": "不在此调中"
+      },
+      {
+        "key": "C",
+        "text": "VII级（导音），但F大调中没有B本位"
+      },
+      {
+        "key": "A",
+        "text": "IV级音（下属音）"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "F大调音阶：F-G-A-降B-C-B-E-F。IV级是降B，但题目问的是B（本位）。B本位在F大调中是升IV级，不属于自然音。但更准确的是：F大调降号是降B，所以B本位不存在于F大调自然音中。这个问题可以理解为：B在F大调中不出现。选B。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-433",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "关于移调，以下说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "移调不改变旋律的音程关系"
+      },
+      {
+        "key": "B",
+        "text": "移调后调号可能改变"
+      },
+      {
+        "key": "C",
+        "text": "移调后音符之间的度数关系保持不变"
+      },
+      {
+        "key": "D",
+        "text": "所有乐器都可以通过移调来适应音域"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "移调将所有音等距移位，保持音程和度数关系不变（A/C对），调号随主音改变（B对）。D错：移调是创作/改编手段，不是所有乐器都需要移调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-434",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "燕乐七声调式包含清角和变宫两个偏音。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "燕乐七声调式以清角和闰为偏音。清乐七声以清角和变宫为偏音。雅乐七声以变徵和变宫为偏音。三种七声调式偏音不同。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-437",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下关于大小调音阶的说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "大调音阶中I-III级是大三度"
+      },
+      {
+        "key": "B",
+        "text": "自然小调I-III级是小三度"
+      },
+      {
+        "key": "C",
+        "text": "和声小调VI-VII级是增二度"
+      },
+      {
+        "key": "D",
+        "text": "旋律小调上行VI/VII级均升高"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "全对。大调I-III大三度=调式色彩的决定性音程。自然小调I-III小三度。和声小调降VI到升VII形成增二度。旋律小调上行升VI和VII，下行还原。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-438",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "角调式的主音与宫音之间是大三度关系。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "角音是宫音上方大三度（如C宫系统：角=E）。所以角调式中主音（角）与宫音是大三度关系。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-439",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "判断旋律 G-A-降B-C-D-降E-升F-G 是何种调式？",
+    "options": [
+      {
+        "key": "A",
+        "text": "g旋律小调上行"
+      },
+      {
+        "key": "B",
+        "text": "g和声小调"
+      },
+      {
+        "key": "C",
+        "text": "g自然小调"
+      },
+      {
+        "key": "D",
+        "text": "G大调"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "g旋律小调上行：G-A-降B-C-D-E-升F-G。g和声小调=G-A-降B-C-D-降E-升F-G。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-440",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "清乐七声调式中，除五正声外加入的两个偏音是？",
+    "options": [
+      {
+        "key": "D",
+        "text": "变徵和清角"
+      },
+      {
+        "key": "B",
+        "text": "变徵和变宫"
+      },
+      {
+        "key": "C",
+        "text": "清角和闰"
+      },
+      {
+        "key": "A",
+        "text": "清角和变宫"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "清乐七声=五正声+清角+变宫。雅乐=变徵+变宫，燕乐=清角+闰。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-441",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 1,
+    "stem": "以下哪些关系是正确的？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "G大调关系小调是e小调"
+      },
+      {
+        "key": "B",
+        "text": "F大调关系小调是d小调"
+      },
+      {
+        "key": "C",
+        "text": "D大调关系小调是b小调"
+      },
+      {
+        "key": "D",
+        "text": "降B大调关系小调是g小调"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "关系大小调主音相距小三度（大调主音下方小三度=小调主音）。全对：G→e、F→d、D→b、降B→g。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-442",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "旋律小调的增二度出现在IV-V级之间。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "analysis": "旋律小调上行升高VI和VII级，消除了和声小调VI-VII的增二度。所以旋律小调中没有增二度。增二度是和声小调的特征（在VI-VII之间）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-443",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "C徵调式的宫音是？",
+    "options": [
+      {
+        "key": "B",
+        "text": "G"
+      },
+      {
+        "key": "A",
+        "text": "F"
+      },
+      {
+        "key": "C",
+        "text": "C"
+      },
+      {
+        "key": "D",
+        "text": "降B"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "徵=宫上方纯五度。C是徵音，宫音=C下方纯五度=F。所以C徵调式属于F宫系统。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-444",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "升号调的最后一个升号位置与调主音的关系是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "最后一个升号即为主音"
+      },
+      {
+        "key": "B",
+        "text": "最后一个升号下方大二度即为主音"
+      },
+      {
+        "key": "A",
+        "text": "最后一个升号上方小二度即为主音"
+      },
+      {
+        "key": "D",
+        "text": "第一个升号即为主音"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "升号调规律：最后一个升号上方小二度=调主音。如2升=F#/C#，最后升号C#上方小二度=C=C大调。1升=F#，上方小二度=G=G大调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-445",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下关于等音调的说法正确的有？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "升F大调和降G大调是等音调"
+      },
+      {
+        "key": "B",
+        "text": "B大调和降C大调是等音调"
+      },
+      {
+        "key": "C",
+        "text": "等音调的实际音高完全相同"
+      },
+      {
+        "key": "D",
+        "text": "升C大调和降D大调是等音调"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "全对。升F(6升)=降G(6降)、B(5升)=降C(7降)、升C(7升)=降D(5降)。等音调的实际演奏音高完全相同，只是记谱不同。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-446",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 1,
+    "stem": "降号调的倒数第二个降号位置即为调主音。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "降号调规律：倒数第二个降号=主音。如2降=降B/降E，倒数第二=降B=降B大调。3降=降B/降E/降A，倒数第二=降E=降E大调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-447",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "以下音阶：D-E-升F-G-A-B-升C-D 是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "D自然大调"
+      },
+      {
+        "key": "B",
+        "text": "d自然小调"
+      },
+      {
+        "key": "C",
+        "text": "D旋律小调上行"
+      },
+      {
+        "key": "D",
+        "text": "D多利亚调式"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "D-E-升F-G-A-B-升C-D。结构：全全半全全全半=大调音阶。主音D，即D大调。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-448",
+    "subject": "theory",
+    "type": "single_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "C大调的属调是？",
+    "options": [
+      {
+        "key": "C",
+        "text": "a小调"
+      },
+      {
+        "key": "B",
+        "text": "F大调"
+      },
+      {
+        "key": "A",
+        "text": "G大调"
+      },
+      {
+        "key": "D",
+        "text": "d小调"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "analysis": "属调=上方纯五度调。C的上方纯五度=G，G大调是C大调的属调。F大调是C大调的下属调（下方纯五度）。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-449",
+    "subject": "theory",
+    "type": "multiple_choice",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 3,
+    "stem": "以下哪些音阶属于七声调式？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "雅乐音阶"
+      },
+      {
+        "key": "B",
+        "text": "清乐音阶"
+      },
+      {
+        "key": "C",
+        "text": "燕乐音阶"
+      },
+      {
+        "key": "D",
+        "text": "五声音阶"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "中国传统七声调式包括雅乐（变徵+变宫）、清乐（清角+变宫）、燕乐（清角+闰）三种。五声音阶不含偏音，不是七声调式。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "TY-GD-450",
+    "subject": "theory",
+    "type": "true_false",
+    "topicId": "scale",
+    "topicLabel": "调式调性",
+    "difficulty": 2,
+    "stem": "同一个调号对应的大小调互为关系大小调。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ],
+    "analysis": "关系大小调（平行大小调）共用同一调号。如C大调和a小调都是0升降。正确。",
+    "score": 2,
+    "tags": [
+      "gd_training",
+      "广东音乐高考"
+    ],
+    "status": "published"
+  }
+]

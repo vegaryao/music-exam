@@ -133,7 +133,7 @@ Page({
 
     // 方案1：WebAudio API 动态合成 440Hz（无需文件）
     try {
-      const audioCtx = wx.createWebAudioContext();
+      const audioCtx = wx.createWebAudioContext({ obeyMuteSwitch: false });
       const osc = audioCtx.createOscillator();
       osc.type = 'sine';
       osc.frequency.value = 440;

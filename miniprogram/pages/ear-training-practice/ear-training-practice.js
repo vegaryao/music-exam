@@ -81,8 +81,8 @@ Page({
     for (const fid of unique) {
       try {
         const res = await callCloud('storage-get-url', { fileID: fid });
-        if (res && res.tempFileURL) {
-          const url = res.tempFileURL;
+        const url = res?.files?.[0]?.tempFileURL || res?.tempFileURL;
+        if (url) {
           if (fid.includes('.mp3') || fid.includes('.wav') || questions.some(q => q.audioUrl === fid)) {
             audioUrlMap[fid] = url;
           } else {

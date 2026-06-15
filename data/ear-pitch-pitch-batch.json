@@ -1,0 +1,187 @@
+{
+  "source": "单音/音高-fix",
+  "upsert": true,
+  "uploadAssets": false,
+  "questions": [
+    {
+      "id": "EAR-GD-1001",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第1题）",
+      "answer": [
+        "MTRJL"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1002",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第2题）",
+      "answer": [
+        "JCHQN"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/2.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1003",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第3题）",
+      "answer": [
+        "RMTJP"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/3.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1004",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第4题）",
+      "answer": [
+        "MFKTP"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/4.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1005",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第5题）",
+      "answer": [
+        "TKOJN"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/5.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1006",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第6题）",
+      "answer": [
+        "RWQHL"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/6.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1007",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第7题）",
+      "answer": [
+        "JRMPK"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/7.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1008",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第8题）",
+      "answer": [
+        "VMOLH"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/8.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1009",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第9题）",
+      "answer": [
+        "RPMHO"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/9.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-1010",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第10题）",
+      "answer": [
+        "HEJNT"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/10.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    }
+  ]
+}
