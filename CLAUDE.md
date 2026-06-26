@@ -419,7 +419,7 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **正确模式**：
 - **填空题 (`fill_blank`)**：整个答案为一个输入框，用户在一个空里连续输入所有字母。answer 格式：`["MTRJL"]`（单元素数组）。
 - **选择题 (`single_choice`)**：标准 A/B/C/D 选项，用户点击选择。answer 格式：`["A"]`。
-**教训：练耳题型的信息输入模式与乐理不同——填空题不是逐空拆分，而是一个空填完整音名序列。导入题库时 answer 数组始终为单元素。**
+**教训：练耳题型的信息输入模式与乐理不同——填空题不是逐空拆分，而是一个空填完整音名序列。导入题库时 answer 数组始终为单元素。后续所有填空题（音程 2 音名、和弦 3 音名、单音 5 音名等）统一只用一个输入框，不按音数拆分多空。**
 
 ### 47. iOS 静音模式导致音频无声
 
@@ -430,78 +430,44 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - `wx.createWebAudioContext({ obeyMuteSwitch: false })` 用于节拍器（`metronome.js`）和标准音（`vocal-practice.js`）
 **教训：音频类功能必须显式设置 `obeyMuteSwitch: false`，否则 iOS 静音模式会导致全部音频播放失效。此设置要求基础库 ≥2.3.0（InnerAudio）/ ≥3.0.0（WebAudio），低版本优雅忽略。**
 
-## 当前项目进度（2026-06-14）
+### 48. 免费版云函数 3 秒超时的查询优化策略
+
+**现象**：`stats-user-profile` 云函数在免费版（3 秒硬超时）下始终超时，5 次顺序数据库查询（users→wrong_book→attempts→questions→topic-tree）耗尽了时间配额。
+**根因**：每次 `db.collection().where().get()` 都是独立的网络往返，5 次串行 = 5 次 RTT，加上 where 条件复杂（`_.and` + `_.or` 可能被 SDK 静默忽略）。
+**解决**：1) where 条件简化，不加多余的 orderBy/field 过滤；2) 不相关的查询用 `Promise.all` 并行发出；3) 数据拆分逻辑搬到 JS 层（如按 subject 分 theory/ear_training/vocal），减少数据库查询次数；4) 所有查询加 `.limit()` 防止扫描全表。最终从 5 次查询减为 2 次并行 + 1 次条件查询。**教训：免费版云函数的核心瓶颈是数据库 RTT 次数而非计算量——用 Promise.all 并行 + JS 层后处理替代多次串行查询。升级付费版后这些优化仍然受益（降低延迟）。**
+
+## 当前项目进度（2026-06-26）
+
+### 全局
+- 付费版已开通，云函数 timeout 最高 90s，`cloudbaserc.json` 中 36 个云函数全部注册完毕
+- 登录流程已简化：移除绑定页面，新用户自动分配 DEMO001 机构/班级、试用会员（50 题限额）、role=student
+- `practice-log` 云函数新增，练习会话写入 attempts 集合（记录 subject/durationSeconds/score/totalScore/questionCount）
 
 ### Phase 1 乐理
-- 题库：405 道（原1-300 + 新301-600 合并），5 个考点板块（音程识别/和弦识别/调式调性/节拍节奏/记谱法），综合题已废弃
-- 功能：练习/模考/错题本/统计 完整
-- 管理后台 Web：机构/班级/教师/学生管理完整
-- 最近操作：2026-06-14 全量题库清洗（红黄标记修正 + ABCD顺序修复 + 云库清空重导 405 题）
+- 题库 405 道（TY-GD-1~250 + TY-GD-301~550），5 个考点板块，功能完整
+- 2026-06-23 第二次全量清洗：删综合题、选项 key 重赋值、TY-GD-308 答案修正
+- 工具链：`fix-theory-questions.js` / `export-theory-xlsx.js` / `sync-theory-cloud.js`
 
 ### Phase 2 练耳
-- 开发中
-- 考点树：8 大板块 19 个子考点 + 随机练习
-- 题型：`fill_blank`（一个空填连续音名如 MTRJL）/ `single_choice`（A/B/C/D）
-- 前端功能完备：谱面图片 + 音频播放（可重复/忽略静音）+ 填空/选择作答 + 交卷 + 答案回看
-- 云存储：`storage-get-url` 云函数代理获取临时链接，fileID 格式 `cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/路径`
-- 音频：`seek(0)` + `play()` 回放模式，`obeyMuteSwitch: false` 适配静音
-
-#### 题库导入进度
-
-题目 ID 格式：`EAR-GD-{考点编号}{序号}`，编号来源 `c:\Users\vegaryao\Desktop\考点树.xlsx`。
-
-| 板块 | 考点 | 编号 | topicId | 题型 | ID 范围 | 数量 | 状态 |
-|------|------|------|---------|------|---------|------|------|
-| 单音听辨 | 音高 | AA | `ear_pitch_pitch` | fill_blank | EAR-GD-AA01~AA10 | 10 | ✅ |
-| 单音听辨 | 对比 | AB | `ear_pitch_compare` | single_choice | EAR-GD-AB01~AB10 | 10 | ✅ |
-| 音程 | 音高 | BA | `ear_interval_pitch` | fill_blank | EAR-GD-BA01~BA10 | 10 | ✅ |
-| 音程 | 性质 | BB | `ear_interval_quality` | — | — | — | ⬜ |
-| 和弦 | 音高 | CA | `ear_chord_pitch` | — | — | — | ⬜ |
-| 和弦 | 性质 | CB | `ear_chord_quality` | — | — | — | ⬜ |
-| 节奏 | 4拍子 | DA | `ear_rhythm_4` | — | — | — | ⬜ |
-| 节奏 | 8拍子 | DB | `ear_rhythm_8` | — | — | — | ⬜ |
-| 旋律 | 单声部 | EA | `ear_melody_single` | — | — | — | ⬜ |
-| 旋律 | 双声部 | EB | `ear_melody_double` | — | — | — | ⬜ |
-| 旋律 | 对比 | EC | `ear_melody_compare` | — | — | — | ⬜ |
-| 音阶 | 大小调 | FA | `ear_scale_major_minor` | — | — | — | ⬜ |
-| 音阶 | 民族调 | FB | `ear_scale_national` | — | — | — | ⬜ |
-| 音阶 | 中古调 | FC | `ear_scale_medieval` | — | — | — | ⬜ |
-| 调式 | 旋律 | GA | `ear_mode_melody` | — | — | — | ⬜ |
-| 调式 | 音程 | GB | `ear_mode_interval` | — | — | — | ⬜ |
-| 调式 | 变音 | GC | `ear_mode_alteration` | — | — | — | ⬜ |
-| 常识 | 常识 | H | `ear_general_basic` | — | — | — | ⬜ |
+- 前端完备：考点选择 + 练习页（图片+音频+填空/选择）+ 答案回看
+- 已导入 30 题（AA/AB/BA），剩余 16 个考点待导入
+- 错题本已支持练耳：图片显示 + 音频播放 + 按学科分 tab（全部/乐理/练耳）
+- 薄弱考点已拆分乐理/练耳分别展示
 
 ### Phase 3 视唱
-- 已上线
-- 评分管道：22050Hz 付费版，YIN + F0后处理 + DTW + scorer v2.0 已调通
-- 319 题 VOC-GD-0101~0419
-- 前端：vocal-recorder + vocal-piano-roll + vocal-score-result 组件完备
-- 变速评分（practiceTempo）支持 4/4 和 X/8 拍
-- Canvas 动态缩放适配长时长内容
-- 回归测试脚手架就绪
+- 已上线，379 题 VOC-GD-0101~0379（C大调/F大调/G大调）
+- 第7批（320~379号，60题，F大调30+G大调30）已通过 CLI 批量导入，60 张谱面 PNG 上传云存储
+- 评分管道稳定，前端组件完备，回归测试脚手架就绪
 
-## 当前项目进度（2026-06-15）
-
-### Phase 1 乐理
-- 题库 405 道，5 个考点板块，功能完整
-- 新题 301-600 源文件已入库（data/new-theory/），导入脚本就绪
-
-### Phase 2 练耳
-- 前端：考点选择 + 练习页 + 答案回看 完备
-- 已导入：30 题（AA/AB/BA），剩余 16 个考点待导入
-- 待做：BB（音程性质）为首的下一个考点批次准备
-
-### Phase 3 视唱
-- 已上线，180 题 VOC-GD-0101~0280
-- 素材齐全（252 对 MIDI + PNG），评分管道稳定
-- 2026-06-15: 第5批 72 题 (181-252) + 第6批 67 题 (253-319) 已导入，全部 C大调
+### 个人页统计
+- `stats-user-profile` 云函数已优化（2 次并行查询 + 1 次条件查询）
+- 统计按学科拆分：乐理练习/乐理正确率/练耳练习/练耳正确率/错题数
+- 已移除累计得分和练习时长
+- 薄弱考点按乐理/练耳分别显示 top 5，不同颜色进度条
 
 ## 下一步（优先级排序）
 
 1. **练耳题库继续导入** — BB（音程性质）起，逐考点准备 JSON 批次 + 云函数导入
-2. **视唱谱面图片云存储导入** — 180 张 PNG 需分批导入云存储并更新 questions 集合的 imageUrl
-3. **乐理新 300 题云库导入** — 若尚未导入，执行 `node tools/import-new-theory.js`
-4. **练耳交卷评分** — exam-submit 云函数需适配练耳填空/选择题型
-5. **练耳错题本** — wrongbook 集合接入练耳题
-6. **教师端数据分析** — 班级薄弱考点统计、作业布置
+2. **练耳交卷评分** — exam-submit 云函数需适配练耳填空/选择题型
+3. **教师端数据分析** — 班级薄弱考点统计、作业布置
 
