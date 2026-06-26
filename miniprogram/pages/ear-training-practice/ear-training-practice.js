@@ -19,6 +19,7 @@ Page({
   },
 
   onLoad(options) {
+    this._sessionStart = Date.now();
     this.setData({ topicId: options.topicId || '' });
     this.loadQuestions();
   },
@@ -297,6 +298,13 @@ Page({
     });
 
     wx.hideLoading();
+
+    // 记录练习时长
+    const durationSeconds = Math.round((Date.now() - this._sessionStart) / 1000);
+    wx.cloud.callFunction({
+      name: 'practice-log',
+      data: { subject: 'ear_training', durationSeconds, score, totalScore, questionCount: questions.length },
+    }).catch(() => {});
 
     const app = getApp();
     app.globalData.examReview = {

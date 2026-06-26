@@ -9,11 +9,11 @@
     "stem": "旋律音程与和声音程的区别在于？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "旋律音程两音先后发声，和声音程同时发声"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "旋律音程两音同时发声，和声音程先后发声"
       },
       {
@@ -75,15 +75,15 @@
     "stem": "C-升G 是何种音程？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "减六度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "纯五度"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "增五度"
       },
       {
@@ -180,15 +180,15 @@
     "stem": "增四度的转位是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "纯五度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "减四度"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "减五度"
       },
       {
@@ -217,15 +217,15 @@
     "stem": "以下哪个是完全协和音程？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "小六度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "大三度"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "纯四度"
       },
       {
@@ -273,8 +273,7 @@
     "answer": [
       "A",
       "B",
-      "C",
-      "D"
+      "C"
     ],
     "analysis": "自然音程包括纯一四五八度、大小二三六七度、增四度和减五度。以上四个选项都是自然音程，增四度和减五度也属于自然音程。",
     "score": 2,
@@ -397,7 +396,7 @@
     "stem": "减七度的半音数是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "11个"
       },
       {
@@ -409,7 +408,7 @@
         "text": "8个"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "9个"
       }
     ],
@@ -474,11 +473,11 @@
     "stem": "以下哪种音程属于变化音程？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "大三度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "增二度"
       },
       {
@@ -616,11 +615,11 @@
     "stem": "E-升C 是何种音程？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "小六度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "大六度"
       },
       {
@@ -682,7 +681,7 @@
     "stem": "增六度的等音程是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "减七度"
       },
       {
@@ -690,7 +689,7 @@
         "text": "大六度"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "小七度"
       },
       {
@@ -786,11 +785,11 @@
     "stem": "在大调音阶中，第I级到第VII级是什么音程？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "小七度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "大七度"
       },
       {
@@ -823,7 +822,7 @@
     "stem": "以下哪个音程的度数最大？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "增一度"
       },
       {
@@ -831,11 +830,11 @@
         "text": "减三度"
       },
       {
-        "key": "D",
+        "key": "C",
         "text": "纯四度"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "大二度"
       }
     ],
@@ -860,15 +859,15 @@
     "stem": "B-降E 是何种音程？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "大三度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "纯四度"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "减四度"
       },
       {
@@ -1001,15 +1000,15 @@
     "stem": "两个音程半音数相同但记谱不同，称为？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "复音程"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "转位音程"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "等音程"
       },
       {
@@ -1067,7 +1066,7 @@
     "stem": "小音程扩大一个半音变成什么音程？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "减音程"
       },
       {
@@ -1079,7 +1078,7 @@
         "text": "纯音程"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "大音程"
       }
     ],
@@ -1104,11 +1103,11 @@
     "stem": "升F-降B 是何种音程？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "大三度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "减四度"
       },
       {
@@ -1141,7 +1140,7 @@
     "stem": "小六度扩大两个半音变成？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "增五度"
       },
       {
@@ -1149,7 +1148,7 @@
         "text": "大六度"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "增六度"
       },
       {
@@ -1207,7 +1206,7 @@
     "stem": "在自然小调中，第I级到第III级是什么音程？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "减三度"
       },
       {
@@ -1219,7 +1218,7 @@
         "text": "纯四度"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "小三度"
       }
     ],
@@ -1244,11 +1243,11 @@
     "stem": "减五度解决时通常进行到？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "向内收缩到大三度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "向外扩张到纯五度"
       },
       {
@@ -1348,11 +1347,11 @@
     "stem": "音程「A-升D」是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "纯四度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "增四度"
       },
       {
@@ -1425,11 +1424,11 @@
     "stem": "八度以内最大的自然音程是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "大七度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "纯八度"
       },
       {
@@ -1491,11 +1490,11 @@
     "stem": "复音程「小十三度」化简为单音程是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "大六度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "小六度"
       },
       {
@@ -1567,7 +1566,7 @@
     "stem": "G-降A 是何种音程？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "减二度"
       },
       {
@@ -1575,7 +1574,7 @@
         "text": "增一度"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "小二度"
       },
       {
@@ -1672,7 +1671,7 @@
     "stem": "在C大调中，E到C是什么音程？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "增五度"
       },
       {
@@ -1680,7 +1679,7 @@
         "text": "大六度"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "小六度"
       },
       {
@@ -1709,7 +1708,7 @@
     "stem": "大三和弦的构成是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "根音 + 小三度 + 小三度"
       },
       {
@@ -1721,7 +1720,7 @@
         "text": "根音 + 大三度 + 大三度"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "根音 + 大三度 + 小三度"
       }
     ],
@@ -1775,11 +1774,11 @@
     "stem": "和弦 D-F-A 是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "D增三和弦"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "D大三和弦"
       },
       {
@@ -1787,7 +1786,7 @@
         "text": "D减三和弦"
       },
       {
-        "key": "B",
+        "key": "D",
         "text": "D小三和弦"
       }
     ],
@@ -1954,11 +1953,11 @@
     "stem": "以下哪些是属七和弦？（在C大调中）",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "C-E-G-B"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "G-B-D-F"
       },
       {
@@ -1991,11 +1990,11 @@
     "stem": "减七和弦的内部结构是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "减三和弦 + 小七度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "减三和弦 + 减七度"
       },
       {
@@ -2057,15 +2056,15 @@
     "stem": "和弦 E-G-B 是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "E减三和弦"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "E大三和弦"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "E小三和弦"
       },
       {
@@ -2160,7 +2159,7 @@
     "stem": "C-E-G 的第二转位（G在低音部）是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "C五六和弦"
       },
       {
@@ -2168,7 +2167,7 @@
         "text": "C六和弦"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "C四六和弦"
       },
       {
@@ -2197,7 +2196,7 @@
     "stem": "以下哪个和弦是减三和弦？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "A-C-E"
       },
       {
@@ -2205,7 +2204,7 @@
         "text": "C-E-G"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "B-D-F"
       },
       {
@@ -2310,7 +2309,7 @@
     "stem": "七和弦的第三转位叫做？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "五六和弦"
       },
       {
@@ -2318,7 +2317,7 @@
         "text": "六和弦"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "二和弦"
       },
       {
@@ -2415,11 +2414,11 @@
     "stem": "和弦 降B-D-F 是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "降B小三和弦"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "降B大三和弦"
       },
       {
@@ -2452,11 +2451,11 @@
     "stem": "小七和弦的结构是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "大三和弦 + 小七度"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "小三和弦 + 小七度"
       },
       {
@@ -2584,11 +2583,11 @@
     "stem": "大七和弦中最常见的是建立在？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "II级和V级上"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "I级和IV级上"
       },
       {
@@ -2621,7 +2620,7 @@
     "stem": "和弦 E-G-降B 是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "降E大三和弦"
       },
       {
@@ -2629,7 +2628,7 @@
         "text": "E小三和弦"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "E减三和弦"
       },
       {
@@ -2697,7 +2696,7 @@
     "stem": "和弦 F-A-C-降E 是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "F半减七和弦"
       },
       {
@@ -2709,7 +2708,7 @@
         "text": "F小七和弦"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "F大小七和弦（属七）"
       }
     ],
@@ -2734,11 +2733,11 @@
     "stem": "G-B-D-F的第二转位（D在低音部）名称是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "G五六和弦"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "G三四和弦"
       },
       {
@@ -2810,7 +2809,7 @@
     "stem": "和弦 D-F-降A 是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "D增三和弦"
       },
       {
@@ -2818,7 +2817,7 @@
         "text": "D小三和弦"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "D减三和弦"
       },
       {
@@ -2953,11 +2952,11 @@
     "stem": "D-升F-A-C是哪个调的属七和弦？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "D大调"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "G大调"
       },
       {
@@ -2990,7 +2989,7 @@
     "stem": "半减七和弦B-D-F-A的第几转位使A成为低音？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "第一转位"
       },
       {
@@ -2998,7 +2997,7 @@
         "text": "第二转位"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "第三转位"
       },
       {
@@ -3094,11 +3093,11 @@
     "stem": "降E-G-降B-降D是哪个调的属七和弦？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "降E大调"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "降A大调"
       },
       {
@@ -3131,7 +3130,7 @@
     "stem": "A-C-E-G 的和弦性质是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "半减七和弦"
       },
       {
@@ -3143,7 +3142,7 @@
         "text": "大小七和弦"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "小七和弦"
       }
     ],
@@ -3197,7 +3196,7 @@
     "stem": "大调音阶中半音出现在哪些音级之间？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "VI-VII 和 III-IV"
       },
       {
@@ -3209,7 +3208,7 @@
         "text": "I-II 和 IV-V"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "III-IV 和 VII-I"
       }
     ],
@@ -3404,11 +3403,11 @@
     "stem": "五声调式中，宫调式的音阶结构是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "全-半-全-全-小三"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "全-全-小三-全-小三（与大调结构相同）"
       },
       {
@@ -3441,7 +3440,7 @@
     "stem": "旋律小调上行和下行有何区别？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "上下行完全相同"
       },
       {
@@ -3453,7 +3452,7 @@
         "text": "上行降VI/VII级，下行还原"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "上行升VI/VII级，下行还原"
       }
     ],
@@ -3547,7 +3546,7 @@
     "stem": "降A大调有几个降号？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "5个"
       },
       {
@@ -3555,7 +3554,7 @@
         "text": "3个"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "4个"
       },
       {
@@ -3621,7 +3620,7 @@
     "stem": "以下哪些是e小调的关系大调？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "C大调"
       },
       {
@@ -3629,7 +3628,7 @@
         "text": "E大调"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "G大调"
       },
       {
@@ -3687,7 +3686,7 @@
     "stem": "D商调式属于哪个宫系统？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "F宫系统"
       },
       {
@@ -3699,7 +3698,7 @@
         "text": "G宫系统"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "C宫系统"
       }
     ],
@@ -3830,7 +3829,7 @@
     "stem": "以下哪个是A宫调式的音阶？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "A-B-D-E-G"
       },
       {
@@ -3842,7 +3841,7 @@
         "text": "A-降B-C-E-F"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "A-B-升C-E-升F"
       }
     ],
@@ -3867,7 +3866,7 @@
     "stem": "判断调式：A-B-C-D-E-F-升G-A 是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "A大调"
       },
       {
@@ -3879,7 +3878,7 @@
         "text": "a旋律小调"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "a和声小调"
       }
     ],
@@ -3944,11 +3943,11 @@
     "stem": "6个降号的大调是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "降C大调"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "降G大调"
       },
       {
@@ -3981,7 +3980,7 @@
     "stem": "b小调的平行大调是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "A大调"
       },
       {
@@ -3993,7 +3992,7 @@
         "text": "G大调"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "B大调"
       }
     ],
@@ -4087,7 +4086,7 @@
     "stem": "和声大调的特征是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "降低II级半音"
       },
       {
@@ -4099,7 +4098,7 @@
         "text": "升高IV级半音"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "降低VI级半音"
       }
     ],
@@ -4265,11 +4264,11 @@
     "stem": "F大调中B音的角色是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "V级音（属音）"
       },
       {
-        "key": "D",
+        "key": "B",
         "text": "不在此调中"
       },
       {
@@ -4277,7 +4276,7 @@
         "text": "VII级（导音），但F大调中没有B本位"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "IV级音（下属音）"
       }
     ],
@@ -4476,7 +4475,7 @@
     "stem": "清乐七声调式中，除五正声外加入的两个偏音是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "变徵和清角"
       },
       {
@@ -4488,7 +4487,7 @@
         "text": "清角和闰"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "清角和变宫"
       }
     ],
@@ -4582,11 +4581,11 @@
     "stem": "C徵调式的宫音是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "G"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "F"
       },
       {
@@ -4619,7 +4618,7 @@
     "stem": "升号调的最后一个升号位置与调主音的关系是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "最后一个升号即为主音"
       },
       {
@@ -4627,7 +4626,7 @@
         "text": "最后一个升号下方大二度即为主音"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "最后一个升号上方小二度即为主音"
       },
       {
@@ -4762,7 +4761,7 @@
     "stem": "C大调的属调是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "a小调"
       },
       {
@@ -4770,7 +4769,7 @@
         "text": "F大调"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "G大调"
       },
       {
@@ -4933,11 +4932,11 @@
     "stem": "全音符的时值等于几个四分音符？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "4个"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "2个"
       },
       {
@@ -4970,11 +4969,11 @@
     "stem": "附点四分音符的时值等于？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "一个四分音符加一个十六分音符"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "一个四分音符加一个八分音符"
       },
       {
@@ -5036,7 +5035,7 @@
     "stem": "下列哪种拍子属于混合拍子？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "2/2拍"
       },
       {
@@ -5044,11 +5043,11 @@
         "text": "6/8拍"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "3/4拍"
       },
       {
-        "key": "C",
+        "key": "D",
         "text": "5/4拍"
       }
     ],
@@ -5112,7 +5111,7 @@
     "stem": "四分休止符对应的时值是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "休止半拍"
       },
       {
@@ -5120,7 +5119,7 @@
         "text": "休止二拍"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "休止一拍"
       },
       {
@@ -5215,7 +5214,7 @@
     "stem": "7/8拍最常见的组合方式是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "5+2"
       },
       {
@@ -5227,7 +5226,7 @@
         "text": "1+6"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "2+2+3"
       }
     ],
@@ -5252,15 +5251,15 @@
     "stem": "二分音符的时值等于几个八分音符？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "8个"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "2个"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "4个"
       },
       {
@@ -5318,11 +5317,11 @@
     "stem": "以四分音符为一拍，附点二分音符有几拍？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "1.5拍"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "2拍"
       },
       {
@@ -5330,7 +5329,7 @@
         "text": "4拍"
       },
       {
-        "key": "B",
+        "key": "D",
         "text": "3拍"
       }
     ],
@@ -5394,11 +5393,11 @@
     "stem": "在4/4拍中，复附点二分音符的时值为？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "3.5拍"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "3拍"
       },
       {
@@ -5497,11 +5496,11 @@
     "stem": "下列哪个不是连音符的种类？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "五连音"
       },
       {
-        "key": "D",
+        "key": "B",
         "text": "等分音"
       },
       {
@@ -5509,7 +5508,7 @@
         "text": "七连音"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "三连音"
       }
     ],
@@ -5534,11 +5533,11 @@
     "stem": "在3/4拍中，一小节内最多能写几个十六分音符（不含连音）？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "16个"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "12个"
       },
       {
@@ -5674,15 +5673,15 @@
     "stem": "在3/8拍中，一小节全部写八分音符三连音（三代二），共有几个音？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "6个"
       },
       {
-        "key": "C",
+        "key": "B",
         "text": "9个"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "3个"
       },
       {
@@ -5751,15 +5750,15 @@
     "stem": "以八分音符为一拍，附点四分音符是几拍？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "1.5拍"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "2拍"
       },
       {
-        "key": "B",
+        "key": "C",
         "text": "3拍"
       },
       {
@@ -5788,7 +5787,7 @@
     "stem": "C 是哪种拍号的简写？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "6/8拍"
       },
       {
@@ -5800,7 +5799,7 @@
         "text": "3/4拍"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "4/4拍"
       }
     ],
@@ -5825,7 +5824,7 @@
     "stem": "下列哪个速度术语表示最慢？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "Andante"
       },
       {
@@ -5833,7 +5832,7 @@
         "text": "Adagio"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "Lento"
       },
       {
@@ -5862,7 +5861,7 @@
     "stem": "5/4拍的组合方式通常有几类？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "不确定"
       },
       {
@@ -5874,7 +5873,7 @@
         "text": "3类"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "2类（2+3或3+2）"
       }
     ],
@@ -5899,11 +5898,11 @@
     "stem": "八个三十二分音符的总时值等于？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "一个二分音符"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "一个四分音符"
       },
       {
@@ -6040,7 +6039,7 @@
     "stem": "a tempo 的含义是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "保持速度"
       },
       {
@@ -6052,7 +6051,7 @@
         "text": "自由速度"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "回原速"
       }
     ],
@@ -6077,7 +6076,7 @@
     "stem": "以四分音符为一拍，八分音符三连音的总时值是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "三拍"
       },
       {
@@ -6089,7 +6088,7 @@
         "text": "一拍半"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "一拍"
       }
     ],
@@ -6180,7 +6179,7 @@
     "stem": "M.M. ♩=120 的含义是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "每分钟120个八分音符"
       },
       {
@@ -6188,7 +6187,7 @@
         "text": "每分钟120小节"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "每分钟120个四分音符"
       },
       {
@@ -6286,7 +6285,7 @@
     "stem": "八分休止符对应的时值是什么？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "休止两拍"
       },
       {
@@ -6298,7 +6297,7 @@
         "text": "休止四分之一拍"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "休止半拍"
       }
     ],
@@ -6352,7 +6351,7 @@
     "stem": "高音谱号又称为什么？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "中音谱号"
       },
       {
@@ -6364,7 +6363,7 @@
         "text": "C谱号"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "G谱号"
       }
     ],
@@ -6418,7 +6417,7 @@
     "stem": "高音谱号第二线是什么音？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "F（fa）"
       },
       {
@@ -6426,7 +6425,7 @@
         "text": "C（do）"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "G（sol）"
       },
       {
@@ -6529,7 +6528,7 @@
     "stem": "升记号（♯）的作用是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "取消之前的升降"
       },
       {
@@ -6541,7 +6540,7 @@
         "text": "将音升高全音"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "将音升高半音"
       }
     ],
@@ -6632,11 +6631,11 @@
     "stem": "升F的等音（同音异名）是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "降A"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "降G"
       },
       {
@@ -6669,7 +6668,7 @@
     "stem": "加线的作用是什么？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "表示速度"
       },
       {
@@ -6681,7 +6680,7 @@
         "text": "划分乐句"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "在五线谱上下方补充音高位置"
       }
     ],
@@ -6706,7 +6705,7 @@
     "stem": "中音谱号中，上加二线是什么音？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "c²"
       },
       {
@@ -6714,7 +6713,7 @@
         "text": "e²"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "d²"
       },
       {
@@ -6743,7 +6742,7 @@
     "stem": "临时变音记号的作用范围是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "只对紧接着的一个音有效"
       },
       {
@@ -6755,7 +6754,7 @@
         "text": "对所有音位都有效"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "从该记号起至本小节结束，只对本音位有效"
       }
     ],
@@ -6809,7 +6808,7 @@
     "stem": "D.C. 的含义是什么？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "跳到Coda"
       },
       {
@@ -6817,7 +6816,7 @@
         "text": "从此处反复"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "从头反复"
       },
       {
@@ -6846,11 +6845,11 @@
     "stem": "D.S. al Fine 表示？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "从头反复至Fine"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "从记号处反复，奏至Fine结束"
       },
       {
@@ -6912,7 +6911,7 @@
     "stem": "pp 表示什么力度？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "很弱很弱"
       },
       {
@@ -6924,7 +6923,7 @@
         "text": "中弱"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "很弱"
       }
     ],
@@ -7024,7 +7023,7 @@
     "stem": "tr~~~~ 这个记号表示什么？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "回音"
       },
       {
@@ -7032,7 +7031,7 @@
         "text": "波音"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "颤音"
       },
       {
@@ -7061,11 +7060,11 @@
     "stem": "低音谱号中，第一间是什么音？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "F（fa）"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "A（la）"
       },
       {
@@ -7098,11 +7097,11 @@
     "stem": "重降号（♭♭）的作用是？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "降低半音"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "降低全音"
       },
       {
@@ -7164,7 +7163,7 @@
     "stem": "fp 力度记号的含义是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "加强"
       },
       {
@@ -7176,7 +7175,7 @@
         "text": "中强"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "强后突弱"
       }
     ],
@@ -7201,7 +7200,7 @@
     "stem": "乐谱中「8va」记号标注在音符上方表示？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "升高半音"
       },
       {
@@ -7213,7 +7212,7 @@
         "text": "原音演奏"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "高八度演奏"
       }
     ],
@@ -7278,7 +7277,7 @@
     "stem": "短倚音（碎音/acciaccatura）和长倚音（appoggiatura）的区别是？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "长倚音有一条斜线"
       },
       {
@@ -7286,7 +7285,7 @@
         "text": "两者完全一样"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "短倚音有一条斜线穿过符尾，演奏时值极短"
       },
       {
@@ -7344,7 +7343,7 @@
     "stem": "大谱表由哪两个谱号组成？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "两个高音谱号"
       },
       {
@@ -7352,7 +7351,7 @@
         "text": "高音谱号+中音谱号"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "高音谱号+低音谱号（用花括号连接）"
       },
       {
@@ -7418,7 +7417,7 @@
     "stem": "还原号（♮）在乐谱中什么时候需要使用？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "表示重复"
       },
       {
@@ -7430,7 +7429,7 @@
         "text": "标记乐曲结束"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "取消之前的升降号，回到自然音"
       }
     ],
@@ -7455,11 +7454,11 @@
     "stem": "重复记号（𝄆  𝄇）表示？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "从头反复"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "将括号内的段落反复一次"
       },
       {
@@ -7598,11 +7597,11 @@
     "stem": "琶音记号（波浪线纵贯和弦）表示什么？",
     "options": [
       {
-        "key": "B",
+        "key": "A",
         "text": "同时弹奏所有音"
       },
       {
-        "key": "A",
+        "key": "B",
         "text": "和弦音由低到高快速依次奏出"
       },
       {
@@ -7635,7 +7634,7 @@
     "stem": "次中音谱号中，中央C在什么位置？",
     "options": [
       {
-        "key": "C",
+        "key": "A",
         "text": "第二线"
       },
       {
@@ -7643,7 +7642,7 @@
         "text": "第三线"
       },
       {
-        "key": "A",
+        "key": "C",
         "text": "第四线"
       },
       {
@@ -7709,7 +7708,7 @@
     "stem": "移动do唱名法（Movable-do）与固定do唱名法（Fixed-do）的主要区别是？",
     "options": [
       {
-        "key": "D",
+        "key": "A",
         "text": "固定do只用于器乐"
       },
       {
@@ -7721,7 +7720,7 @@
         "text": "移动do只用于声乐"
       },
       {
-        "key": "A",
+        "key": "D",
         "text": "移动do中do随调性改变，固定do中do永远=C"
       }
     ],
@@ -7729,1800 +7728,6 @@
       "D"
     ],
     "analysis": "移动do(movable-do)：do=主音，随调而变（D大调中D=do）。固定do(fixed-do)：do永远=C。中国常用固定do，柯达伊体系常用移动do。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-551",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "二段体（单二部曲式）的结构图示是什么？",
-    "options": [
-      {
-        "key": "A",
-        "text": "A+B（两个乐段）"
-      },
-      {
-        "key": "B",
-        "text": "A+B+A"
-      },
-      {
-        "key": "C",
-        "text": "A+A'+A''"
-      },
-      {
-        "key": "D",
-        "text": "A+B+A+C+A"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "二段体(binary form)=A+A两段结构。三段体(ternary)=A+A+A。变奏曲=主题+变奏。回旋曲(rondo)=A+A+A+C+A。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-552",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "三段体（三部曲式）的结构通常是 A+B+A。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "T"
-    ],
-    "analysis": "三段体(ternary form)典型结构为A+B+A，B段形成对比，A段再现。如小步舞曲、谐谑曲常采用此形式。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-553",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "回旋曲式（Rondo）的结构特征是什么？",
-    "options": [
-      {
-        "key": "B",
-        "text": "只有一个主题不断变奏"
-      },
-      {
-        "key": "A",
-        "text": "主部A多次出现，中间插入不同的对比段落"
-      },
-      {
-        "key": "C",
-        "text": "呈示部-展开部-再现部"
-      },
-      {
-        "key": "D",
-        "text": "A+B两段对比"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "回旋曲式=主部(B)反复出现，交替插入对比段落(B、C等)，如B+B+B+C+B。奏鸣曲式=呈示部-展开部-再现部。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-554",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "奏鸣曲式（Sonata form）的三个基本部分是什么？",
-    "options": [
-      {
-        "key": "D",
-        "text": "快-慢-快"
-      },
-      {
-        "key": "B",
-        "text": "A-B-A"
-      },
-      {
-        "key": "C",
-        "text": "引子-主题-尾声"
-      },
-      {
-        "key": "A",
-        "text": "呈示部-展开部-再现部"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "奏鸣曲式=呈示部(exposition，主部+副部双主题+调性对比)→展开部(development，动机发展+转调)→再现部(recapitulation，主副部统一到主调)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-555",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "变奏曲式的创作手法是什么？",
-    "options": [
-      {
-        "key": "A",
-        "text": "主题旋律以变化的方式多次重复"
-      },
-      {
-        "key": "B",
-        "text": "两个主题相互对比"
-      },
-      {
-        "key": "C",
-        "text": "主题只出现一次"
-      },
-      {
-        "key": "D",
-        "text": "使用不同的调性交替"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "变奏曲式(theme and variations)=A+A'+A''+A'''+...，主题以节奏、调式、和声、织体等手法不断变化重复。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-556",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "正格终止（PAC）的和声进行是什么？",
-    "options": [
-      {
-        "key": "A",
-        "text": "V（属）→ I（主），且主音在最高声部"
-      },
-      {
-        "key": "B",
-        "text": "IV（下属）→ I（主）"
-      },
-      {
-        "key": "C",
-        "text": "V → VI"
-      },
-      {
-        "key": "D",
-        "text": "I → V"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "正格终止(authentic cadence)=V→I。完全正格终止(PCA)=V→I且主音在最高声部。半终止=结束在V。变格终止=IV→I。阻碍终止=V→VI。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-557",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "半终止（HC）结束在哪个和弦上？",
-    "options": [
-      {
-        "key": "D",
-        "text": "VI（下中和弦）"
-      },
-      {
-        "key": "B",
-        "text": "I（主和弦）"
-      },
-      {
-        "key": "C",
-        "text": "IV（下属和弦）"
-      },
-      {
-        "key": "A",
-        "text": "V（属和弦）"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "半终止(half cadence)=终止在V（属和弦）上，给人未完成、待解决的感觉。任何进行到V的都可以是半终止（I→V、IV→V、ii→V等）。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-558",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "变格终止（Plagal cadence）是IV→I的进行，也称为「阿门终止」。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "T"
-    ],
-    "analysis": "变格终止=IV→I（下属→主），常出现在圣咏结尾的阿门(Amen)中，故称「阿门终止」。正格终止=V→I。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-559",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "单声部音乐织体是指？",
-    "options": [
-      {
-        "key": "D",
-        "text": "和弦式织体"
-      },
-      {
-        "key": "B",
-        "text": "一个旋律加伴奏"
-      },
-      {
-        "key": "C",
-        "text": "多个独立旋律同时进行"
-      },
-      {
-        "key": "A",
-        "text": "只有一个旋律线条，无伴奏"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "单声部音乐(monophony)=单一旋律线条，无和声伴奏。主调音乐(homophony)=旋律+伴奏。复调音乐(polyphony)=多独立旋律。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-560",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "复调音乐与主调音乐的本质区别是什么？",
-    "options": [
-      {
-        "key": "B",
-        "text": "复调音乐更快"
-      },
-      {
-        "key": "A",
-        "text": "复调音乐中多个旋律线条独立并行，主调音乐以一条旋律为主"
-      },
-      {
-        "key": "C",
-        "text": "主调音乐没有和弦"
-      },
-      {
-        "key": "D",
-        "text": "两者没有区别"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "复调(polyphony)=多个相对独立的旋律线条同时进行（如赋格、卡农）。主调(homophony)=一条主旋律+和声伴奏。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-561",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "卡农（Canon）和赋格（Fugue）都属于什么音乐类型？",
-    "options": [
-      {
-        "key": "B",
-        "text": "主调音乐"
-      },
-      {
-        "key": "A",
-        "text": "复调音乐"
-      },
-      {
-        "key": "C",
-        "text": "单声部音乐"
-      },
-      {
-        "key": "D",
-        "text": "即兴音乐"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "卡农和赋格都是复调音乐的重要形式。卡农=严格模仿，赋格=主题在各声部依次进入并贯穿发展。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-562",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "管弦乐队中，小提琴属于哪个乐器组？",
-    "options": [
-      {
-        "key": "C",
-        "text": "铜管组"
-      },
-      {
-        "key": "B",
-        "text": "木管组"
-      },
-      {
-        "key": "A",
-        "text": "弦乐组"
-      },
-      {
-        "key": "D",
-        "text": "打击乐组"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "小提琴(violin)是弦乐组的核心乐器。弦乐组=小提琴、中提琴、大提琴、低音提琴。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-563",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "长笛（Flute）属于哪个乐器组？",
-    "options": [
-      {
-        "key": "A",
-        "text": "木管组"
-      },
-      {
-        "key": "B",
-        "text": "铜管组"
-      },
-      {
-        "key": "C",
-        "text": "弦乐组"
-      },
-      {
-        "key": "D",
-        "text": "打击乐组"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "长笛属木管组（虽然现代长笛由金属制成，但按发声原理和历史分类归为木管）。木管组=长笛、双簧管、单簧管、大管。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-564",
-    "subject": "theory",
-    "type": "multiple_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "以下哪些乐器属于铜管组？（多选）",
-    "options": [
-      {
-        "key": "A",
-        "text": "小号"
-      },
-      {
-        "key": "B",
-        "text": "圆号"
-      },
-      {
-        "key": "C",
-        "text": "长号"
-      },
-      {
-        "key": "D",
-        "text": "大号"
-      }
-    ],
-    "answer": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "analysis": "铜管组=小号(trumpet)、圆号(horn)、长号(trombone)、大号(tuba)。萨克斯虽铜制但归木管（簧片发声）。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-565",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "萨克斯管属于铜管组。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "F"
-    ],
-    "analysis": "萨克斯管(Saxophone)虽然由金属制成，但发声原理是单簧片振动，属于木管组。分类以发声方式而非材质为准。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-566",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "降B调单簧管记谱C大调时，实际发音是什么调？",
-    "options": [
-      {
-        "key": "A",
-        "text": "降B大调（低大二度）"
-      },
-      {
-        "key": "B",
-        "text": "C大调（同度）"
-      },
-      {
-        "key": "C",
-        "text": "F大调（低五度）"
-      },
-      {
-        "key": "D",
-        "text": "降E大调（低小三度）"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "降B调单簧管：记谱A=实际发音降B（低大二度）。因此记谱A大调→实际降B大调。同样降B调小号记谱A→实际降B。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-567",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "F调圆号记谱c¹时，实际发音是什么？",
-    "options": [
-      {
-        "key": "A",
-        "text": "f（低纯五度）"
-      },
-      {
-        "key": "B",
-        "text": "c¹（同度）"
-      },
-      {
-        "key": "C",
-        "text": "g（低纯四度）"
-      },
-      {
-        "key": "D",
-        "text": "降b（低大二度）"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "F调圆号：记谱C=实际发音F（低纯五度）。记谱c¹→实际f。圆号是移调乐器中唯一以F调为基础的。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-568",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "降E调中音萨克斯记谱C大调，实际发音是什么调？",
-    "options": [
-      {
-        "key": "B",
-        "text": "C大调"
-      },
-      {
-        "key": "A",
-        "text": "降E大调（高大六度→实际：低小三度）"
-      },
-      {
-        "key": "C",
-        "text": "降B大调"
-      },
-      {
-        "key": "D",
-        "text": "F大调"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "降E调中音萨克斯：记谱C比实际发音高大六度。反过来说：记谱C大调→实际发音降E大调（记谱比实际音高大六度，实际比记谱低小三度）。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-569",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "Moderato 表示什么速度？",
-    "options": [
-      {
-        "key": "B",
-        "text": "慢速"
-      },
-      {
-        "key": "A",
-        "text": "中速（约108-120 BPM）"
-      },
-      {
-        "key": "C",
-        "text": "快速"
-      },
-      {
-        "key": "D",
-        "text": "极慢"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "Moderato(中板)=中速，约108-120 BPM。常见速度标记：Lento(慢板)→Ddagio(柔板)→Dndante(行板)→Moderato(中板)→Dllegro(快板)→Presto(急板)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-570",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "dolce 的含义是什么？",
-    "options": [
-      {
-        "key": "D",
-        "text": "悲伤地"
-      },
-      {
-        "key": "B",
-        "text": "有力地"
-      },
-      {
-        "key": "C",
-        "text": "快速地"
-      },
-      {
-        "key": "A",
-        "text": "柔和、甜美地"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "dolce(意大利语)=柔和、甜美、温柔地演奏。常见表情术语：cantabile(如歌地)、espressivo(有表情地)、agitato(激动地)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-571",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "Legato 和 Staccato 的关系是什么？",
-    "options": [
-      {
-        "key": "B",
-        "text": "两者完全相同"
-      },
-      {
-        "key": "A",
-        "text": "Legato是连奏，Staccato是断奏，两者相反"
-      },
-      {
-        "key": "C",
-        "text": "Legato是断奏，Staccato是连奏"
-      },
-      {
-        "key": "D",
-        "text": "两者都表示强奏"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "Legato=连奏（音与音之间平滑连接）。Staccato=断奏/跳音（音与音之间断开）。两者是相反的演奏方式。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-572",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "中国传统五声音阶由哪五个音组成？",
-    "options": [
-      {
-        "key": "C",
-        "text": "宫-商-角-变徵-徵"
-      },
-      {
-        "key": "B",
-        "text": "Do-Re-Mi-Fa-Sol"
-      },
-      {
-        "key": "A",
-        "text": "宫-商-角-徵-羽"
-      },
-      {
-        "key": "D",
-        "text": "La-Si-Do-Re-Mi"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "中国五声音阶：宫(do)-商(re)-角(mi)-徵(sol)-羽(la)，不含Fa和Si（没有半音）。加变宫(si)和变徵(升fa)为七声音阶。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-573",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "中国传统七声音阶中，「变徵」对应的音名是？",
-    "options": [
-      {
-        "key": "B",
-        "text": "fa（4）"
-      },
-      {
-        "key": "A",
-        "text": "升fa（#4）"
-      },
-      {
-        "key": "C",
-        "text": "si（7）"
-      },
-      {
-        "key": "D",
-        "text": "降si（b7）"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "变徵=升fa(♯4)，比徵(sol=5)低半音。变宫=si(7)，比宫(do=1)低半音。雅乐七声=宫商角变徵徵羽变宫=1-2-3-♯4-5-6-7。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-574",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "在功能和声中，T-S-D-T 的和声进行分别代表什么？",
-    "options": [
-      {
-        "key": "B",
-        "text": "属-主-下属-主"
-      },
-      {
-        "key": "A",
-        "text": "主-下属-属-主"
-      },
-      {
-        "key": "C",
-        "text": "主-属-下属-主"
-      },
-      {
-        "key": "D",
-        "text": "下属-主-属-下属"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "功能和声：T(Tonic)=主和弦(I)，S(Subdominant)=下属和弦(IV)，D(Dominant)=属和弦(V)。T-S-D-T是经典的和声进行模式。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-575",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "在C大调中，属七和弦（V7）由哪些音组成？",
-    "options": [
-      {
-        "key": "D",
-        "text": "G-B-D-升F"
-      },
-      {
-        "key": "B",
-        "text": "C-E-G-B"
-      },
-      {
-        "key": "C",
-        "text": "F-A-C-E"
-      },
-      {
-        "key": "A",
-        "text": "G-B-D-F"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "D大调属七和弦(V7)=G-B-D-F（根音+大三+小三+小三=大小七和弦）。D为I级，F为IV级，G为V级。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-576",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "近关系转调是指转到什么调的转调？",
-    "options": [
-      {
-        "key": "C",
-        "text": "同主音调"
-      },
-      {
-        "key": "B",
-        "text": "任意调"
-      },
-      {
-        "key": "A",
-        "text": "调号相差一个升降号以内的调"
-      },
-      {
-        "key": "D",
-        "text": "远关系调"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "近关系调=调号相同或相差一个升降号的调。如C大调的近关系调：a小调(同调号)、G大调/e小调(多一个升号)、F大调/d小调(多一个降号)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-577",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "同主音大小调（如C大调和c小调）的调号相同。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "F"
-    ],
-    "analysis": "同主音大小调主音相同但调号不同。C大调(0升降)=c小调(3降号，降E大调的关系小调)。关系大小调调号相同（如C大调和a小调）。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-578",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "模进（Sequence）是指什么？",
-    "options": [
-      {
-        "key": "D",
-        "text": "一种装饰音"
-      },
-      {
-        "key": "B",
-        "text": "旋律倒影"
-      },
-      {
-        "key": "C",
-        "text": "多声部同时演唱"
-      },
-      {
-        "key": "A",
-        "text": "同一旋律型在不同音高上重复"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "模进=同一旋律或和声模式在不同音级上重复（移高或移低）。如莫扎特作品中常见的下行模进。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-579",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "人声分类中，最高的女声声部是？",
-    "options": [
-      {
-        "key": "C",
-        "text": "女低音（Alto）"
-      },
-      {
-        "key": "B",
-        "text": "女中音（Mezzo-soprano）"
-      },
-      {
-        "key": "A",
-        "text": "女高音（Soprano）"
-      },
-      {
-        "key": "D",
-        "text": "男高音（Tenor）"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "人声从高到低：女高音(Soprano)→女中音(Mezzo-soprano)→女低音(Clto)→男高音(Tenor)→男中音(Baritone)→男低音(Bass)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-580",
-    "subject": "theory",
-    "type": "multiple_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "以下哪些是常见的音乐曲式结构？（多选）",
-    "options": [
-      {
-        "key": "A",
-        "text": "二段体"
-      },
-      {
-        "key": "B",
-        "text": "三段体"
-      },
-      {
-        "key": "C",
-        "text": "回旋曲式"
-      },
-      {
-        "key": "D",
-        "text": "奏鸣曲式"
-      }
-    ],
-    "answer": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "analysis": "四种都是常见曲式：二段体(AB)、三段体(ABA)、回旋曲式(ABACA)、奏鸣曲式(呈示-展开-再现)。此外还有变奏曲式等。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-581",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "cantabile 的含义是？",
-    "options": [
-      {
-        "key": "A",
-        "text": "如歌地"
-      },
-      {
-        "key": "B",
-        "text": "有节奏地"
-      },
-      {
-        "key": "C",
-        "text": "沉重地"
-      },
-      {
-        "key": "D",
-        "text": "神秘地"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "cantabile=如歌地、歌唱般地。来自意大利语cantare(歌唱)。与dolce(柔和地)和espressivo(有表情地)常配搭使用。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-582",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "钢琴是打击乐器。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "T"
-    ],
-    "analysis": "钢琴按发声原理（琴槌敲击琴弦）属于打击乐器，但在管弦乐总谱中通常列入色彩乐器组。羽管键琴是拨弦乐器。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-583",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "协奏曲（Concerto）通常由几个乐章组成？",
-    "options": [
-      {
-        "key": "A",
-        "text": "三个乐章（快-慢-快）"
-      },
-      {
-        "key": "B",
-        "text": "两个乐章"
-      },
-      {
-        "key": "C",
-        "text": "四个乐章"
-      },
-      {
-        "key": "D",
-        "text": "单个乐章"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "古典协奏曲通常三个乐章：快-慢-快（如莫扎特、贝多芬的协奏曲）。交响曲(symphony)通常四个乐章，奏鸣曲通常三至四个乐章。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-584",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "中国民族管弦乐队中，二胡属于哪个声部组？",
-    "options": [
-      {
-        "key": "A",
-        "text": "拉弦组"
-      },
-      {
-        "key": "B",
-        "text": "弹拨组"
-      },
-      {
-        "key": "C",
-        "text": "吹管组"
-      },
-      {
-        "key": "D",
-        "text": "打击乐组"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "二胡属于拉弦组。中国民族管弦乐队四大组：拉弦(二胡/高胡/中胡/革胡等)、弹拨(琵琶/扬琴/阮/筝等)、吹管(笛/笙/唢呐等)、打击乐。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-585",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "琵琶属于什么类型的乐器？",
-    "options": [
-      {
-        "key": "D",
-        "text": "打击乐器"
-      },
-      {
-        "key": "B",
-        "text": "拉弦乐器"
-      },
-      {
-        "key": "C",
-        "text": "吹管乐器"
-      },
-      {
-        "key": "A",
-        "text": "弹拨乐器"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "琵琶属于中国弹拨乐器。弹拨组还包括：扬琴(击弦)、古筝、古琴、阮、柳琴、三弦等。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-586",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "十二平均律将八度等分为多少份？",
-    "options": [
-      {
-        "key": "A",
-        "text": "12个半音"
-      },
-      {
-        "key": "B",
-        "text": "7个全音"
-      },
-      {
-        "key": "C",
-        "text": "24个四分之一音"
-      },
-      {
-        "key": "D",
-        "text": "5个全音"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "十二平均律(equal temperament)将八度等分为12个半音，每个半音的频率比=2^(1/12)≈1.05946。明代朱载堉最早精确计算出十二平均律。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-587",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "世界公认最早精确计算出十二平均律的学者是中国明代的朱载堉。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "T"
-    ],
-    "analysis": "明代的朱载堉（1536-1611）在《律学新说》中首次精确计算出十二平均律，比欧洲早约半个世纪。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-588",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "交响曲通常有几个乐章？",
-    "options": [
-      {
-        "key": "C",
-        "text": "两个乐章"
-      },
-      {
-        "key": "B",
-        "text": "三个乐章"
-      },
-      {
-        "key": "A",
-        "text": "四个乐章"
-      },
-      {
-        "key": "D",
-        "text": "五个乐章"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "古典交响曲通常四个乐章：I.快板(奏鸣曲式)→II.慢板(抒情)→III.小步舞曲/谐谑曲→IV.快板(回旋曲式或奏鸣曲式)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-589",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "定音鼓（Timpani）属于哪个乐器组？",
-    "options": [
-      {
-        "key": "D",
-        "text": "木管组"
-      },
-      {
-        "key": "B",
-        "text": "弦乐组"
-      },
-      {
-        "key": "C",
-        "text": "铜管组"
-      },
-      {
-        "key": "A",
-        "text": "打击乐组"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "定音鼓是打击乐组的核心乐器，可通过踏板调节音高。打击乐组包括有固定音高(定音鼓/木琴/钟琴等)和无固定音高(大鼓/钹/三角铁等)两类。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-590",
-    "subject": "theory",
-    "type": "multiple_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "以下哪些是移调乐器？（多选）",
-    "options": [
-      {
-        "key": "A",
-        "text": "降B调单簧管"
-      },
-      {
-        "key": "B",
-        "text": "F调圆号"
-      },
-      {
-        "key": "C",
-        "text": "降B调小号"
-      },
-      {
-        "key": "D",
-        "text": "钢琴"
-      }
-    ],
-    "answer": [
-      "A",
-      "B",
-      "C"
-    ],
-    "analysis": "移调乐器=记谱音高与实际发音不同的乐器。降B单簧管、F调圆号、降B小号都是移调乐器。钢琴、小提琴、长笛是非移调乐器（C调乐器）。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-591",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "solo 的含义是什么？",
-    "options": [
-      {
-        "key": "C",
-        "text": "伴奏"
-      },
-      {
-        "key": "B",
-        "text": "合奏"
-      },
-      {
-        "key": "A",
-        "text": "独奏/独唱"
-      },
-      {
-        "key": "D",
-        "text": "重奏"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "solo=独奏或独唱。tutti=全奏（所有人一起）。duet=二重奏，trio=三重奏，quartet=四重奏。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-592",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "阻碍终止（Deceptive cadence）的和声进行是？",
-    "options": [
-      {
-        "key": "B",
-        "text": "V → I"
-      },
-      {
-        "key": "A",
-        "text": "V → VI（属到六级）"
-      },
-      {
-        "key": "C",
-        "text": "IV → I"
-      },
-      {
-        "key": "D",
-        "text": "I → V"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "阻碍终止=V→VI（属和弦解码到六级和弦而非主和弦），给人「出乎意料」的效果，常用于延展乐句。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-593",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "Allegro 和 Presto 哪个更快？",
-    "options": [
-      {
-        "key": "D",
-        "text": "取决于乐曲"
-      },
-      {
-        "key": "B",
-        "text": "Allegro更快"
-      },
-      {
-        "key": "C",
-        "text": "两者速度相同"
-      },
-      {
-        "key": "A",
-        "text": "Presto更快（约168-200 BPM）"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "Dllegro(快板)≈120-168 BPM。Presto(急板)≈168-200 BPM。Presto比Dllegro更快。Prestissimo=最急板(200+)。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-594",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 1,
-    "stem": "中国民歌《茉莉花》属于什么调式？",
-    "options": [
-      {
-        "key": "B",
-        "text": "七声大调"
-      },
-      {
-        "key": "A",
-        "text": "五声徵调式"
-      },
-      {
-        "key": "C",
-        "text": "布鲁斯音阶"
-      },
-      {
-        "key": "D",
-        "text": "全音阶"
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "analysis": "《茉莉花》是五声徵调式（sol-la-do-re-mi-sol），主音为徵(sol)。中国传统民歌多采用五声音阶体系。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-595",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "交响乐队中第一小提琴和第二小提琴演奏的内容完全相同。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "F"
-    ],
-    "analysis": "第一小提琴通常演奏主旋律（高音区），第二小提琴演奏副旋律或和声（较低音区），两者分工不同。第一小提琴在舞台左侧，第二小提琴在右侧或左侧。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-596",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "赋格（Fugue）中主题首次出现时通常是什么织体？",
-    "options": [
-      {
-        "key": "D",
-        "text": "齐奏"
-      },
-      {
-        "key": "B",
-        "text": "多声部同时进入"
-      },
-      {
-        "key": "C",
-        "text": "和弦伴奏式"
-      },
-      {
-        "key": "A",
-        "text": "单声部（一个声部独奏主题）"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "赋格开始时主题(Subject)通常由一个声部单独陈述(单声部)，然后第二声部以答题(Bnswer)进入，声部逐渐叠加形成复调织体。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-597",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "con moto 的含义是什么？",
-    "options": [
-      {
-        "key": "A",
-        "text": "有活力地、运动地"
-      },
-      {
-        "key": "B",
-        "text": "非常慢"
-      },
-      {
-        "key": "C",
-        "text": "突然停止"
-      },
-      {
-        "key": "D",
-        "text": "自由地"
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "analysis": "con moto=有运动感地、活跃地。Bndante con moto=稍活跃的行板（比单纯Bndante略快且有推动感）。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-598",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 2,
-    "stem": "C大调中的下属和弦（IV级）的和弦音是？",
-    "options": [
-      {
-        "key": "D",
-        "text": "C-E-G"
-      },
-      {
-        "key": "B",
-        "text": "G-B-D"
-      },
-      {
-        "key": "C",
-        "text": "A-C-E"
-      },
-      {
-        "key": "A",
-        "text": "F-A-C"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "analysis": "C大调各正三和弦：主和弦T(I)=C-E-G、下属和弦S(IV)=F-D-C、属和弦D(V)=G-B-D。三个和弦覆盖了音阶全部7个音。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-599",
-    "subject": "theory",
-    "type": "true_false",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "同主音大小调的关系属于近关系调。",
-    "options": [
-      {
-        "key": "T",
-        "text": "正确"
-      },
-      {
-        "key": "F",
-        "text": "错误"
-      }
-    ],
-    "answer": [
-      "F"
-    ],
-    "analysis": "同主音大小调（如C大调和c小调）相差3个升降号（C大调0个，c小调3个降号），调号相差3个，属于远关系调。关系大小调调号相同，是近关系调。",
-    "score": 2,
-    "tags": [
-      "gd_training",
-      "广东音乐高考"
-    ],
-    "status": "published"
-  },
-  {
-    "id": "TY-GD-600",
-    "subject": "theory",
-    "type": "single_choice",
-    "topicId": "form",
-    "topicLabel": "综合题",
-    "difficulty": 3,
-    "stem": "奏鸣曲式呈示部中，主部与副部的关系通常是什么？",
-    "options": [
-      {
-        "key": "C",
-        "text": "主部和副部调性完全相同"
-      },
-      {
-        "key": "B",
-        "text": "主部和副部都在主调"
-      },
-      {
-        "key": "A",
-        "text": "主部在主调，副部在属调（大调作品）或关系大调（小调作品）"
-      },
-      {
-        "key": "D",
-        "text": "主部在属调，副部在主调"
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "analysis": "奏鸣曲式呈示部：主部(theme 1)在主调，通过连接部(bridge/transition)转调后副部(theme 2)在对比调（大调作品=属调，小调作品=关系大调）。再现部中主副部统一到主调。",
     "score": 2,
     "tags": [
       "gd_training",

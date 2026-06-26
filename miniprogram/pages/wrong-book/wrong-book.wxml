@@ -1,14 +1,21 @@
 <nav-bar title="错题本" showBack="{{true}}"></nav-bar>
 <wxs module="W" src="/utils/wxs-helpers.wxs" />
 <view class="container">
-  <view class="header" wx:if="{{!loading && total > 0}}">
-    <text>共 {{total}} 道错题</text>
+  <!-- Tab 切换 -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">全部 ({{list.length}})</view>
+    <view class="tab-item {{activeTab === 'theory' ? 'active' : ''}}" data-tab="theory" bindtap="switchTab">乐理 ({{theoryCount}})</view>
+    <view class="tab-item {{activeTab === 'ear_training' ? 'active' : ''}}" data-tab="ear_training" bindtap="switchTab">练耳 ({{earCount}})</view>
+  </view>
+
+  <view class="header" wx:if="{{!loading && displayList.length > 0}}">
+    <text>共 {{displayList.length}} 道错题</text>
     <button class="btn-practice-all" bindtap="practiceAll">练习全部错题</button>
   </view>
 
   <!-- 列表 -->
   <view
-    wx:for="{{list}}"
+    wx:for="{{displayList}}"
     wx:key="_id"
     class="card wb-item"
     data-id="{{item.id}}"
@@ -18,12 +25,34 @@
   >
     <view class="wb-header">
       <text class="wb-tag">{{item.type === 'single_choice' ? '单选' : item.type === 'multiple_choice' ? '多选' : item.type === 'fill_blank' ? '填空' : '判断'}}</text>
-      <text class="wb-stem">{{item.stem}}</text>
+      <text class="wb-subject-tag" wx:if="{{item.subject === 'ear_training'}}">练耳</text>
+      <text class="wb-subject-tag theory-tag" wx:else>乐理</text>
+      <text class="wb-stem" wx:if="{{item.subject !== 'ear_training'}}">{{item.stem}}</text>
+      <text class="wb-stem ear-stem" wx:else>练耳听辨题</text>
       <text class="expand-icon">{{expandedId === item.id ? '▲' : '▼'}}</text>
     </view>
 
-    <!-- 展开：选项/填空答案 + 正确答案 + 解析 + 操作 -->
+    <!-- 展开详情 -->
     <view class="wb-detail" wx:if="{{expandedId === item.id}}">
+      <!-- 练耳：图片 + 音频 -->
+      <block wx:if="{{item.subject === 'ear_training'}}">
+        <image
+          wx:if="{{imageUrlMap[item.imageUrl]}}"
+          class="question-image"
+          src="{{imageUrlMap[item.imageUrl]}}"
+          mode="widthFix"
+          data-id="{{item.id}}"
+          catchtap="previewImage"
+        />
+        <view class="audio-bar" wx:if="{{audioUrlMap[item.audioUrl]}}" data-id="{{item.id}}" catchtap="playAudio">
+          <text class="audio-icon">{{audioPlaying ? '⏸' : '▶'}}</text>
+          <view class="audio-progress-track">
+            <view class="audio-progress-fill" style="width: {{audioDuration ? audioCurrentTime/audioDuration*100 : 0}}%"></view>
+          </view>
+          <text class="audio-time">{{formatTime(audioCurrentTime)}} / {{formatTime(audioDuration)}}</text>
+        </view>
+      </block>
+
       <!-- 填空：显示正确答案 -->
       <view wx:if="{{item.type === 'fill_blank'}}" class="fill-review">
         <view wx:for="{{item.answer}}" wx:key="index" class="fill-answer-row">
@@ -59,11 +88,14 @@
   </view>
 
   <!-- 空态 -->
-  <view class="empty" wx:if="{{!loading && !list.length}}">
+  <view class="empty" wx:if="{{!loading && !displayList.length}}">
     <view class="empty-icon">◈</view>
-    <view class="empty-text">错题本为空</view>
+    <view class="empty-text" wx:if="{{activeTab === 'all'}}">错题本为空</view>
+    <view class="empty-text" wx:elif="{{activeTab === 'theory'}}">暂无乐理错题</view>
+    <view class="empty-text" wx:else>暂无练耳错题</view>
     <view class="empty-desc">继续练习，答错的题目会自动加入</view>
-    <navigator url="/pages/theory-topics/theory-topics" class="btn-primary">去练习</navigator>
+    <navigator url="/pages/theory-topics/theory-topics" class="btn-primary" wx:if="{{activeTab !== 'ear_training'}}">去乐理练习</navigator>
+    <navigator url="/pages/ear-training-topics/ear-training-topics" class="btn-primary" wx:else>去练耳练习</navigator>
   </view>
 
   <view class="loading" wx:if="{{loading}}">加载中…</view>

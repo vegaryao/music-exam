@@ -61,6 +61,7 @@ function callCloud(name, data = {}, opts = {}) {
     .catch((err) => {
       // 网络 / 云函数调用异常（非业务错误）
       if (err.name !== APP_ERROR) {
+        console.error(`[callCloud] ${name} 调用失败:`, err);
         wx.showToast({ title: '网络异常，请重试', icon: 'none', duration: 2000 });
       }
       throw err;

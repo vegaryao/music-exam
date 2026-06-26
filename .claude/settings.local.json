@@ -46,7 +46,12 @@
       "Bash(grep \"\\\\.mid$\")",
       "Bash(sort -t. -k1 -n)",
       "Bash(grep \"\\\\.docx$\")",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git checkout *)",
+      "Bash(git show *)",
+      "Bash(git ls-tree *)",
+      "Bash(cp data/questions-new.json data/questions.json)",
+      "Bash(npm ls *)"
     ]
   }
 }

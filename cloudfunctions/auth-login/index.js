@@ -11,26 +11,75 @@ exports.main = async () => {
       .limit(1)
       .get();
 
-    if (!data.length) {
-      return { code: 0, data: { user: null, needBind: true } };
+    if (data.length) {
+      const user = data[0];
+      return {
+        code: 0,
+        data: {
+          user: {
+            _id: user._id,
+            openid: user.openid,
+            role: user.role || 'student',
+            orgCode: user.orgCode || '',
+            classCode: user.classCode || '',
+            realName: user.realName || '',
+            memberType: user.memberType || 'none',
+            memberExpireAt: user.memberExpireAt || null,
+            trialQuestions: user.trialQuestions ?? 0,
+          },
+          needBind: false,
+        },
+      };
     }
 
-    const user = data[0];
+    // 新用户：自动创建记录，分配默认机构/班级
+    let orgCode = '';
+    let classCode = '';
+
+    try {
+      const orgRes = await db.collection('orgs').where({ orgCode: 'DEMO001' }).limit(1).get();
+      if (orgRes.data.length) {
+        orgCode = orgRes.data[0].orgCode;
+        const classRes = await db.collection('classes')
+          .where({ orgCode })
+          .limit(1)
+          .get();
+        if (classRes.data.length) {
+          classCode = classRes.data[0].classCode;
+        }
+      }
+    } catch (_) { /* 查不到就算了 */ }
+
+    const newUser = {
+      openid: OPENID,
+      orgCode,
+      classCode,
+      role: 'student',
+      realName: '微信用户',
+      memberType: 'trial',
+      trialQuestions: 50,
+      memberExpireAt: null,
+      createdAt: db.serverDate(),
+      updatedAt: db.serverDate(),
+    };
+
+    const addRes = await db.collection('users').add({ data: newUser });
+
     return {
       code: 0,
       data: {
         user: {
-          _id: user._id,
-          openid: user.openid,
-          role: user.role || 'student',
-          orgCode: user.orgCode || '',
-          classCode: user.classCode || '',
-          realName: user.realName || '',
-          memberType: user.memberType || 'none',
-          memberExpireAt: user.memberExpireAt || null,
-          trialQuestions: user.trialQuestions ?? 0,
+          _id: addRes._id,
+          openid: OPENID,
+          role: 'student',
+          orgCode,
+          classCode,
+          realName: '微信用户',
+          memberType: 'trial',
+          memberExpireAt: null,
+          trialQuestions: 50,
         },
-        needBind: !user.classCode,
+        needBind: false,
       },
     };
   } catch (err) {

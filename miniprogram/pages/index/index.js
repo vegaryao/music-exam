@@ -8,13 +8,8 @@ Page({
 
   async onShow() {
     const app = getApp();
-    // 等待登录检查完成，避免竞态导致已绑定用户被踢到绑定页
     if (app.globalData.loginReady) {
       await app.globalData.loginReady;
-    }
-    if (app.globalData.needBind) {
-      wx.redirectTo({ url: '/pages/bind/bind' });
-      return;
     }
     // 教师/管理员重定向到教师工作台
     const user = app.globalData.user;

@@ -14,11 +14,11 @@
 
 ## 用户与机构
 
-### `auth.login`
+### `auth-login`
 
 - 入参：无（云函数 context 取 openid）
-- 出参：`{ user, needBind: boolean }`
-- 若 `users` 无记录，`needBind: true`
+- 出参：`{ user, needBind: false }`
+- 新用户自动创建记录（默认 DEMO001 机构、试用会员），无需手动绑定
 
 ### `org.bind`
 

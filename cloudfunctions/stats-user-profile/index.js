@@ -3,124 +3,104 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 const _ = db.command;
 
+function calcAccuracy(attempts) {
+  if (!attempts.length) return 0;
+  const score = attempts.reduce((s, a) => s + (a.score || 0), 0);
+  const total = attempts.reduce((s, a) => s + (a.totalScore || 0), 0);
+  return total > 0 ? Math.round((score / total) * 100) : 0;
+}
+
 exports.main = async () => {
   const { OPENID } = cloud.getWXContext();
 
-  // ====== 乐理统计 ======
-
-  // 1. 错题统计：按考点分组
-  const { data: wrongEntries } = await db.collection('wrong_book')
-    .where({ openid: OPENID })
-    .field({ questionId: true })
-    .get();
-
-  const wrongIds = [...new Set(wrongEntries.map((e) => e.questionId))];
-
-  let weakTopics = [];
-  if (wrongIds.length) {
-    const { data: wrongQuestions } = await db.collection('questions')
-      .where({ id: _.in(wrongIds) })
-      .field({ topicId: true })
-      .get();
-
-    const topicCount = {};
-    wrongQuestions.forEach((q) => {
-      topicCount[q.topicId] = (topicCount[q.topicId] || 0) + 1;
-    });
-
-    weakTopics = Object.entries(topicCount)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([topicId, count]) => ({ topicId, count }));
-  }
-
-  // 2. 作答统计（乐理）
-  const { total: totalAttempts } = await db.collection('attempts')
-    .where({ openid: OPENID, subject: _.neq('sight_singing').or(_.exists(false)) })
-    .count();
-
-  const { data: attempts } = await db.collection('attempts')
-    .where({ openid: OPENID, subject: _.neq('sight_singing').or(_.exists(false)) })
-    .field({ score: true, totalScore: true, durationSeconds: true })
-    .get();
-
-  const totalScore = attempts.reduce((s, a) => s + (a.score || 0), 0);
-  const totalMaxScore = attempts.reduce((s, a) => s + (a.totalScore || 0), 0);
-  const totalDuration = attempts.reduce((s, a) => s + (a.durationSeconds || 0), 0);
-  const accuracy = totalMaxScore > 0 ? Math.round((totalScore / totalMaxScore) * 100) : 0;
-
-  let totalQuestions = 0;
   try {
-    totalQuestions = totalMaxScore > 0 ? Math.round(totalMaxScore / 2) : 0;
-  } catch (_) {
-    totalQuestions = 0;
-  }
+    const [wrongRes, attRes] = await Promise.all([
+      db.collection('wrong_book')
+        .where({ openid: OPENID })
+        .field({ questionId: true })
+        .limit(500)
+        .get(),
+      db.collection('attempts')
+        .where({ openid: OPENID })
+        .field({ score: true, totalScore: true, autoScore: true, subject: true })
+        .limit(500)
+        .get(),
+    ]);
 
-  // ====== 视唱统计 ======
+    // 薄弱考点
+    const wrongEntries = wrongRes.data || [];
+    const wrongIds = [...new Set(wrongEntries.map((e) => e.questionId))];
+    let weakTopics = { theory: [], ear_training: [] };
 
-  let vocalStats = {
-    totalAttempts: 0,
-    avgPitchScore: 0,
-    avgRhythmScore: 0,
-    avgOverallScore: 0,
-    bestGrade: '',
-  };
+    if (wrongIds.length) {
+      const { data: wrongQuestions } = await db.collection('questions')
+        .where({ id: _.in(wrongIds) })
+        .field({ topicId: true, subject: true })
+        .limit(wrongIds.length)
+        .get();
 
-  try {
-    const { data: vocalAttempts } = await db.collection('attempts')
-      .where({ openid: OPENID, subject: 'sight_singing' })
-      .field({ autoScore: true })
-      .orderBy('createdAt', 'desc')
-      .limit(200)
-      .get();
+      const theoryCount = {};
+      const earCount = {};
+      wrongQuestions.forEach((q) => {
+        if (q.subject === 'ear_training') {
+          earCount[q.topicId] = (earCount[q.topicId] || 0) + 1;
+        } else {
+          theoryCount[q.topicId] = (theoryCount[q.topicId] || 0) + 1;
+        }
+      });
 
-    const vaCount = vocalAttempts.length;
-    if (vaCount > 0) {
-      let sumPitch = 0, sumRhythm = 0, sumOverall = 0;
-      let bestOverall = 0;
+      weakTopics.theory = Object.entries(theoryCount)
+        .sort((a, b) => b[1] - a[1]).slice(0, 5)
+        .map(([topicId, count]) => ({ topicId, count }));
+      weakTopics.ear_training = Object.entries(earCount)
+        .sort((a, b) => b[1] - a[1]).slice(0, 5)
+        .map(([topicId, count]) => ({ topicId, count }));
+    }
 
-      vocalAttempts.forEach((a) => {
+    // 按学科拆分 attempts
+    const allAttempts = attRes.data || [];
+    const theoryAtts = allAttempts.filter(a => a.subject === 'theory');
+    const earAtts = allAttempts.filter(a => a.subject === 'ear_training');
+    const vocalAtts = allAttempts.filter(a => a.subject === 'sight_singing');
+
+    // 视唱统计
+    let vocalStats = { totalAttempts: 0, avgPitchScore: 0, avgRhythmScore: 0, avgOverallScore: 0, bestGrade: '' };
+    if (vocalAtts.length > 0) {
+      let sumPitch = 0, sumRhythm = 0, sumOverall = 0, bestOverall = 0;
+      vocalAtts.forEach((a) => {
         const s = a.autoScore || {};
         sumPitch += s.pitchScore || 0;
         sumRhythm += s.rhythmScore || 0;
         sumOverall += s.overallScore || 0;
         if ((s.overallScore || 0) > bestOverall) bestOverall = s.overallScore;
       });
-
-      // 最佳等级
       let grade = 'D';
       if (bestOverall >= 95) grade = 'S';
       else if (bestOverall >= 85) grade = 'A';
       else if (bestOverall >= 70) grade = 'B';
       else if (bestOverall >= 60) grade = 'C';
-
       vocalStats = {
-        totalAttempts: vaCount,
-        avgPitchScore: Math.round(sumPitch / vaCount),
-        avgRhythmScore: Math.round(sumRhythm / vaCount),
-        avgOverallScore: Math.round(sumOverall / vaCount),
+        totalAttempts: vocalAtts.length,
+        avgPitchScore: Math.round(sumPitch / vocalAtts.length),
+        avgRhythmScore: Math.round(sumRhythm / vocalAtts.length),
+        avgOverallScore: Math.round(sumOverall / vocalAtts.length),
         bestOverallScore: bestOverall,
         bestGrade: grade,
       };
     }
-  } catch (_) {
-    // 视唱统计失败不影响乐理统计
-  }
 
-  return {
-    code: 0,
-    data: {
-      // 乐理
-      totalAttempts,
-      totalQuestions,
-      totalScore,
-      totalMaxScore,
-      accuracy,
-      totalDuration,
-      wrongCount: wrongIds.length,
-      weakTopics,
-      // 视唱
-      vocal: vocalStats,
-    },
-  };
+    return {
+      code: 0,
+      data: {
+        theory: { totalAttempts: theoryAtts.length, accuracy: calcAccuracy(theoryAtts) },
+        ear_training: { totalAttempts: earAtts.length, accuracy: calcAccuracy(earAtts) },
+        wrongCount: wrongIds.length,
+        weakTopics,
+        vocal: vocalStats,
+      },
+    };
+  } catch (err) {
+    console.error('[stats-user-profile]', err);
+    return { code: 500, message: '查询失败' };
+  }
 };

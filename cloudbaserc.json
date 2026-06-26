@@ -20,8 +20,25 @@
     { "name": "admin-web-reset-binding", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "org-bind", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "auth-login", "timeout": 30, "runtime": "Nodejs18.15" },
-    { "name": "vocal-score", "timeout": 60, "runtime": "Nodejs18.15" },
-    { "name": "admin-clear-questions", "timeout": 60, "runtime": "Nodejs18.15" },
-    { "name": "admin-import-questions", "timeout": 60, "runtime": "Nodejs18.15" }
+    { "name": "admin-import-questions", "timeout": 90, "runtime": "Nodejs18.15" },
+    { "name": "admin-clear-questions", "timeout": 90, "runtime": "Nodejs18.15" },
+    { "name": "admin-init-db", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "stats-user-profile", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "stats-class-overview", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "vocal-score", "timeout": 90, "runtime": "Nodejs18.15" },
+    { "name": "vocal-review-list", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "assignment-create", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "assignment-list", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "attempt-submit", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "practice-submit", "timeout": 60, "runtime": "Nodejs18.15" },
+    { "name": "question-get", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "question-list", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "paper-get", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "wrongbook-list", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "wrongbook-remove", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "storage-get-url", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "storage-check", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "org-list-classes", "timeout": 30, "runtime": "Nodejs18.15" },
+    { "name": "practice-log", "timeout": 15, "runtime": "Nodejs18.15" }
   ]
 }

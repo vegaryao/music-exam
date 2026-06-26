@@ -1,0 +1,717 @@
+{
+  "source": "ear-migrate-new-ids",
+  "upsert": false,
+  "uploadAssets": false,
+  "questions": [
+    {
+      "id": "EAR-GD-AA01",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第1题）",
+      "answer": [
+        "MTRJL"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA02",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第2题）",
+      "answer": [
+        "JCHQN"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/2.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA03",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第3题）",
+      "answer": [
+        "RMTJP"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/3.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA04",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第4题）",
+      "answer": [
+        "MFKTP"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/4.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA05",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第5题）",
+      "answer": [
+        "TKOJN"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/5.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA06",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第6题）",
+      "answer": [
+        "RWQHL"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/6.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA07",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第7题）",
+      "answer": [
+        "JRMPK"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/7.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA08",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第8题）",
+      "answer": [
+        "VMOLH"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/8.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA09",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第9题）",
+      "answer": [
+        "RPMHO"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/9.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AA10",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_pitch_pitch",
+      "stem": "听记单音音高（第10题）",
+      "answer": [
+        "HEJNT"
+      ],
+      "score": 5,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/10.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB01",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第1题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB02",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第2题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB2.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB03",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第3题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB3.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB04",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第4题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB4.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB05",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第5题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB5.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB06",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第6题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB6.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB07",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第7题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB7.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB08",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第8题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB8.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB09",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第9题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB9.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-AB10",
+      "subject": "ear_training",
+      "type": "single_choice",
+      "topicId": "ear_pitch_compare",
+      "stem": "听记单音对比（第10题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "选项A"
+        },
+        {
+          "key": "B",
+          "text": "选项B"
+        },
+        {
+          "key": "C",
+          "text": "选项C"
+        },
+        {
+          "key": "D",
+          "text": "选项D"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB10.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/pitch/compare/AB1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA01",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第1题）",
+      "answer": [
+        "HQ"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA02",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第2题）",
+      "answer": [
+        "JT"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/2.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA03",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第3题）",
+      "answer": [
+        "EK"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/3.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA04",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第4题）",
+      "answer": [
+        "FM"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/4.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA05",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第5题）",
+      "answer": [
+        "KV"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/5.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA06",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第6题）",
+      "answer": [
+        "JN"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/6.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA07",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第7题）",
+      "answer": [
+        "KP"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/7.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA08",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第8题）",
+      "answer": [
+        "EM"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/8.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA09",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第9题）",
+      "answer": [
+        "HT"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/9.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    },
+    {
+      "id": "EAR-GD-BA10",
+      "subject": "ear_training",
+      "type": "fill_blank",
+      "topicId": "ear_interval_pitch",
+      "stem": "听记音程音高（第10题）",
+      "answer": [
+        "MO"
+      ],
+      "score": 2,
+      "difficulty": 1,
+      "options": [],
+      "analysis": "",
+      "tags": [],
+      "audioUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/10.mp3",
+      "imageUrl": "cloud://cloudbase-d4gvlw35ua35b4430.636c-cloudbase-d4gvlw35ua35b4430-1437144254/ear-training/interval/pitch/1-10.png",
+      "status": "published"
+    }
+  ]
+}

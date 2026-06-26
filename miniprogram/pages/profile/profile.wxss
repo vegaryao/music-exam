@@ -178,6 +178,9 @@
   transition: width 0.3s;
 }
 
+.theory-bar { background: #e74c3c; }
+.ear-bar { background: #3498db; }
+
 .topic-count {
   font-size: 24rpx;
   color: #e74c3c;

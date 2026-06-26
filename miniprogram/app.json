@@ -1,7 +1,6 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/bind/bind",
     "pages/theory-topics/theory-topics",
     "pages/theory-practice/theory-practice",
     "pages/ear-training-topics/ear-training-topics",
@@ -19,7 +18,7 @@
   ],
   "window": {
     "navigationStyle": "custom",
-    "navigationBarTitleText": "音乐联考习题宝典",
+    "navigationBarTitleText": "六弦琴视练乐理助手",
     "navigationBarBackgroundColor": "#9B74A8",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#F5F2F7"

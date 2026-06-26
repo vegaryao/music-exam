@@ -13,6 +13,7 @@ Page({
   },
 
   onLoad(options) {
+    this._sessionStart = Date.now();
     const source = options.source || '';
     const topicId = options.topicId || '';
     this.setData({ topicId, source });
@@ -240,6 +241,13 @@ Page({
     });
 
     wx.hideLoading();
+
+    // 记录练习时长
+    const durationSeconds = Math.round((Date.now() - this._sessionStart) / 1000);
+    wx.cloud.callFunction({
+      name: 'practice-log',
+      data: { subject: 'theory', durationSeconds, score, totalScore, questionCount: questions.length },
+    }).catch(() => {});
 
     const app = getApp();
     app.globalData.examReview = {

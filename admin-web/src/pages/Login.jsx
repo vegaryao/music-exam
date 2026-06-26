@@ -32,7 +32,7 @@ export default function Login({ onLogin }) {
       <div className={styles.card}>
         <div className={styles.header}>
           <div className={styles.icon}>♪</div>
-          <h1 className={styles.title}>音乐联考习题宝典</h1>
+          <h1 className={styles.title}>六弦琴视练乐理助手</h1>
           <p className={styles.subtitle}>机构管理后台</p>
         </div>
 

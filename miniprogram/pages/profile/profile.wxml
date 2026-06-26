@@ -13,27 +13,25 @@
   <!-- 学习统计 -->
   <view class="stats-grid" wx:if="{{stats}}">
     <view class="stat-item">
-      <view class="stat-value">{{stats.totalAttempts}}</view>
-      <view class="stat-label">练习次数</view>
+      <view class="stat-value">{{stats.theory.totalAttempts}}</view>
+      <view class="stat-label">乐理练习</view>
     </view>
     <view class="stat-item">
-      <view class="stat-value">{{stats.accuracy}}%</view>
-      <view class="stat-label">正确率</view>
+      <view class="stat-value">{{stats.theory.accuracy}}%</view>
+      <view class="stat-label">乐理正确率</view>
     </view>
     <view class="stat-item">
-      <view class="stat-value">{{stats.totalScore}}</view>
-      <view class="stat-label">累计得分</view>
+      <view class="stat-value">{{stats.ear_training.totalAttempts}}</view>
+      <view class="stat-label">练耳练习</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.ear_training.accuracy}}%</view>
+      <view class="stat-label">练耳正确率</view>
     </view>
     <view class="stat-item">
       <view class="stat-value">{{stats.wrongCount}}</view>
       <view class="stat-label">错题数</view>
     </view>
-  </view>
-
-  <!-- 练习时长 -->
-  <view class="card time-card" wx:if="{{stats && stats.totalDuration > 0}}">
-    <text class="time-label">累计练习时长</text>
-    <text class="time-value">{{Math.floor(stats.totalDuration / 3600)}} 小时 {{Math.floor((stats.totalDuration % 3600) / 60)}} 分钟</text>
   </view>
 
   <!-- 视唱统计 -->
@@ -58,14 +56,28 @@
     </view>
   </view>
 
-  <!-- 薄弱考点 -->
-  <view class="card weak-card" wx:if="{{stats && stats.weakTopics.length}}">
-    <view class="card-title">薄弱考点</view>
+  <!-- 薄弱考点：乐理 -->
+  <view class="card weak-card" wx:if="{{stats && stats.weakTopics.theory.length}}">
+    <view class="card-title">薄弱考点 · 乐理</view>
     <view class="topic-list">
-      <view wx:for="{{stats.weakTopics}}" wx:key="topicId" class="topic-item">
+      <view wx:for="{{stats.weakTopics.theory}}" wx:key="topicId" class="topic-item">
         <text class="topic-name">{{item.name}}</text>
         <view class="topic-bar-wrap">
-          <view class="topic-bar" style="width: {{item.count * 20}}%"></view>
+          <view class="topic-bar theory-bar" style="width: {{item.count * 20}}%"></view>
+        </view>
+        <text class="topic-count">{{item.count}}题</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 薄弱考点：练耳 -->
+  <view class="card weak-card" wx:if="{{stats && stats.weakTopics.ear_training.length}}">
+    <view class="card-title">薄弱考点 · 练耳</view>
+    <view class="topic-list">
+      <view wx:for="{{stats.weakTopics.ear_training}}" wx:key="topicId" class="topic-item">
+        <text class="topic-name">{{item.name}}</text>
+        <view class="topic-bar-wrap">
+          <view class="topic-bar ear-bar" style="width: {{item.count * 20}}%"></view>
         </view>
         <text class="topic-count">{{item.count}}题</text>
       </view>
@@ -91,6 +103,6 @@
 
   <!-- 底部信息 -->
   <view class="footer">
-    <text>音乐联考习题宝典 v0.1</text>
+    <text>六弦琴视练乐理助手 v0.1</text>
   </view>
 </view>

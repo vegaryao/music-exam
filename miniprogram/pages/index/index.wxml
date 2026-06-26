@@ -1,9 +1,9 @@
-<nav-bar title="音乐联考习题宝典" showBack="{{false}}"></nav-bar>
+<nav-bar title="六弦琴视练乐理助手" showBack="{{false}}"></nav-bar>
 <view class="container">
   <!-- 头部 -->
   <view class="hero-card">
     <view class="hero-notes">♪ ♫ ♬ ♩</view>
-    <view class="hero-title">音乐联考习题宝典</view>
+    <view class="hero-title">六弦琴视练乐理助手</view>
     <view class="hero-subtitle">乐理 · 练耳 · 视唱 · 智能练习</view>
     <view class="hero-sparkles">✦ ♪ ✦</view>
   </view>
