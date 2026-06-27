@@ -6,6 +6,10 @@ Page({
     assignments: []
   },
 
+  onEarComingSoon() {
+    wx.showToast({ title: '练耳板块暂未开放', icon: 'none', duration: 2000 });
+  },
+
   async onShow() {
     const app = getApp();
     if (app.globalData.loginReady) {

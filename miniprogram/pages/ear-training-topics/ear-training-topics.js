@@ -37,6 +37,11 @@ Page({
   },
 
   onLoad() {
+    // 练耳板块暂未开放
+    wx.showToast({ title: '练耳板块暂未开放', icon: 'none', duration: 2000 });
+    setTimeout(() => wx.navigateBack({ delta: 1 }), 1500);
+    return;
+    /* 暂未开放，以下代码保留待启用
     const raw = require('../../assets/topic-tree-ear');
     const sections = raw.map((sec) => ({
       ...sec,
@@ -47,6 +52,7 @@ Page({
       })),
     }));
     this.setData({ sections });
+    */
   },
 
   goRandomPractice() {

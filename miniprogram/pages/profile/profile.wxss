@@ -71,6 +71,14 @@
   margin-top: 8rpx;
 }
 
+.stat-item-disabled {
+  opacity: 0.4;
+}
+
+.stat-item-disabled .stat-value {
+  color: #ccc;
+}
+
 /* 练习时长 */
 .time-card {
   display: flex;

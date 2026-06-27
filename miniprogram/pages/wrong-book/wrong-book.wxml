@@ -5,7 +5,6 @@
   <view class="tabs">
     <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">全部 ({{list.length}})</view>
     <view class="tab-item {{activeTab === 'theory' ? 'active' : ''}}" data-tab="theory" bindtap="switchTab">乐理 ({{theoryCount}})</view>
-    <view class="tab-item {{activeTab === 'ear_training' ? 'active' : ''}}" data-tab="ear_training" bindtap="switchTab">练耳 ({{earCount}})</view>
   </view>
 
   <view class="header" wx:if="{{!loading && displayList.length > 0}}">
@@ -94,8 +93,7 @@
     <view class="empty-text" wx:elif="{{activeTab === 'theory'}}">暂无乐理错题</view>
     <view class="empty-text" wx:else>暂无练耳错题</view>
     <view class="empty-desc">继续练习，答错的题目会自动加入</view>
-    <navigator url="/pages/theory-topics/theory-topics" class="btn-primary" wx:if="{{activeTab !== 'ear_training'}}">去乐理练习</navigator>
-    <navigator url="/pages/ear-training-topics/ear-training-topics" class="btn-primary" wx:else>去练耳练习</navigator>
+    <navigator url="/pages/theory-topics/theory-topics" class="btn-primary">去乐理练习</navigator>
   </view>
 
   <view class="loading" wx:if="{{loading}}">加载中…</view>

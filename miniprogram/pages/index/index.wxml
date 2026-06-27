@@ -37,14 +37,14 @@
       <view class="list-item-arrow">›</view>
     </navigator>
 
-    <navigator url="/pages/ear-training-topics/ear-training-topics" class="list-item">
+    <view class="list-item list-item-disabled" bindtap="onEarComingSoon">
       <view class="list-item-icon ico-ear">♩</view>
       <view class="list-item-body">
         <view class="list-item-title">练耳听辨</view>
-        <view class="list-item-desc">听音练习，看图辨音</view>
+        <view class="list-item-desc">暂未开放，敬请期待</view>
       </view>
       <view class="list-item-arrow">›</view>
-    </navigator>
+    </view>
 
     <navigator url="/pages/vocal-topics/vocal-topics" class="list-item">
       <view class="list-item-icon ico-vocal">♪</view>

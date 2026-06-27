@@ -30,10 +30,9 @@ Page({
     this.setData({ loading: true });
     try {
       const res = await callCloudWithToast('wrongbook-list', { page: 1, pageSize: 200 });
-      const list = res.list || [];
+      const list = (res.list || []).filter(i => i.subject !== 'ear_training');
       const theoryCount = list.filter(i => i.subject !== 'ear_training').length;
-      const earCount = list.filter(i => i.subject === 'ear_training').length;
-      this.setData({ list, theoryCount, earCount, total: res.total || 0, loading: false });
+      this.setData({ list, theoryCount, earCount: 0, total: res.total || 0, loading: false });
       this.updateDisplay();
       this.resolveTempUrls(list);
     } catch (err) {

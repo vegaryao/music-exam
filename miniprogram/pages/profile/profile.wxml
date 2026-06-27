@@ -20,12 +20,13 @@
       <view class="stat-value">{{stats.theory.accuracy}}%</view>
       <view class="stat-label">乐理正确率</view>
     </view>
-    <view class="stat-item">
-      <view class="stat-value">{{stats.ear_training.totalAttempts}}</view>
+    <!-- 练耳暂未开放 -->
+    <view class="stat-item stat-item-disabled">
+      <view class="stat-value">-</view>
       <view class="stat-label">练耳练习</view>
     </view>
-    <view class="stat-item">
-      <view class="stat-value">{{stats.ear_training.accuracy}}%</view>
+    <view class="stat-item stat-item-disabled">
+      <view class="stat-value">-</view>
       <view class="stat-label">练耳正确率</view>
     </view>
     <view class="stat-item">
@@ -70,19 +71,7 @@
     </view>
   </view>
 
-  <!-- 薄弱考点：练耳 -->
-  <view class="card weak-card" wx:if="{{stats && stats.weakTopics.ear_training.length}}">
-    <view class="card-title">薄弱考点 · 练耳</view>
-    <view class="topic-list">
-      <view wx:for="{{stats.weakTopics.ear_training}}" wx:key="topicId" class="topic-item">
-        <text class="topic-name">{{item.name}}</text>
-        <view class="topic-bar-wrap">
-          <view class="topic-bar ear-bar" style="width: {{item.count * 20}}%"></view>
-        </view>
-        <text class="topic-count">{{item.count}}题</text>
-      </view>
-    </view>
-  </view>
+  <!-- 薄弱考点：练耳 — 暂未开放 -->
 
   <!-- 功能入口 -->
   <view class="menu-list">

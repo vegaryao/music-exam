@@ -211,6 +211,11 @@ page {
 .list-item-cta .list-item-desc { color: rgba(255,255,255,0.85); }
 .list-item-cta .list-item-arrow { color: rgba(255,255,255,0.7); }
 
+.list-item-disabled {
+  opacity: 0.5;
+  pointer-events: auto;
+}
+
 /* ========== 空态 / 加载态 ========== */
 .empty {
   text-align: center;
