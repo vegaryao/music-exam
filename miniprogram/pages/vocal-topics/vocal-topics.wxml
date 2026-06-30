@@ -24,3 +24,35 @@
     </view>
   </block>
 </view>
+
+<!-- 难度选择弹窗 -->
+<view class="picker-mask" wx:if="{{pickerVisible}}" bindtap="closePicker"></view>
+<view class="picker-panel {{pickerVisible ? 'picker-panel--show' : ''}}">
+  <view class="picker-header">
+    <view class="picker-title">选择难度</view>
+    <view class="picker-topic">{{pickerTopicName}}</view>
+  </view>
+  <view class="picker-body">
+    <block wx:for="{{pickerCounts}}" wx:key="value">
+      <view
+        class="picker-item"
+        data-difficulty="{{item.value}}"
+        bindtap="goDifficultyPractice"
+      >
+        <view class="picker-diff">
+          <view class="picker-diff-label">L{{item.value}}</view>
+          <view class="picker-diff-name">{{item.label}}</view>
+        </view>
+        <view class="picker-count">
+          <block wx:if="{{pickerLoading}}">加载中…</block>
+          <block wx:elif="{{item.count >= 0}}">{{item.count}} 题</block>
+          <block wx:else>—</block>
+        </view>
+        <view class="picker-arrow">›</view>
+      </view>
+    </block>
+  </view>
+  <view class="picker-footer">
+    <button class="picker-cancel" bindtap="closePicker">取消</button>
+  </view>
+</view>

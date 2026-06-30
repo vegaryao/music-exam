@@ -9,6 +9,8 @@ Page({
     currentIndex: 0,
     topicId: '',
     paperId: '',
+    timeSignature: '',
+    difficulty: 0,
     maxRecordSeconds: 90,
     practiceRetries: 3,
     retriesLeft: 3,
@@ -31,7 +33,8 @@ Page({
     const topicId = options.topicId || '';
     const paperId = options.paperId || '';
     const timeSignature = options.timeSignature || '';
-    this.setData({ topicId, paperId, timeSignature });
+    const difficulty = parseInt(options.difficulty, 10) || 0;
+    this.setData({ topicId, paperId, timeSignature, difficulty });
 
     // 检查声纹授权状态
     if (wx.getStorageSync('vocal_privacy_agreed')) {
@@ -90,15 +93,16 @@ Page({
         subject: 'sight_singing',
         topicId: this.data.topicId || undefined,
         timeSignature: this.data.timeSignature || undefined,
+        difficulty: this.data.difficulty || undefined,
         page: 1,
         pageSize: 100,
       });
       const list = result && result.list ? result.list : [];
       if (!list.length) {
         this.setData({ loading: false });
-        const hint = this.data.timeSignature
-          ? `暂无 ${this.data.timeSignature} 拍视唱题`
-          : '该考点暂无视唱题';
+        let hint = '该考点暂无视唱题';
+        if (this.data.timeSignature) hint = `暂无 ${this.data.timeSignature} 拍视唱题`;
+        if (this.data.difficulty) hint += '（当前难度）';
         wx.showToast({ title: hint, icon: 'none' });
         return;
       }

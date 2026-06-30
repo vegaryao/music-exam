@@ -3,12 +3,13 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 
 exports.main = async (event) => {
-  const { topicId, subject, timeSignature, page = 1, pageSize = 20 } = event;
+  const { topicId, subject, timeSignature, difficulty, page = 1, pageSize = 20 } = event;
   const skip = (page - 1) * pageSize;
   const where = { status: 'published' };
   if (topicId) where.topicId = topicId;
   if (subject) where.subject = subject;
   if (timeSignature) where['scoreSpec.timeSignature'] = timeSignature;
+  if (difficulty != null) where.difficulty = Number(difficulty);
 
   const isVocal = subject === 'sight_singing';
   const isEar = subject === 'ear_training';
