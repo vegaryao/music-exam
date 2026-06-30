@@ -4,11 +4,38 @@ const db = cloud.database();
 
 exports.main = async (event) => {
   try {
-    const { classCode, paperId, title, dueAt } = event;
+    const { classCode, paperId: inputPaperId, questionIds, subject, title, dueAt } = event;
     const { OPENID } = cloud.getWXContext();
 
-    if (!classCode || !paperId) {
-      return { code: 400, message: '缺少 classCode 或 paperId' };
+    if (!classCode) {
+      return { code: 400, message: '缺少 classCode' };
+    }
+
+    let paperId = inputPaperId;
+    let finalSubject = subject || '';
+
+    // 选择题库题目模式：自动创建 paper
+    if (!paperId && questionIds && questionIds.length) {
+      const ts = Date.now();
+      const suffix = Math.random().toString(36).slice(2, 6);
+      paperId = `ASSIGN-${ts}-${suffix}`;
+      finalSubject = subject || 'sight_singing';
+
+      await db.collection('papers').add({
+        data: {
+          id: paperId,
+          title: title || '自定义作业',
+          subject: finalSubject,
+          questionIds,
+          durationMinutes: 0,
+          totalScore: 0,
+          updatedAt: db.serverDate(),
+        },
+      });
+    }
+
+    if (!paperId) {
+      return { code: 400, message: '缺少 paperId 或 questionIds' };
     }
 
     const { data: users } = await db.collection('users').where({ openid: OPENID }).limit(1).get();
