@@ -1,0 +1,82 @@
+.filter {
+  margin-bottom: 20px;
+}
+
+.summary {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.stemCell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gradeBadge {
+  display: inline-block;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.actionBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.audioBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.audioPlayer {
+  flex: 1;
+  height: 40px;
+}
+
+.detailPanel {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.detailTitle {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailLabel {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.detailValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}

@@ -229,6 +229,24 @@ export default function Students() {
                   {classes.map(c => <option key={c.classCode} value={c.classCode}>{c.name}</option>)}
                 </select>
               </div>
+              <div className={styles.divider} />
+              <div className="form-group">
+                <label className="label">会员类型</label>
+                <select className="input" name="memberType" defaultValue={modal.data.memberType || 'trial'}>
+                  <option value="trial">试用</option>
+                  <option value="none">未激活</option>
+                  <option value="org_paid">机构付费</option>
+                  <option value="self_paid">自费</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label className="label">可用题数</label>
+                <input className="input" name="trialQuestions" type="number" min="0" defaultValue={modal.data.trialQuestions ?? 50} />
+              </div>
+              <div className="form-group">
+                <label className="label">会员到期日</label>
+                <input className="input" name="memberExpireAt" type="date" defaultValue={modal.data.memberExpireAt ? new Date(modal.data.memberExpireAt).toISOString().split('T')[0] : ''} />
+              </div>
               <div className="modal-actions">
                 <button type="button" className="btn btn-outline" onClick={() => setModal(null)}>取消</button>
                 <button type="submit" className="btn btn-primary">保存</button>

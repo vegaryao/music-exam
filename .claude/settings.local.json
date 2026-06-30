@@ -51,7 +51,8 @@
       "Bash(git show *)",
       "Bash(git ls-tree *)",
       "Bash(cp data/questions-new.json data/questions.json)",
-      "Bash(npm ls *)"
+      "Bash(npm ls *)",
+      "Bash(git *)"
     ]
   }
 }

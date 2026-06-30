@@ -3,10 +3,39 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
 const _ = db.command;
 
+const MEMBERSHIP_ENABLED = false; // 改为 true 启用会员制
+
 function checkAnswer(question, userAnswer) {
   const correct = [...(question.answer || [])].sort().join(',');
   const given = [...(userAnswer || [])].sort().join(',');
   return correct === given;
+}
+
+async function checkMembership(db, openid, consumeCount) {
+  if (!MEMBERSHIP_ENABLED) return { allowed: true };
+
+  const { data } = await db.collection('users').where({ openid }).limit(1).get();
+  if (!data.length) return { allowed: false, reason: '用户不存在' };
+
+  const u = data[0];
+  const now = Date.now();
+
+  if (u.memberType === 'org_paid' || u.memberType === 'self_paid') {
+    if (u.memberExpireAt && u.memberExpireAt < now) {
+      return { allowed: false, reason: '会员已过期，请联系管理员续费' };
+    }
+    return { allowed: true };
+  }
+
+  if (u.memberType === 'trial') {
+    const remaining = u.trialQuestions || 0;
+    if (remaining <= 0) {
+      return { allowed: false, reason: '试用题目已用完，请联系管理员开通会员' };
+    }
+    return { allowed: true, decrement: consumeCount, remaining: remaining - consumeCount };
+  }
+
+  return { allowed: false, reason: '未开通会员，请联系管理员' };
 }
 
 exports.main = async (event) => {
@@ -27,11 +56,17 @@ exports.main = async (event) => {
     const qMap = {};
     questions.forEach((q) => { qMap[q.id] = q; });
 
-    // 3. 逐题判分（按客户端传来的顺序）
+    // 3. 配额检查（会员制启用后生效，按实际作答题目数扣减）
+    const { OPENID } = cloud.getWXContext();
+    const check = await checkMembership(db, OPENID, qids.length);
+    if (!check.allowed) {
+      return { code: 403, message: check.reason };
+    }
+
+    // 4. 逐题判分（按客户端传来的顺序）
     let score = 0;
     let totalScore = 0;
     const details = [];
-    const { OPENID } = cloud.getWXContext();
 
     qids.forEach((qid) => {
       const q = qMap[qid];
@@ -74,7 +109,7 @@ exports.main = async (event) => {
       }
     });
 
-    // 4. 存储作答记录
+    // 5. 存储作答记录
     await db.collection('attempts').add({
       data: {
         openid: OPENID,
@@ -87,6 +122,12 @@ exports.main = async (event) => {
         createdAt: db.serverDate(),
       },
     });
+
+    if (check.decrement) {
+      await db.collection('users').where({ openid: OPENID }).update({
+        data: { trialQuestions: check.remaining, updatedAt: db.serverDate() },
+      });
+    }
 
     return {
       code: 0,

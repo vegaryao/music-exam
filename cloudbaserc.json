@@ -39,6 +39,9 @@
     { "name": "storage-get-url", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "storage-check", "timeout": 30, "runtime": "Nodejs18.15" },
     { "name": "org-list-classes", "timeout": 30, "runtime": "Nodejs18.15" },
-    { "name": "practice-log", "timeout": 15, "runtime": "Nodejs18.15" }
+    { "name": "practice-log", "timeout": 15, "runtime": "Nodejs18.15" },
+    { "name": "user-update-profile", "timeout": 15, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-list-assignments", "timeout": 15, "runtime": "Nodejs18.15" },
+    { "name": "admin-web-list-papers", "timeout": 15, "runtime": "Nodejs18.15" }
   ]
 }

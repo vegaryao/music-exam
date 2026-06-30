@@ -1,0 +1,13 @@
+.filter {
+  margin-bottom: 20px;
+}
+
+.expired {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.dateCell {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}

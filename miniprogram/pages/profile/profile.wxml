@@ -5,9 +5,29 @@
   <view class="user-card card">
     <view class="avatar ico-person">♪</view>
     <view class="user-info">
-      <view class="user-name">{{user.realName || '未设置姓名'}}</view>
+      <view class="user-name-row">
+        <input
+          class="name-input"
+          type="nickname"
+          value="{{editingName}}"
+          placeholder="点击设置姓名"
+          bindfocus="onNameFocus"
+          bindblur="onNameBlur"
+          bindconfirm="onNameConfirm"
+          maxlength="32"
+        />
+        <text class="edit-icon" wx:if="{{!editingName}}">✎</text>
+      </view>
       <view class="user-role">{{roleText}}</view>
     </view>
+  </view>
+
+  <!-- 会员状态 -->
+  <view class="member-card card" wx:if="{{membership}}">
+    <view class="member-header">
+      <text class="member-label {{memberWarn ? 'member-warn' : ''}}">{{memberLabel}}</text>
+    </view>
+    <view class="member-desc {{memberWarn ? 'member-warn-text' : ''}}">{{memberDesc}}</view>
   </view>
 
   <!-- 学习统计 -->
@@ -88,6 +108,11 @@
       <text>教师工作台</text>
       <text class="arrow">›</text>
     </navigator>
+
+    <view class="card menu-item" bindtap="onRevokePrivacy">
+      <text>撤回声纹授权</text>
+      <text class="arrow">›</text>
+    </view>
   </view>
 
   <!-- 底部信息 -->

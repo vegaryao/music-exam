@@ -1,0 +1,43 @@
+<view class="privacy-mask" wx:if="{{visible}}" catchtouchmove="true">
+  <view class="privacy-dialog">
+    <view class="privacy-title">声纹授权协议</view>
+
+    <scroll-view class="privacy-body" scroll-y>
+      <view class="privacy-section">
+        <text class="privacy-text">欢迎使用视唱练习功能。在您使用本功能前，请仔细阅读本协议。\n\n</text>
+      </view>
+
+      <view class="privacy-section">
+        <view class="privacy-heading">一、声纹信息的收集</view>
+        <text class="privacy-text">视唱练习功能需要录制您的演唱音频（包含声纹信息），用于音准和节奏的自动评分分析。\n\n</text>
+      </view>
+
+      <view class="privacy-section">
+        <view class="privacy-heading">二、使用目的与方式</view>
+        <text class="privacy-text">您录制的音频仅用于以下目的：\n
+1. 通过算法分析您的音准和节奏表现，生成练习评分；\n
+2. 供您本人或您所属机构的教师回放查看学习情况。\n
+录音完成后，音频文件将上传至云端服务器进行算法分析，评分结果将反馈给您。\n\n</text>
+      </view>
+
+      <view class="privacy-section">
+        <view class="privacy-heading">三、存储与安全</view>
+        <text class="privacy-text">音频文件加密存储于云端，仅您本人和您所属机构的教师有权限访问。我们不会将您的声纹信息用于任何其他目的，也不会向任何第三方提供。\n\n</text>
+      </view>
+
+      <view class="privacy-section">
+        <view class="privacy-heading">四、您的权利</view>
+        <text class="privacy-text">您可以随时在"我的"页面撤回本授权。撤回后，您将无法使用视唱练习功能，但不影响您使用其他功能。\n\n</text>
+      </view>
+
+      <view class="privacy-section">
+        <text class="privacy-text privacy-footnote">点击"同意并继续"即表示您已阅读并同意本协议的全部内容。</text>
+      </view>
+    </scroll-view>
+
+    <view class="privacy-actions">
+      <button class="btn-disagree" bindtap="onDisagree">不同意</button>
+      <button class="btn-agree" bindtap="onAgree">同意并继续</button>
+    </view>
+  </view>
+</view>

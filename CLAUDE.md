@@ -436,12 +436,40 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 **根因**：每次 `db.collection().where().get()` 都是独立的网络往返，5 次串行 = 5 次 RTT，加上 where 条件复杂（`_.and` + `_.or` 可能被 SDK 静默忽略）。
 **解决**：1) where 条件简化，不加多余的 orderBy/field 过滤；2) 不相关的查询用 `Promise.all` 并行发出；3) 数据拆分逻辑搬到 JS 层（如按 subject 分 theory/ear_training/vocal），减少数据库查询次数；4) 所有查询加 `.limit()` 防止扫描全表。最终从 5 次查询减为 2 次并行 + 1 次条件查询。**教训：免费版云函数的核心瓶颈是数据库 RTT 次数而非计算量——用 Promise.all 并行 + JS 层后处理替代多次串行查询。升级付费版后这些优化仍然受益（降低延迟）。**
 
-## 当前项目进度（2026-06-26）
+### 49. 小程序审核：声纹信息需独立授权协议
+
+**现象**：小程序审核不通过——视唱录音功能涉及收集、使用和存储用户声纹信息，但仅有微信系统级 `scope.record` 权限声明，没有独立的《声纹授权协议》弹窗，审核方要求明确告知收集目的、方式和用途并取得用户主动同意。
+
+**根因**：项目中只有 `app.json → permission.scope.record.desc`（系统权限描述文字）和 `vocal-recorder._requestAuth()`（微信原生授权调用），缺少进入视唱功能前的自定义协议弹窗。声纹属于生物特征信息，微信审核对声纹信息要求独立协议，仅靠系统 `scope.record` 不足以过审。
+
+**解决**：
+1. 新建 `components/privacy-agreement/` 组件：全屏遮罩弹窗，内含《声纹授权协议》四章（收集范围、使用目的与方式、存储与安全、用户权利），用户点击"同意并继续"才写入 `vocal_privacy_agreed` storage
+2. `vocal-practice.js` 的 `onLoad` 中检查 storage：已授权正常加载题目，未授权则显示协议弹窗；用户拒绝则 toast + 返回上一页
+3. `profile` 页面新增"撤回声纹授权"入口：`wx.showModal` 确认后 `wx.removeStorageSync('vocal_privacy_agreed')`
+4. 样式注意点：弹窗 `.privacy-text` 必须加 `word-break: break-all; overflow-wrap: break-word`，否则 WXML `<text>` 组件长行不自动换行导致右侧文字被裁切
+
+**教训：涉及生物特征（声纹、人脸等）的小程序，必须在系统权限弹窗之前加独立的授权协议弹窗，明确告知收集目的、方式、用途和用户权利，并支持用户随时撤回授权。仅靠 `app.json` 中的 permission desc 和 `wx.authorize` 不足以通过审核。** 授权状态用 `wx.setStorageSync` 持久化，避免每次进入页面都弹窗骚扰用户。
+
+## 采坑记录（Phase 3 审核合规）
+
+### 50. <text> 组件过长文本不换行致右侧裁剪
+
+**现象**：`privacy-agreement` 弹窗中 `<text>` 组件的协议文本超出弹窗宽度，最右边的字看不见。
+
+**根因**：微信小程序 `<text>` 组件在 `scroll-view` 内默认不会自动断词换行，长文本撑破父容器宽度，`overflow: hidden` 裁剪掉右侧内容。
+
+**解决**：`.privacy-text` 添加 `word-break: break-all; overflow-wrap: break-word`；`.privacy-body` 添加 `box-sizing: border-box; overflow-x: hidden`；`.privacy-dialog` 添加 `box-sizing: border-box`。
+
+**教训：小程序 `<text>` 组件的文本换行行为与 web `<span>` 不同——长连续文本不会自动折行，必须显式设置 `word-break`。凡超过一行的文本区域都应预设这两个属性，避免在弹窗、卡片等固定宽度容器中出现裁剪。**
+
+## 当前项目进度（2026-06-28）
 
 ### 全局
-- 付费版已开通，云函数 timeout 最高 90s，`cloudbaserc.json` 中 36 个云函数全部注册完毕
+- 付费版已开通，云函数 timeout 最高 90s，`cloudbaserc.json` 中 39 个云函数全部注册完毕
 - 登录流程已简化：移除绑定页面，新用户自动分配 DEMO001 机构/班级、试用会员（50 题限额）、role=student
 - `practice-log` 云函数新增，练习会话写入 attempts 集合（记录 subject/durationSeconds/score/totalScore/questionCount）
+- **个人页昵称编辑**：`<input type="nickname" />` 点击后微信自动弹出真实昵称，确认后保存到 `realName` 字段（`user-update-profile` 云函数）
+- **会员闭环系统已搭建（暂未启用）**：试用配额消耗、限额拦截、付费到期检查、管理后台手动修改，通过 `MEMBERSHIP_ENABLED = false` 和 `features.js membership: false` 双开关控制
 
 ### Phase 1 乐理
 - 题库 405 道（TY-GD-1~250 + TY-GD-301~550），5 个考点板块，功能完整
@@ -459,15 +487,113 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 - 第7批（320~379号，60题，F大调30+G大调30）已通过 CLI 批量导入，60 张谱面 PNG 上传云存储
 - 评分管道稳定，前端组件完备，回归测试脚手架就绪
 
+### 管理后台教师端功能（2026-06-28 完成）
+
+管理员现在在 admin-web 即可执行教师端核心操作，无需切换到手机小程序。
+
+**新增页面：**
+
+| 页面 | 路由 | 功能 |
+|------|------|------|
+| 作业管理 | `#/assignments` | 按班级筛选作业列表、新建作业弹窗（选班级/试卷/标题/截止日期） |
+| 视唱回放 | `#/vocal-review` | 按班级查看学生视唱录音列表、播放录音、展开评分详情（音准/节奏/等级） |
+
+**新增云函数：**
+
+| 云函数 | 用途 |
+|--------|------|
+| `admin-web-list-assignments` | 按 classCode 查询作业列表，关联 papers 集合返回标题/学科 |
+| `admin-web-list-papers` | 查询试卷列表供下拉选择（paperId + title + subject） |
+
+**复用云函数：** `assignment-create`（已支持 admin）、`vocal-review-list`（已支持 admin）、`storage-get-url`
+
+**前端文件：**
+- `admin-web/src/pages/Assignments.jsx` + `Assignments.module.css`
+- `admin-web/src/pages/VocalReview.jsx` + `VocalReview.module.css`
+- `admin-web/src/App.jsx` — 新增 2 个路由
+- `admin-web/src/components/AdminLayout.jsx` — 侧边栏新增「作业管理」「视唱回放」
+
+部署方式：`npm run build` → `npx cloudbase hosting deploy dist/`
+
 ### 个人页统计
 - `stats-user-profile` 云函数已优化（2 次并行查询 + 1 次条件查询）
 - 统计按学科拆分：乐理练习/乐理正确率/练耳练习/练耳正确率/错题数
 - 已移除累计得分和练习时长
 - 薄弱考点按乐理/练耳分别显示 top 5，不同颜色进度条
 
+### 会员系统（已搭建，暂未启用）
+
+**数据模型：** `users` 集合中 `memberType`（trial/none/org_paid/self_paid）、`trialQuestions`（试用剩余题数）、`memberExpireAt`（付费到期时间）
+
+**自动消耗入口（3 个云函数，各自由 `MEMBERSHIP_ENABLED` 开关控制）：**
+
+| 云函数 | 扣减量 | 触发场景 |
+|--------|--------|---------|
+| `practice-log` | 1 | 乐理/练耳练习集交卷 |
+| `vocal-score` | 1 | 视唱录音评分成功 |
+| `attempt-submit` | answers.length | 模考/作业整卷提交 |
+
+**会员检查逻辑：**
+- `org_paid` / `self_paid`：检查 `memberExpireAt` 是否过期 → 过期拦截，有效放行不扣减
+- `trial`：检查 `trialQuestions > 0` → 用完拦截，放行则递减
+- `none`：拦截（未激活）
+- 开关关闭时跳过全部检查
+
+**管理后台：** `admin-web-update-user` 云函数支持修改 `memberType` / `trialQuestions` / `memberExpireAt`，`Students.jsx` 编辑弹窗有对应表单字段
+
+**小程序端：** 个人页 `membership` 开关开启后显示会员状态卡片（试用/付费/到期警告）
+
+**启用步骤：**
+1. 三个云函数 `MEMBERSHIP_ENABLED` → `true`，重新部署
+2. `features.js` `membership` → `true`，上传小程序
+
+### 微信支付接入方案（待执行）
+
+> 状态：方案已定，待项目成熟后执行。前置条件是企业主体小程序 + 微信支付商户号。
+
+**推荐方案：CloudBase 集成中心**（免手动处理 API 签名和证书）
+
+**前置条件：**
+
+| 条件 | 说明 |
+|------|------|
+| 企业主体小程序 | 个人小程序不支持微信支付，必须企业认证 |
+| 微信支付商户号 | pay.weixin.qq.com 开通，需对公账户 |
+| 小程序关联商户号 | 小程序后台 → 微信支付 → 关联 |
+
+**接入步骤：**
+1. CloudBase 控制台 → 集成中心 → 微信支付 → 填入商户号/APIv3密钥/证书等 7 项凭证
+2. 小程序端通过 `wx.cloud.callHTTPFunction` 调集成中心自动生成的 HTTP 云函数下单
+3. `wx.requestPayment` 拉起支付
+4. 支付回调自动验签解密 → 业务钩子更新 `memberType` / `memberExpireAt`
+
+**PPT2 需新增的文件：**
+
+| 文件 | 说明 |
+|------|------|
+| `miniprogram/pages/membership/` | 会员购买页（套餐展示 + 购买按钮） |
+| `cloudfunctions/membership-list-plans/` | 套餐列表查询（价格/时长从配置读取） |
+
+下单和回调云函数由集成中心自动生成，无需手写。会员消耗云函数（practice-log/vocal-score/attempt-submit）无需改动。
+
+**支付回调处理要点：**
+- 幂等校验：先查订单是否已处理，避免重复加会员
+- 核对金额：防止篡改
+- 更新 users：`memberType → 'self_paid'`，`memberExpireAt → 购买天数后`
+- 写入 orders 集合：记录交易流水
+
+**套餐参考：**
+
+| 套餐 | 价格 | 天数 |
+|------|------|------|
+| 月卡 | ¥19.9 | 30 |
+| 季卡 | ¥49.9 | 90 |
+| 年卡 | ¥149 | 365 |
+
 ## 下一步（优先级排序）
 
 1. **练耳题库继续导入** — BB（音程性质）起，逐考点准备 JSON 批次 + 云函数导入
 2. **练耳交卷评分** — exam-submit 云函数需适配练耳填空/选择题型
 3. **教师端数据分析** — 班级薄弱考点统计、作业布置
+4. **练耳板块开放** — 移除灰显占位，启用练耳练习入口
 

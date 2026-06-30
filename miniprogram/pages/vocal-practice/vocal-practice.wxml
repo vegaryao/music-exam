@@ -1,4 +1,12 @@
 <nav-bar title="视唱练习" showBack="{{true}}"></nav-bar>
+
+<!-- 声纹授权协议弹窗 -->
+<privacy-agreement
+  visible="{{showPrivacyAgreement}}"
+  bind:agree="onPrivacyAgree"
+  bind:disagree="onPrivacyDisagree"
+/>
+
 <view class="container">
   <view class="loading-wrap" wx:if="{{loading}}">
     <view class="loading-text">加载视唱题目…</view>

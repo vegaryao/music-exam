@@ -7,6 +7,8 @@ import Orgs from './pages/Orgs';
 import Classes from './pages/Classes';
 import Teachers from './pages/Teachers';
 import Students from './pages/Students';
+import Assignments from './pages/Assignments';
+import VocalReview from './pages/VocalReview';
 
 const ROUTES = {
   '#/': Dashboard,
@@ -14,6 +16,8 @@ const ROUTES = {
   '#/classes': Classes,
   '#/teachers': Teachers,
   '#/students': Students,
+  '#/assignments': Assignments,
+  '#/vocal-review': VocalReview,
 };
 
 function getHashPath() {

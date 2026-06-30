@@ -11,6 +11,34 @@ const { dtwAlign } = require('./lib/dtw');
 const { calculateScore } = require('./lib/scorer');
 
 const TARGET_SR = 22050;
+const MEMBERSHIP_ENABLED = false; // 改为 true 启用会员制
+
+async function checkMembership(db, openid, consumeCount) {
+  if (!MEMBERSHIP_ENABLED) return { allowed: true };
+
+  const { data } = await db.collection('users').where({ openid }).limit(1).get();
+  if (!data.length) return { allowed: false, reason: '用户不存在' };
+
+  const u = data[0];
+  const now = Date.now();
+
+  if (u.memberType === 'org_paid' || u.memberType === 'self_paid') {
+    if (u.memberExpireAt && u.memberExpireAt < now) {
+      return { allowed: false, reason: '会员已过期，请联系管理员续费' };
+    }
+    return { allowed: true };
+  }
+
+  if (u.memberType === 'trial') {
+    const remaining = u.trialQuestions || 0;
+    if (remaining <= 0) {
+      return { allowed: false, reason: '试用题目已用完，请联系管理员开通会员' };
+    }
+    return { allowed: true, decrement: consumeCount, remaining: remaining - consumeCount };
+  }
+
+  return { allowed: false, reason: '未开通会员，请联系管理员' };
+}
 
 exports.main = async (event) => {
   const { questionId, fileId, durationMs, practiceTempo } = event;
@@ -122,7 +150,13 @@ exports.main = async (event) => {
     autoScore.contour = contour;
     steps.contour = { userPts: contour.user.length, refPts: contour.reference.length, ms: Date.now() - t0 };
 
-    // 11. 写入 attempts
+    // 11. 配额检查（会员制启用后生效）
+    const check = await checkMembership(db, openid, 1);
+    if (!check.allowed) {
+      return { code: 403, message: check.reason };
+    }
+
+    // 12. 写入 attempts
     await db.collection('attempts').add({
       data: {
         openid,
@@ -136,6 +170,12 @@ exports.main = async (event) => {
       },
     });
     steps.db = 'ok';
+
+    if (check.decrement) {
+      await db.collection('users').where({ openid }).update({
+        data: { trialQuestions: check.remaining, updatedAt: db.serverDate() },
+      });
+    }
 
     console.log('[vocal-score] 全部完成, 步骤:', JSON.stringify(steps));
     return { code: 0, data: { autoScore } };

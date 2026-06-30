@@ -4,6 +4,7 @@
     "score-view": "/components/score-view/score-view",
     "vocal-recorder": "/components/vocal-recorder/vocal-recorder",
     "vocal-score-result": "/components/vocal-score-result/vocal-score-result",
-    "nav-bar": "/components/nav-bar/nav-bar"
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "privacy-agreement": "/components/privacy-agreement/privacy-agreement"
   }
 }

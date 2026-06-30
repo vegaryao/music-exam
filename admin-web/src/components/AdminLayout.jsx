@@ -7,6 +7,8 @@ const NAV_ITEMS = [
   { hash: '#/classes', label: '班级管理', icon: '◇' },
   { hash: '#/teachers', label: '教师管理', icon: '♪' },
   { hash: '#/students', label: '学生管理', icon: '♫' },
+  { hash: '#/assignments', label: '作业管理', icon: '📋' },
+  { hash: '#/vocal-review', label: '视唱回放', icon: '🎵' },
 ];
 
 function getHashPath() {

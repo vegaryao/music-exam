@@ -1,0 +1,85 @@
+.privacy-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy-dialog {
+  width: 640rpx;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.privacy-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  padding: 40rpx 40rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.privacy-body {
+  flex: 1;
+  padding: 24rpx 40rpx;
+  max-height: 600rpx;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.privacy-heading {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.privacy-text {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+.privacy-footnote {
+  color: #888;
+  font-size: 26rpx;
+}
+
+.privacy-actions {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 40rpx 40rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-disagree, .btn-agree {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  border: none;
+  padding: 0;
+}
+
+.btn-disagree {
+  background: #f5f5f5;
+  color: #888;
+}
+
+.btn-agree {
+  background: #1a5f4a;
+  color: #fff;
+}

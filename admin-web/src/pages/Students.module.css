@@ -89,3 +89,8 @@
   color: var(--color-text-muted);
   margin-top: 2px;
 }
+
+.divider {
+  border-top: 1px solid var(--color-border);
+  margin: 8px 0 12px;
+}

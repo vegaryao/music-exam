@@ -24,6 +24,7 @@ Page({
     enableMetronome: true,  // 录制中节拍器开关
     practiceTempo: 60,      // 练习速度（用户可调）
     originalTempo: 60,      // 原始速度（切题恢复）
+    showPrivacyAgreement: false,
   },
 
   onLoad(options) {
@@ -32,11 +33,34 @@ Page({
     const timeSignature = options.timeSignature || '';
     this.setData({ topicId, paperId, timeSignature });
 
+    // 检查声纹授权状态
+    if (wx.getStorageSync('vocal_privacy_agreed')) {
+      this._loadData(paperId);
+    } else {
+      this.setData({ loading: false, showPrivacyAgreement: true });
+    }
+  },
+
+  _loadData(paperId) {
+    this.setData({ loading: true });
     if (paperId) {
       this.loadPaperQuestions(paperId);
     } else {
       this.loadTopicQuestions();
     }
+  },
+
+  onPrivacyAgree() {
+    this.setData({ showPrivacyAgreement: false });
+    this._loadData(this.data.paperId);
+  },
+
+  onPrivacyDisagree() {
+    this.setData({ showPrivacyAgreement: false });
+    wx.showToast({ title: '需同意声纹授权协议才能使用视唱功能', icon: 'none', duration: 2000 });
+    setTimeout(() => {
+      wx.navigateBack({ delta: 1, fail: () => wx.switchTab({ url: '/pages/index/index' }) });
+    }, 2000);
   },
 
   /** 从试卷加载题目 */
