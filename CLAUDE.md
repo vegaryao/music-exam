@@ -462,6 +462,67 @@ tasks/                # 分阶段任务清单（Claude Code 按此执行）
 
 **教训：小程序 `<text>` 组件的文本换行行为与 web `<span>` 不同——长连续文本不会自动折行，必须显式设置 `word-break`。凡超过一行的文本区域都应预设这两个属性，避免在弹窗、卡片等固定宽度容器中出现裁剪。**
 
+## 踩坑记录（管理后台与小程序联调）2026-07-04
+
+### 51. admin-web 云函数调用时 OPENID 为空导致 401
+
+**现象**：管理后台布置作业、查看视唱回放等操作返回 401（未登录/未授权），但 `admin-web-check-auth` 正常。
+
+**根因**：`assignment-create` / `vocal-review-list` 等云函数只用 `cloud.getWXContext().OPENID` 鉴权，但 admin-web 通过 CloudBase JS SDK（`@cloudbase/js-sdk`）调用云函数，不经过微信上下文，OPENID 恒为空。`admin-web-check-auth` 之所以能工作，是因为**前端主动传入 `event.uid`**（CloudBase auth 登录后获取），云函数优先使用 `event.uid` 查找用户。
+
+**解决**：
+1. 管理后台 `callFunction()` 自动从 `auth.getLoginState()` 获取 CloudBase UID，注入到每次云函数调用
+2. 所有需要鉴权的云函数统一改为三级回退：`event.uid` → `cloud.getCloudbaseContext().uid` → `cloud.getWXContext().OPENID`
+3. 用户查询统一使用 `$or: [{ openid: uid }, { cloudbaseUid: uid }]` 双通道匹配
+
+**教训：CloudBase 有两种调用路径——微信小程序端（wx-server-sdk，有 OPENID）和管理后台端（js-sdk，只有 CloudBase auth UID）。所有云函数的鉴权逻辑必须同时兼容两条路径，优先接受前端传入的 `event.uid`，再从服务端上下文回退。** 新增云函数时参照 `admin-web-check-auth` 的鉴权模板，不要只写 OPENID 单一来源。
+
+### 52. admin-web 创建用户的 openid 是占位符，小程序登录无法匹配
+
+**现象**：管理后台创建的用户（如"姚"），在小程序端登录后看不到作业——学生端首页"待完成作业"显示为空。
+
+**根因**：`admin-web-create-user` 给用户设置的 `openid` 是 `'web_' + username`（如 `web_yao`），这是占位符而非真实微信 OPENID。小程序 `auth-login` 用真实微信 OPENID 查询用户时找不到匹配 → 自动创建**第二条**用户记录（`role: student`，`realName: '微信用户'`，`classCode: DEMO001`）→ 新记录的班级是 DEMO001 而非正确的 C01 → 查不到作业。
+
+**双端身份体系差异**：
+
+| | 管理后台 | 小程序 |
+|---|---|---|
+| 认证方式 | CloudBase 用户名/密码 | 微信 OPENID |
+| 用户标识 | `cloudbaseUid` | `openid`（真实 oXXX） |
+| 创建 role | admin / teacher | student |
+| openid 值 | `web_用户名`（占位符） | `oXXXX...`（真实） |
+
+**解决**：
+1. `auth-login` 增加 CloudBase UID 匹配回退 + openid 自动回填（打通双端身份）
+2. `admin-web-list-users` 新增返回 `openid` / `cloudbaseUid` 字段
+3. `admin-web-update-user` 支持编辑 `openid` 字段
+4. 管理后台学生管理页展示 openid、支持搜索和编辑
+5. 操作流程：让用户打开小程序 → 管理后台学生页顶部出现最新"微信用户" → 编辑其姓名和班级
+
+**教训：`admin-web-create-user` 仅创建 admin/teacher 角色，不能创建 student。学生账号只能通过小程序 `auth-login` 自动注册。管理后台创建的用户若需在小程序端使用，必须手动将其 `openid` 设置为真实微信 OPENID，实现身份关联。**
+
+### 53. Windows + Git SSH 路径空格导致 `git push` 失败
+
+**现象**：`git push` 到 GitHub 时报 `E:Program: command not found`。
+
+**根因**：Git for Windows 的 SSH 安装在 `E:\Program Files\Git\usr\bin\ssh.exe`，路径含空格。MSYS2 bash 的路径转换未正确处理空格。
+
+**解决**：`GIT_SSH_COMMAND="ssh" git push`，利用 bash PATH 中已有的 `/usr/bin/ssh`。
+
+**教训：Windows 环境下 git 操作涉及 SSH 时，如果路径含空格，优先使用 `GIT_SSH_COMMAND` 环境变量指定正确的 SSH 命令。**
+
+### 54. GitHub 在中国被墙，SSH 端口通常可用
+
+**现象**：`gh auth login` OAuth 流程无法连接 GitHub（HTTPS 443 端口被封）。
+
+**根因**：中国网络环境对 GitHub HTTPS API 阻断，但 SSH（22 端口）通常未被封。
+
+**解决**：使用 SSH 协议推送（`git@github.com:user/repo.git`），配合 `GIT_SSH_COMMAND="ssh"` 确保路径正确。
+
+**教训：国内环境优先配置 Git SSH remote 而非 HTTPS，避免依赖 OAuth/HTTPS API 认证。**
+
+---
+
 ## 当前项目进度（2026-06-28）
 
 ### 全局
