@@ -10,9 +10,12 @@ exports.main = async (event) => {
     if (orgCode) query.orgCode = orgCode;
     if (classCode) query.classCode = classCode;
 
-    // 姓名模糊搜索
+    // 姓名模糊搜索（也支持搜 openid）
     if (keyword) {
-      query.realName = db.RegExp({ regexp: keyword, options: 'i' });
+      query.$or = [
+        { realName: db.RegExp({ regexp: keyword, options: 'i' }) },
+        { openid: db.RegExp({ regexp: keyword, options: 'i' }) },
+      ];
     }
 
     const res = await db.collection('users').where(query).orderBy('createTime', 'desc').limit(500).get();
@@ -22,6 +25,8 @@ exports.main = async (event) => {
       data: res.data.map(u => ({
         _id: u._id,
         username: u.username,
+        openid: u.openid || '',
+        cloudbaseUid: u.cloudbaseUid || '',
         realName: u.realName,
         role: u.role,
         orgCode: u.orgCode,

@@ -56,7 +56,15 @@ export async function logout() {
 
 /** 调用云函数（自动带认证） */
 export async function callFunction(name, data = {}) {
-  const res = await app.callFunction({ name, data });
+  // 自动注入 CloudBase 登录 UID，供云函数做鉴权
+  let uid = data.uid;
+  if (!uid) {
+    try {
+      const state = await auth.getLoginState();
+      if (state && state.user) uid = state.user.uid;
+    } catch (_) {}
+  }
+  const res = await app.callFunction({ name, data: { ...data, uid } });
   if (res.result && res.result.code !== 0) {
     throw new Error(res.result.message || '操作失败');
   }

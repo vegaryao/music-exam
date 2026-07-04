@@ -160,6 +160,7 @@ export default function Students() {
                     <td>
                       <span className={styles.studentName}>{u.realName || '-'}</span>
                       {u.username && <span className={styles.studentMeta}>@{u.username}</span>}
+                      {u.openid && <span className={styles.studentMeta} style={{ fontSize: 10, display: 'block' }}>WX: {u.openid.slice(0, 12)}…</span>}
                     </td>
                     <td>
                       {u.orgCode ? (
@@ -214,6 +215,10 @@ export default function Students() {
               <div className="form-group">
                 <label className="label">姓名</label>
                 <input className="input" name="realName" defaultValue={modal.data.realName || ''} required />
+              </div>
+              <div className="form-group">
+                <label className="label">微信 OpenID（用于小程序登录匹配）</label>
+                <input className="input" name="openid" defaultValue={modal.data.openid || ''} placeholder="留空则不修改" />
               </div>
               <div className="form-group">
                 <label className="label">所属机构</label>

@@ -6,6 +6,46 @@ exports.main = async () => {
   try {
     const { OPENID } = cloud.getWXContext();
 
+    // 先尝试通过 CloudBase UID 匹配已有用户（管理后台创建的账号）
+    let cloudbaseUid = '';
+    try {
+      const ctx = cloud.getCloudbaseContext();
+      if (ctx && ctx.uid) cloudbaseUid = ctx.uid;
+    } catch (_) {}
+
+    if (cloudbaseUid) {
+      const { data: byCbuid } = await db.collection('users')
+        .where({ cloudbaseUid })
+        .limit(1)
+        .get();
+      if (byCbuid.length) {
+        const user = byCbuid[0];
+        // 回填 openid，完成 WeChat ↔ CloudBase 账号关联
+        if (!user.openid || user.openid !== OPENID) {
+          await db.collection('users').doc(user._id).update({
+            data: { openid: OPENID, updatedAt: db.serverDate() },
+          });
+        }
+        return {
+          code: 0,
+          data: {
+            user: {
+              _id: user._id,
+              openid: OPENID,
+              role: user.role || 'student',
+              orgCode: user.orgCode || '',
+              classCode: user.classCode || '',
+              realName: user.realName || '',
+              memberType: user.memberType || 'none',
+              memberExpireAt: user.memberExpireAt || null,
+              trialQuestions: user.trialQuestions ?? 0,
+            },
+            needBind: false,
+          },
+        };
+      }
+    }
+
     const { data } = await db.collection('users')
       .where({ openid: OPENID })
       .limit(1)

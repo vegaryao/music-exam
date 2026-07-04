@@ -6,7 +6,7 @@ const VALID_MEMBER_TYPES = ['trial', 'none', 'org_paid', 'self_paid'];
 
 exports.main = async (event) => {
   try {
-    const { userId, realName, orgCode, classCode, memberType, trialQuestions, memberExpireAt } = event;
+    const { userId, realName, openid, orgCode, classCode, memberType, trialQuestions, memberExpireAt } = event;
     if (!userId) return { code: 400, message: '用户ID不能为空' };
 
     const exist = await db.collection('users').doc(userId).get();
@@ -14,6 +14,7 @@ exports.main = async (event) => {
 
     const updateData = {};
     if (realName !== undefined) updateData.realName = realName;
+    if (openid !== undefined) updateData.openid = openid;
     if (orgCode !== undefined) updateData.orgCode = orgCode;
     if (classCode !== undefined) updateData.classCode = classCode;
 

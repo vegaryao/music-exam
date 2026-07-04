@@ -5,7 +5,19 @@ const db = cloud.database();
 exports.main = async (event) => {
   try {
     const { classCode, paperId: inputPaperId, questionIds, subject, title, dueAt } = event;
-    const { OPENID } = cloud.getWXContext();
+
+    // admin-web 前端传入 uid → CloudBase 原生上下文 → 微信 OPENID 三级回退
+    let uid = event.uid;
+    if (!uid) {
+      try {
+        const ctx = cloud.getCloudbaseContext();
+        if (ctx && ctx.uid) uid = ctx.uid;
+      } catch (_) {}
+    }
+    if (!uid) {
+      uid = cloud.getWXContext().OPENID;
+    }
+    if (!uid) return { code: 401, message: '未登录' };
 
     if (!classCode) {
       return { code: 400, message: '缺少 classCode' };
@@ -38,7 +50,9 @@ exports.main = async (event) => {
       return { code: 400, message: '缺少 paperId 或 questionIds' };
     }
 
-    const { data: users } = await db.collection('users').where({ openid: OPENID }).limit(1).get();
+    const { data: users } = await db.collection('users').where({
+      $or: [{ openid: uid }, { cloudbaseUid: uid }],
+    }).limit(1).get();
     if (!users.length) return { code: 403, message: '未授权' };
 
     const user = users[0];
@@ -70,7 +84,7 @@ exports.main = async (event) => {
         paperId,
         title: paperTitle,
         dueAt: dueAt ? new Date(dueAt) : null,
-        createdBy: OPENID,
+        createdBy: uid,
         createdAt: db.serverDate(),
       },
     });
